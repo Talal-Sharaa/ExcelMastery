@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
+/* ===== DARK THEME (default) ===== */
+:root, [data-theme="dark"] {
   --bg-primary: #0a0f0d;
   --bg-secondary: #111a16;
   --bg-card: #15201b;
@@ -29,12 +30,48 @@
   --red: #f87171;
   --blue: #60a5fa;
   --purple: #a78bfa;
+  --progress-bg: rgba(10,15,13,0.92);
+  --scrollbar-track: #0a0f0d;
+  --scrollbar-thumb: #243d33;
+  --scrollbar-thumb-hover: #2d4f41;
+  --steps-bg: #0d1a14;
+  --steps-border: #1e3029;
   --font-display: 'DM Serif Display', Georgia, serif;
   --font-body: 'Outfit', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --radius: 12px;
   --radius-sm: 8px;
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== LIGHT THEME ===== */
+[data-theme="light"] {
+  --bg-primary: #f5f7f5;
+  --bg-secondary: #edf3ef;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f7f3;
+  --bg-elevated: #e2ede7;
+  --border: #c8ddd2;
+  --border-light: #a8c9ba;
+  --text-primary: #1a2620;
+  --text-secondary: #4a6b5c;
+  --text-muted: #7a9e8e;
+  --accent: #10925e;
+  --accent-dim: #0d7a4f;
+  --accent-glow: rgba(16,146,94,0.12);
+  --accent-glow-strong: rgba(16,146,94,0.25);
+  --yellow: #d97706;
+  --yellow-dim: rgba(217,119,6,0.12);
+  --orange: #ea580c;
+  --red: #dc2626;
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --progress-bg: rgba(245,247,245,0.95);
+  --scrollbar-track: #f5f7f5;
+  --scrollbar-thumb: #c8ddd2;
+  --scrollbar-thumb-hover: #a8c9ba;
+  --steps-bg: #eef5f1;
+  --steps-border: #c8ddd2;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -48,6 +85,7 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
@@ -56,9 +94,70 @@ body {
 }
 
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 12px 6px 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-card-hover);
+}
+
+.theme-toggle-track {
+  width: 36px;
+  height: 20px;
+  background: var(--bg-elevated);
+  border-radius: 100px;
+  border: 1px solid var(--border-light);
+  position: relative;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .theme-toggle-track {
+  background: var(--accent-glow);
+  border-color: var(--accent-dim);
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), background 0.3s;
+}
+
+[data-theme="light"] .theme-toggle-thumb {
+  transform: translateX(16px);
+  background: var(--accent);
+}
+
+.theme-icon { font-size: 14px; line-height: 1; }
 
 /* ===== HERO ===== */
 .hero {
@@ -161,7 +260,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(10,15,13,0.92);
+  background: var(--progress-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
@@ -239,14 +338,75 @@ body {
 .filter-pill:hover { border-color: var(--border-light); color: var(--text-secondary); }
 .filter-pill.active { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
 
-/* ===== NAV ===== */
-.level-nav {
+/* ===== NAV COLLAPSIBLE WRAPPER ===== */
+.level-nav-wrapper {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 24px 24px 0;
+  padding: 20px 24px 0;
+}
+
+.level-nav-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  width: fit-content;
+  padding: 6px 0;
+}
+
+.level-nav-header-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.level-nav-toggle-arrow {
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: transform 0.25s ease;
+  display: inline-block;
+  line-height: 1;
+}
+
+.level-nav-wrapper.open .level-nav-toggle-arrow {
+  transform: rotate(90deg);
+}
+
+.level-nav-toggle-pill {
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--accent-glow);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  transition: var(--transition);
+}
+
+.level-nav-header:hover .level-nav-header-label { color: var(--accent); }
+.level-nav-header:hover .level-nav-toggle-arrow { color: var(--accent); }
+
+/* ===== NAV CONTENT (collapsible) ===== */
+.level-nav-content {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+  opacity: 0;
+}
+
+.level-nav-wrapper.open .level-nav-content {
+  max-height: 200px;
+  opacity: 1;
+}
+
+.level-nav {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  padding: 10px 0 4px;
 }
 
 .level-nav-btn {
@@ -431,6 +591,11 @@ body {
 .tag-advanced { background: rgba(167,139,250,0.12); color: var(--purple); }
 .tag-practice { background: rgba(96,165,250,0.12); color: var(--blue); }
 
+[data-theme="light"] .tag-essential { background: rgba(16,146,94,0.1); }
+[data-theme="light"] .tag-interview { background: rgba(217,119,6,0.1); }
+[data-theme="light"] .tag-advanced { background: rgba(124,58,237,0.1); }
+[data-theme="light"] .tag-practice { background: rgba(37,99,235,0.1); }
+
 .task-desc {
   font-size: 0.85rem;
   color: var(--text-secondary);
@@ -438,7 +603,15 @@ body {
   margin-bottom: 10px;
 }
 
-.task-resources-toggle {
+/* ===== TASK BOTTOM TOGGLES ROW ===== */
+.task-toggles-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.task-resources-toggle, .task-steps-toggle {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-muted);
@@ -453,8 +626,17 @@ body {
 }
 
 .task-resources-toggle:hover { color: var(--accent); }
-.task-resources-toggle .arrow { transition: transform 0.2s ease; display: inline-block; }
+.task-steps-toggle:hover { color: var(--blue); }
+
+.task-steps-toggle { color: var(--text-muted); }
+.task-steps-toggle.open { color: var(--blue); }
+
+.task-resources-toggle .arrow, .task-steps-toggle .arrow {
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
 .task-resources-toggle.open .arrow { transform: rotate(90deg); }
+.task-steps-toggle.open .arrow { transform: rotate(90deg); }
 
 .task-resources {
   display: none;
@@ -465,6 +647,75 @@ body {
 
 .task-resources.open { display: block; }
 
+/* ===== STEP-BY-STEP SUBTASKS ===== */
+.task-steps {
+  display: none;
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--steps-bg);
+  border: 1px solid var(--steps-border);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--blue);
+}
+
+.task-steps.open { display: block; }
+
+.task-steps-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.step-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--steps-border);
+}
+
+.step-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.step-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.step-text {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.step-hint {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ===== RESOURCE ITEMS ===== */
 .resource-item {
   display: flex;
   align-items: center;
@@ -545,6 +796,7 @@ body {
   .level-nav { gap: 6px; }
   .level-nav-btn { padding: 6px 10px; font-size: 0.65rem; }
   .task-title-row { flex-wrap: wrap; }
+  .theme-toggle { top: 10px; right: 10px; padding: 5px 10px 5px 6px; }
 }
 
 @media (max-width: 480px) {
@@ -555,6 +807,15 @@ body {
 </style>
 </head>
 <body>
+
+<!-- ===== THEME TOGGLE ===== -->
+<button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+  <span class="theme-icon" id="themeIcon">🌙</span>
+  <div class="theme-toggle-track">
+    <div class="theme-toggle-thumb"></div>
+  </div>
+  <span id="themeLabel">Dark</span>
+</button>
 
 <!-- ===== HERO ===== -->
 <header class="hero">
@@ -600,8 +861,17 @@ body {
   </div>
 </div>
 
-<!-- ===== LEVEL NAV ===== -->
-<nav class="level-nav" id="levelNav"></nav>
+<!-- ===== LEVEL NAV (collapsible) ===== -->
+<div class="level-nav-wrapper" id="levelNavWrapper">
+  <div class="level-nav-header" id="levelNavToggle" title="Show/hide level navigation">
+    <span class="level-nav-toggle-arrow">▸</span>
+    <span class="level-nav-header-label">Jump to Level</span>
+    <span class="level-nav-toggle-pill" id="navTogglePill">Show</span>
+  </div>
+  <div class="level-nav-content" id="levelNavContent">
+    <nav class="level-nav" id="levelNav"></nav>
+  </div>
+</div>
 
 <!-- ===== MAIN CONTENT ===== -->
 <main class="main-content" id="mainContent"></main>
@@ -627,6 +897,14 @@ const LEVELS = [
         title: "Navigate the Excel Interface",
         desc: "Learn the Ribbon, tabs, formula bar, name box, status bar, sheet tabs, and Quick Access Toolbar.",
         tag: "essential",
+        steps: [
+          { text: "Open Excel and spend 5 minutes just exploring — don't click anything yet, just look.", hint: "Notice the grid of rows and columns" },
+          { text: "Identify the Ribbon at the top: see the tabs (Home, Insert, Page Layout…). Click each one and notice what commands appear." },
+          { text: "Find the Formula Bar (the long bar above the grid) and the Name Box (the cell address box on the left)." },
+          { text: "Click on a cell — notice how the Name Box shows its address (e.g. A1) and how coordinates highlight in the row/column headers." },
+          { text: "Look at the bottom: find the Sheet Tabs, Status Bar, and View buttons. Right-click a sheet tab to see options." },
+          { text: "Locate the Quick Access Toolbar (QAT) at the top-left. Try adding a command to it by right-clicking a Ribbon button and choosing 'Add to Quick Access Toolbar'." }
+        ],
         resources: [
           { title: "Excel Tutorial for Beginners — Full Course", url: "https://www.youtube.com/watch?v=Vl0H-qTclOg", duration: "2h 30m" },
           { title: "Excel Interface Explained in 10 Minutes", url: "https://www.youtube.com/watch?v=rwbho0CgEAE", duration: "12m" }
@@ -637,6 +915,13 @@ const LEVELS = [
         title: "Create, Save, and Open Workbooks",
         desc: "Practice creating new workbooks, saving as .xlsx/.csv, using Save As, and opening files from different locations.",
         tag: "essential",
+        steps: [
+          { text: "Press Ctrl+N to create a blank new workbook. Notice it opens as Book1, Book2, etc." },
+          { text: "Type some dummy data in a few cells, then press Ctrl+S. Choose a folder to save it in." },
+          { text: "Use File > Save As and try saving the same file in both .xlsx (Excel Workbook) and .csv (Comma Separated Values) formats.", hint: "Notice: .csv loses formatting and only saves one sheet" },
+          { text: "Close the file, then reopen it with Ctrl+O and browse to your saved file." },
+          { text: "Open a recently used file from File > Recent — notice how Excel tracks your history." }
+        ],
         resources: [
           { title: "How to Create and Save Excel Files", url: "https://www.youtube.com/watch?v=Vl0H-qTclOg&t=300", duration: "8m" }
         ]
@@ -646,6 +931,14 @@ const LEVELS = [
         title: "Enter and Edit Data in Cells",
         desc: "Type text, numbers, and dates. Edit cells with F2, use Undo/Redo, and navigate with keyboard shortcuts.",
         tag: "essential",
+        steps: [
+          { text: "Click cell A1 and type your name. Press Enter to move down, Tab to move right." },
+          { text: "Type a number in B1. Notice it aligns right automatically (text aligns left).", hint: "This is Excel's way of distinguishing text from numbers" },
+          { text: "Type a date like 1/1/2024 in C1. Excel will format it as a date." },
+          { text: "Double-click a cell (or press F2) to enter Edit Mode and change part of its content without retyping everything." },
+          { text: "Make a mistake? Press Ctrl+Z to Undo. Press Ctrl+Y to Redo." },
+          { text: "Practice navigating: use Arrow keys, Ctrl+Arrow (jumps to last filled cell), and Ctrl+Home / Ctrl+End." }
+        ],
         resources: [
           { title: "Data Entry Tips & Keyboard Shortcuts", url: "https://www.youtube.com/watch?v=k1VUZEVuDJ8", duration: "15m" }
         ]
@@ -655,6 +948,14 @@ const LEVELS = [
         title: "Understand Cell References (A1 style)",
         desc: "Learn what A1, B2, ranges like A1:C10 mean, and how to select, copy, and move ranges.",
         tag: "essential",
+        steps: [
+          { text: "Click any cell — the Name Box (top left) shows its address like A1, B5, etc. Columns are letters, rows are numbers." },
+          { text: "Select a range: click A1 and drag to C5. Notice the Name Box shows 'A1:C5'." },
+          { text: "Select an entire row by clicking the row number. Select an entire column by clicking the column letter." },
+          { text: "Use Ctrl+Click to select multiple non-adjacent cells or ranges at once." },
+          { text: "Copy a range (Ctrl+C), click a destination cell, and paste (Ctrl+V). Notice the 'marching ants' dashed border." },
+          { text: "Move data by selecting a range, hovering over the border until the cursor becomes a 4-way arrow, then dragging." }
+        ],
         resources: [
           { title: "Excel Cell References Explained", url: "https://www.youtube.com/watch?v=AQAFP2yb3kU", duration: "10m" }
         ]
@@ -664,6 +965,13 @@ const LEVELS = [
         title: "Use AutoFill & Flash Fill",
         desc: "Drag the fill handle to create series (1,2,3… / Jan, Feb, Mar…). Use Flash Fill (Ctrl+E) for pattern-based entry.",
         tag: "essential",
+        steps: [
+          { text: "Type '1' in A1 and '2' in A2. Select both, then drag the small green square (fill handle) at the bottom-right corner downward.", hint: "Excel detects the pattern and continues: 3, 4, 5…" },
+          { text: "Type 'Monday' in B1 alone, then drag the fill handle — Excel auto-fills the days of the week." },
+          { text: "Try typing 'Jan' and dragging — it continues with Feb, Mar, Apr…" },
+          { text: "Now try Flash Fill: type full names in column A (e.g. 'John Smith'). In column B, type just 'John' for the first row, then press Ctrl+E — Excel extracts first names from all rows automatically." },
+          { text: "Practice the reverse: combine first and last names from two columns using Flash Fill." }
+        ],
         resources: [
           { title: "AutoFill & Flash Fill in Excel", url: "https://www.youtube.com/watch?v=wV8P2R4N7GY", duration: "11m" }
         ]
@@ -673,6 +981,14 @@ const LEVELS = [
         title: "Manage Worksheets",
         desc: "Add, rename, delete, copy, move, and color-code sheet tabs. Understand multi-sheet workbooks.",
         tag: "essential",
+        steps: [
+          { text: "Click the '+' icon next to the sheet tab at the bottom to add a new sheet." },
+          { text: "Double-click the sheet tab to rename it. Give it a meaningful name like 'Sales Q1'." },
+          { text: "Right-click the sheet tab to see all options: Insert, Delete, Rename, Move or Copy, Tab Color, Hide." },
+          { text: "Color-code a tab: right-click > Tab Color > choose a color. This is great for organizing large workbooks." },
+          { text: "Move a sheet by dragging its tab left or right. Hold Ctrl while dragging to copy it." },
+          { text: "Try clicking on a cell in Sheet1, then holding Ctrl and clicking Sheet2 — you've selected a 'Group' of sheets. Any data you type now appears on both sheets simultaneously." }
+        ],
         resources: [
           { title: "Managing Worksheets in Excel", url: "https://www.youtube.com/watch?v=aYZhwFJvsJE", duration: "8m" }
         ]
@@ -690,6 +1006,14 @@ const LEVELS = [
         title: "Format Cells: Font, Size, Color, Borders",
         desc: "Apply bold, italic, underline, font color, fill color, and cell borders. Use the Format Painter.",
         tag: "essential",
+        steps: [
+          { text: "Select a cell and try the shortcuts: Ctrl+B (Bold), Ctrl+I (Italic), Ctrl+U (Underline)." },
+          { text: "Change font size from the Home tab. Try 10pt for data and 14pt for headers." },
+          { text: "Use the Font Color button (A with color bar) and Fill Color button (paint bucket) to highlight a header row." },
+          { text: "Add borders: select a range > Home > Borders dropdown > All Borders. Try 'Thick Box Border' for outer edges.", hint: "Borders make tables much easier to read when printed" },
+          { text: "Use Format Painter: format one cell nicely, then click the paintbrush icon (Format Painter) and click another cell to copy the exact formatting." },
+          { text: "Open the full Format Cells dialog with Ctrl+1 — explore all tabs: Number, Alignment, Font, Border, Fill." }
+        ],
         resources: [
           { title: "Cell Formatting in Excel — Complete Guide", url: "https://www.youtube.com/watch?v=UZ5yGH__2Gg", duration: "20m" }
         ]
@@ -699,6 +1023,14 @@ const LEVELS = [
         title: "Number Formatting (Currency, %, Dates, Custom)",
         desc: "Apply number formats for currency ($), percentages (%), dates, and create custom formats like 0000 or #,##0.00.",
         tag: "interview",
+        steps: [
+          { text: "Type 1234.5 in a cell. Then apply Currency format (Ctrl+1 > Number > Currency). Notice the $ and decimals." },
+          { text: "Type 0.75 in another cell. Apply Percentage format — it shows as 75%.", hint: "Excel stores 0.75 internally; % format just multiplies display by 100" },
+          { text: "Format a date cell: type today's date, then open Format Cells and try 'dd/mm/yyyy', 'mmm dd, yyyy', etc." },
+          { text: "Create a custom format: open Format Cells > Custom. Try: #,##0.00 for thousands separator with 2 decimals." },
+          { text: "Try a custom number format for phone numbers: type 0000000000 to always show leading zeros.", hint: "Plain numbers drop leading zeros; text format or custom format preserves them" },
+          { text: "Format a column of negative numbers to show in red: use the format #,##0.00;[Red]-#,##0.00" }
+        ],
         resources: [
           { title: "Number Formats in Excel Deep Dive", url: "https://www.youtube.com/watch?v=1kfRycVPbao", duration: "18m" },
           { title: "Custom Number Formats Explained", url: "https://www.youtube.com/watch?v=jRAAIsKxyIc", duration: "22m" }
@@ -709,6 +1041,13 @@ const LEVELS = [
         title: "Alignment, Merge, Wrap Text, Indent",
         desc: "Control horizontal/vertical alignment, merge & center cells, wrap text, and adjust indentation.",
         tag: "essential",
+        steps: [
+          { text: "Select cells with text and try the alignment buttons: Align Left, Center, Align Right (Home tab)." },
+          { text: "Try vertical alignment: Top, Middle, Bottom — useful when rows are tall." },
+          { text: "Select A1:C1 (a header spanning multiple columns) and click 'Merge & Center'. Notice it creates one big cell.", hint: "Warning: merged cells can cause issues with sorting and formulas — use sparingly" },
+          { text: "Type a long sentence in a cell. It spills into adjacent cells. Now click 'Wrap Text' — the text wraps within the cell and the row height increases." },
+          { text: "Use the Indent buttons to indent data in cells — helpful for creating visual hierarchy in reports." }
+        ],
         resources: [
           { title: "Excel Alignment and Text Control", url: "https://www.youtube.com/watch?v=UZ5yGH__2Gg&t=500", duration: "10m" }
         ]
@@ -718,6 +1057,13 @@ const LEVELS = [
         title: "Adjust Row Heights and Column Widths",
         desc: "Resize rows and columns manually, auto-fit to content, and set specific dimensions.",
         tag: "essential",
+        steps: [
+          { text: "Hover between two column letters (e.g. A and B) in the header row — the cursor becomes a double arrow. Drag to resize." },
+          { text: "Double-click that border to auto-fit the column to its content width. This is the fastest way to resize." },
+          { text: "Select multiple columns (click and drag on headers), then double-click any border between them — all auto-fit at once." },
+          { text: "Right-click a row number > Row Height to set an exact height in points (e.g. 20 for standard, 40 for large headers)." },
+          { text: "Select all cells with Ctrl+A, then double-click any column border — all columns auto-fit simultaneously." }
+        ],
         resources: [
           { title: "Row and Column Sizing in Excel", url: "https://www.youtube.com/watch?v=aYZhwFJvsJE", duration: "6m" }
         ]
@@ -727,6 +1073,13 @@ const LEVELS = [
         title: "Freeze Panes & Split View",
         desc: "Freeze the top row, first column, or a specific area. Use View > Split to compare distant ranges.",
         tag: "interview",
+        steps: [
+          { text: "Create a table with headers in row 1 and 50+ rows of data. Scroll down — the headers disappear." },
+          { text: "Go to View > Freeze Panes > Freeze Top Row. Now scroll down — the headers stay visible.", hint: "This is essential for working with large datasets" },
+          { text: "Unfreeze (View > Freeze Panes > Unfreeze). Now freeze column A: View > Freeze Panes > Freeze First Column." },
+          { text: "For freezing a specific area (e.g. first 2 rows and first 2 columns): click cell C3, then View > Freeze Panes > Freeze Panes. Everything above and to the left of C3 is now frozen." },
+          { text: "Try Split View: click a cell in the middle of your data, then View > Split. Now you have 4 panes that scroll independently — great for comparing data in different parts of a large sheet." }
+        ],
         resources: [
           { title: "Freeze Panes & Split View", url: "https://www.youtube.com/watch?v=MOm-5NKFR2I", duration: "9m" }
         ]
@@ -736,6 +1089,14 @@ const LEVELS = [
         title: "Print Setup: Page Layout, Headers, Margins",
         desc: "Set print area, page orientation, margins, headers/footers, fit to page, and print preview.",
         tag: "essential",
+        steps: [
+          { text: "Press Ctrl+P to open Print Preview. Look at how Excel plans to print your sheet." },
+          { text: "Go to Page Layout tab > Orientation > change between Portrait and Landscape." },
+          { text: "Use Page Layout > Margins > Narrow to fit more content per page." },
+          { text: "Select your data range, then Page Layout > Print Area > Set Print Area. Only this range will print." },
+          { text: "Go to Page Layout > Page Setup (click the arrow in the corner) > Fit to 1 page wide x 1 page tall — shrinks everything to one page.", hint: "Warning: very small print — only use if content is not too large" },
+          { text: "Add headers/footers: Page Layout > Page Setup > Header/Footer tab. Add the file name or page number." }
+        ],
         resources: [
           { title: "Excel Print Settings Complete Guide", url: "https://www.youtube.com/watch?v=vVIlOEEzrZ0", duration: "14m" }
         ]
@@ -753,6 +1114,14 @@ const LEVELS = [
         title: "Write Your First Formulas (+, -, *, /)",
         desc: "Practice arithmetic operators in cells. Understand operator precedence (PEMDAS) and parentheses.",
         tag: "essential",
+        steps: [
+          { text: "Click any empty cell and type: =5+3 then press Enter. See how Excel shows 8 (the result), not the formula." },
+          { text: "Now try formulas referencing other cells: put 10 in A1, 4 in B1. In C1 type =A1+B1. Change A1 — C1 updates automatically." },
+          { text: "Practice all operators: =A1-B1 (subtract), =A1*B1 (multiply), =A1/B1 (divide)." },
+          { text: "Test operator precedence: type =2+3*4. Does Excel give 20 or 14?", hint: "It gives 14 — multiplication happens before addition (PEMDAS rules apply)" },
+          { text: "Now try =(2+3)*4 — the parentheses force addition first, giving 20." },
+          { text: "Build a simple price calculator: Price in A1, Quantity in B1, Total in C1 as =A1*B1. Test it with different values." }
+        ],
         resources: [
           { title: "Excel Formulas for Beginners", url: "https://www.youtube.com/watch?v=QjpYMGRBuAQ", duration: "20m" }
         ]
@@ -762,6 +1131,14 @@ const LEVELS = [
         title: "SUM, AVERAGE, MIN, MAX, COUNT",
         desc: "Use the five most common aggregate functions. Practice on sample data sets.",
         tag: "interview",
+        steps: [
+          { text: "Enter numbers in A1:A10 (any values). In A11 type =SUM(A1:A10) — this adds all of them." },
+          { text: "In A12 type =AVERAGE(A1:A10). In A13 type =MIN(A1:A10). In A14 type =MAX(A1:A10)." },
+          { text: "In A15 type =COUNT(A1:A10) — it counts how many cells contain numbers.", hint: "COUNT only counts numbers; COUNTA counts anything non-empty" },
+          { text: "Try the AutoSum shortcut: click below a column of numbers and press Alt+= — it inserts =SUM() automatically." },
+          { text: "Practice on a realistic dataset: create a sales table with 10 rows, 3 products. Calculate total, average, min, and max sales." },
+          { text: "Try using these functions with non-contiguous ranges: =SUM(A1:A5,A8:A10) skips rows 6 and 7." }
+        ],
         resources: [
           { title: "SUM, AVERAGE, COUNT, MIN, MAX", url: "https://www.youtube.com/watch?v=QjpYMGRBuAQ&t=300", duration: "15m" },
           { title: "Excel Functions for Beginners", url: "https://www.youtube.com/watch?v=Jl0Qk63z2ZY", duration: "30m" }
@@ -772,6 +1149,13 @@ const LEVELS = [
         title: "Absolute vs Relative References ($)",
         desc: "Understand A1 (relative), $A$1 (absolute), $A1 / A$1 (mixed). Practice with copy/paste formulas.",
         tag: "interview",
+        steps: [
+          { text: "Put a price in A1 and tax rate in B1. In C1 type =A1*B1. Copy C1 to C2 — what happens? It becomes =A2*B2 (relative)." },
+          { text: "Now put the tax rate in just one cell: B1. In C1 type =A1*$B$1. Copy down — A1 becomes A2, A3… but $B$1 stays fixed.", hint: "The $ locks the reference: $B$1 means 'always column B, always row 1'" },
+          { text: "Press F4 while typing a reference to cycle through: A1 → $A$1 → A$1 → $A1 → back to A1." },
+          { text: "Understand mixed references: $A1 (column fixed, row changes) and A$1 (row fixed, column changes)." },
+          { text: "Build a multiplication table: put 1-5 in row 1 (B1:F1) and 1-5 in column A (A2:A6). In B2 type =$A2*B$1 and copy across the whole table." }
+        ],
         resources: [
           { title: "Absolute & Relative References Explained", url: "https://www.youtube.com/watch?v=AQAFP2yb3kU", duration: "12m" },
           { title: "Dollar Sign in Excel — When & Why", url: "https://www.youtube.com/watch?v=RnpPJw7v5KE", duration: "10m" }
@@ -782,6 +1166,14 @@ const LEVELS = [
         title: "IF Function & Nested IFs",
         desc: "Write logical tests with IF(condition, true, false). Nest up to 3 levels. Use AND(), OR(), NOT() inside IF.",
         tag: "interview",
+        steps: [
+          { text: "Type a score in A1. In B1 type =IF(A1>=60,\"Pass\",\"Fail\"). Change the score — the result updates." },
+          { text: "Understand the syntax: =IF(logical_test, value_if_true, value_if_false). The test can be anything that evaluates to TRUE or FALSE." },
+          { text: "Add a third category with nested IF: =IF(A1>=90,\"A\",IF(A1>=70,\"B\",IF(A1>=60,\"C\",\"F\"))). Test with different scores.", hint: "Each IF is the 'false' branch of the previous IF" },
+          { text: "Combine conditions with AND: =IF(AND(A1>=60,B1=\"Present\"),\"Pass\",\"Fail\") — both conditions must be true." },
+          { text: "Use OR: =IF(OR(A1>=90,B1=\"Bonus\"),\"Eligible\",\"Not Eligible\") — at least one condition must be true." },
+          { text: "Try replacing your nested IFs with the IFS function (Excel 2016+): =IFS(A1>=90,\"A\",A1>=70,\"B\",A1>=60,\"C\",TRUE,\"F\")" }
+        ],
         resources: [
           { title: "IF Function Complete Tutorial", url: "https://www.youtube.com/watch?v=FkyrGntGw8o", duration: "18m" },
           { title: "Nested IF and IFS Function", url: "https://www.youtube.com/watch?v=8Qg2_6w4VCE", duration: "14m" }
@@ -792,6 +1184,14 @@ const LEVELS = [
         title: "COUNTA, COUNTIF, COUNTIFS",
         desc: "Count non-empty cells, cells matching a condition, and cells matching multiple criteria.",
         tag: "interview",
+        steps: [
+          { text: "Create a column of names (some cells intentionally blank). Use =COUNTA(A1:A20) to count only non-empty cells." },
+          { text: "Create a list of items with a status column ('Done', 'Pending', 'Done', etc.). In an empty cell: =COUNTIF(B1:B20,\"Done\").", hint: "COUNTIF(range, criteria) — criteria can be text, number, or a comparison like \">100\"" },
+          { text: "Try: =COUNTIF(A1:A20,\">100\") to count numbers greater than 100." },
+          { text: "Use a wildcard: =COUNTIF(A1:A20,\"J*\") counts all cells starting with 'J'." },
+          { text: "Now use COUNTIFS for multiple criteria: =COUNTIFS(B1:B20,\"Done\",C1:C20,\"High\") counts rows where status is Done AND priority is High." },
+          { text: "Build a summary dashboard: pick 3 different categories and show the count of each with COUNTIF in a small table." }
+        ],
         resources: [
           { title: "COUNTIF & COUNTIFS Mastery", url: "https://www.youtube.com/watch?v=UkecLzJxaxE", duration: "16m" }
         ]
@@ -801,6 +1201,14 @@ const LEVELS = [
         title: "SUMIF, SUMIFS, AVERAGEIF",
         desc: "Conditional aggregation: sum values where criteria match. Practice single and multi-criteria versions.",
         tag: "interview",
+        steps: [
+          { text: "Create a sales table: Column A = Product name, Column B = Sales amount (10+ rows, mix of 3 products)." },
+          { text: "In an empty cell, type =SUMIF(A1:A20,\"Widget\",B1:B20) — this sums only the rows where product = 'Widget'.", hint: "Syntax: SUMIF(range_to_check, criteria, range_to_sum)" },
+          { text: "Add a Region column (C). Use SUMIFS: =SUMIFS(B1:B20,A1:A20,\"Widget\",C1:C20,\"North\") — sums Widget sales in North region only." },
+          { text: "Try AVERAGEIF: =AVERAGEIF(A1:A20,\"Widget\",B1:B20) — average sales for Widget only." },
+          { text: "Build a product summary table: use SUMIFS to fill a 3×2 grid (Products × Regions) with conditional totals." },
+          { text: "Use cell references instead of hardcoded text: =SUMIF($A$1:$A$20,E1,$B$1:$B$20) where E1 holds the product name — easier to change later." }
+        ],
         resources: [
           { title: "SUMIF & SUMIFS Tutorial", url: "https://www.youtube.com/watch?v=hYM_w9ax2R8", duration: "15m" },
           { title: "Conditional Functions Masterclass", url: "https://www.youtube.com/watch?v=rSKDkq-lpjE", duration: "25m" }
@@ -811,6 +1219,14 @@ const LEVELS = [
         title: "Text Functions: LEFT, RIGHT, MID, LEN, TRIM, CONCATENATE",
         desc: "Extract and manipulate text strings. Clean data with TRIM, combine with CONCATENATE or & operator.",
         tag: "interview",
+        steps: [
+          { text: "Put 'Hello World' in A1. Try =LEFT(A1,5) → 'Hello'. Try =RIGHT(A1,5) → 'World'." },
+          { text: "Use MID to extract from the middle: =MID(A1,7,5) starts at character 7 and extracts 5 characters → 'World'." },
+          { text: "LEN tells you how many characters: =LEN(A1) returns 11 (including the space)." },
+          { text: "Create a cell with extra spaces: '  Sales  '. Use =TRIM(A2) to remove leading/trailing spaces.", hint: "TRIM also removes extra spaces between words, keeping only single spaces" },
+          { text: "Combine text: if A1='John' and B1='Smith', try =A1&\" \"&B1 → 'John Smith'. Or use =CONCATENATE(A1,\" \",B1)." },
+          { text: "Real-world practice: given a column of email addresses, use LEFT and FIND to extract just the username (everything before the @)." }
+        ],
         resources: [
           { title: "Text Functions in Excel", url: "https://www.youtube.com/watch?v=pYs-VJoFnSo", duration: "20m" }
         ]
@@ -820,6 +1236,14 @@ const LEVELS = [
         title: "Date Functions: TODAY, NOW, DATE, DATEDIF, YEAR, MONTH",
         desc: "Work with dates programmatically. Calculate age, duration between dates, extract components.",
         tag: "interview",
+        steps: [
+          { text: "In any cell type =TODAY() and press Enter. It shows today's date and updates daily.", hint: "Excel stores dates as numbers — Jan 1, 1900 = 1, so dates can be added/subtracted" },
+          { text: "Type =NOW() to get the current date AND time." },
+          { text: "Put a birth date in A1 (e.g. 15/06/1995). Calculate age: =DATEDIF(A1,TODAY(),\"Y\") — 'Y' means whole years." },
+          { text: "Extract parts of a date: =YEAR(A1), =MONTH(A1), =DAY(A1), =WEEKDAY(A1)." },
+          { text: "Build a date using DATE function: =DATE(2024,12,25) creates December 25th, 2024." },
+          { text: "Calculate workdays between two dates: =NETWORKDAYS(A1,B1) counts business days, excluding weekends." }
+        ],
         resources: [
           { title: "Excel Date Functions Tutorial", url: "https://www.youtube.com/watch?v=N73I_8BhrOI", duration: "22m" }
         ]
@@ -837,6 +1261,14 @@ const LEVELS = [
         title: "Sort Data (Single & Multi-Level)",
         desc: "Sort A→Z, Z→A, by number, by color. Use Custom Sort for multi-column sorting.",
         tag: "essential",
+        steps: [
+          { text: "Create a table with Name, Department, and Salary columns (10+ rows). Click anywhere in the Name column." },
+          { text: "Go to Data > Sort A to Z. All rows sort alphabetically by name, columns move together.", hint: "Important: click inside the data, not just the column header, before sorting" },
+          { text: "Now sort by Salary descending: Data > Sort Z to A (with the Salary column active)." },
+          { text: "Use Custom Sort (Data > Sort) for multi-level: first sort by Department (A-Z), then within each department sort by Salary (large to small)." },
+          { text: "Add a background color to some rows, then try sorting by cell color using Custom Sort > Sort On: Cell Color." },
+          { text: "Pro tip: always ensure you have headers in row 1 and check 'My data has headers' in the Sort dialog." }
+        ],
         resources: [
           { title: "Sorting Data in Excel", url: "https://www.youtube.com/watch?v=BKXbnnRNTqk", duration: "10m" }
         ]
@@ -846,6 +1278,14 @@ const LEVELS = [
         title: "AutoFilter & Advanced Filter",
         desc: "Use dropdown filters, text/number/date filters, and Advanced Filter with criteria ranges.",
         tag: "interview",
+        steps: [
+          { text: "With your data table active, press Ctrl+Shift+L — dropdown arrows appear on every header. This is AutoFilter." },
+          { text: "Click the dropdown on Department and uncheck all except 'Sales'. Only Sales rows are visible." },
+          { text: "Click the dropdown on Salary > Number Filters > Greater Than > type 50000. Now see only Sales people earning more than $50k." },
+          { text: "Clear all filters: Data > Clear. Or click each dropdown and choose 'Clear Filter'." },
+          { text: "Try text filters: click Name dropdown > Text Filters > Begins With > type 'J' — shows only names starting with J." },
+          { text: "Advanced Filter: set up a criteria range (copy headers to empty area, add filter criteria below them). Then Data > Advanced > copy to another location for a filtered extract." }
+        ],
         resources: [
           { title: "Filtering in Excel Complete Guide", url: "https://www.youtube.com/watch?v=DYBD6rBQjxE", duration: "15m" }
         ]
@@ -855,6 +1295,14 @@ const LEVELS = [
         title: "Excel Tables (Ctrl+T)",
         desc: "Convert ranges to Tables. Understand structured references, auto-expand, total rows, and table styles.",
         tag: "interview",
+        steps: [
+          { text: "Select your data range and press Ctrl+T. Check 'My table has headers'. Your data is now an Excel Table." },
+          { text: "Notice how the table gets striped colors, filter arrows on headers, and a resize handle at the bottom-right." },
+          { text: "Add a row below the table — see how it gets auto-included and formatted? That's auto-expansion." },
+          { text: "Enable the Total Row: Table Design tab > check 'Total Row'. Use the dropdown in each total cell to pick SUM, AVERAGE, COUNT, etc." },
+          { text: "Notice how formulas in a table use structured references like =[@Salary]*0.3 instead of =C2*0.3. These adjust automatically.", hint: "Structured references make formulas much more readable and robust" },
+          { text: "Change the table style: Table Design > Table Styles. Try different color themes." }
+        ],
         resources: [
           { title: "Excel Tables — Why You Should Use Them", url: "https://www.youtube.com/watch?v=bHJMxbnUrGo", duration: "18m" }
         ]
@@ -864,6 +1312,14 @@ const LEVELS = [
         title: "Remove Duplicates & Data Validation",
         desc: "Find and remove duplicate rows. Set up dropdown lists, input messages, and error alerts with Data Validation.",
         tag: "interview",
+        steps: [
+          { text: "Create a list with intentional duplicates. Go to Data > Remove Duplicates. Select which columns define a duplicate." },
+          { text: "Excel reports how many rows were removed and how many remain." },
+          { text: "Now set up Data Validation: select a column for department names, go to Data > Data Validation > Allow: List." },
+          { text: "In the 'Source' box, type: Sales,HR,IT,Finance (comma-separated). Now a dropdown appears when users click that cell.", hint: "You can also reference a range like $F$1:$F$4 for the dropdown source — better for long lists" },
+          { text: "Add an Input Message tab: title 'Department' and message 'Choose a department from the list'. This tooltip appears on click." },
+          { text: "Set an Error Alert: if someone types something not in the list, show a 'Stop' error with a custom message — preventing invalid entries." }
+        ],
         resources: [
           { title: "Remove Duplicates & Data Validation", url: "https://www.youtube.com/watch?v=k1VUZEVuDJ8", duration: "16m" }
         ]
@@ -873,6 +1329,14 @@ const LEVELS = [
         title: "Text to Columns & Data Cleanup",
         desc: "Split delimited data (CSV-style) into columns. Use CLEAN, TRIM, SUBSTITUTE to sanitize text.",
         tag: "interview",
+        steps: [
+          { text: "Paste a column of comma-separated data like 'John,Smith,Sales,50000' into column A." },
+          { text: "Select the column, then Data > Text to Columns > Delimited > Comma. Each value splits into its own column." },
+          { text: "Try with a column of 'First Last' names: split by Space delimiter to separate first and last names." },
+          { text: "Use TRIM to remove extra spaces: =TRIM(A1). Very common in imported data." },
+          { text: "Use SUBSTITUTE to replace characters: =SUBSTITUTE(A1,\"-\",\"\") removes all dashes. Useful for cleaning phone numbers.", hint: "SUBSTITUTE is case-sensitive; use LOWER() first if needed" },
+          { text: "Combine cleanup steps: =TRIM(CLEAN(SUBSTITUTE(A1,CHAR(160),\" \"))) — this removes non-breaking spaces and invisible characters from web-pasted data." }
+        ],
         resources: [
           { title: "Text to Columns Tutorial", url: "https://www.youtube.com/watch?v=pYs-VJoFnSo&t=600", duration: "12m" }
         ]
@@ -882,6 +1346,14 @@ const LEVELS = [
         title: "Find & Replace (Including Wildcards)",
         desc: "Use Ctrl+H for Find & Replace. Master wildcards: * (any characters), ? (single character), ~ (escape).",
         tag: "essential",
+        steps: [
+          { text: "Press Ctrl+H to open Find & Replace. Type 'Sales' in Find, 'Revenue' in Replace All. Done in one click." },
+          { text: "Press Ctrl+F for Find only. Type a value and use Next/Previous to navigate through matches." },
+          { text: "Use wildcards in Find: * matches any number of characters. Try finding 'J*n' to find John, Jan, Jon, etc." },
+          { text: "? matches exactly one character: 'J?n' finds Jon but not John (John has 4 letters)." },
+          { text: "If you want to find a literal asterisk or question mark, prefix it with ~: find '~*' to find actual asterisk characters.", hint: "Common use: find cells containing formulas by searching for '=' with 'Look in: Formulas'" },
+          { text: "Use Find & Replace with formatting: click 'Options' > 'Format' to find cells with specific formatting (color, font) and replace them." }
+        ],
         resources: [
           { title: "Find & Replace Power Tips", url: "https://www.youtube.com/watch?v=oJCZPbeks48", duration: "10m" }
         ]
@@ -891,6 +1363,14 @@ const LEVELS = [
         title: "Named Ranges & Name Manager",
         desc: "Create named ranges for clearer formulas. Use Name Manager (Ctrl+F3) to organize and edit names.",
         tag: "interview",
+        steps: [
+          { text: "Select a range (e.g. your sales data A1:A20). Click the Name Box (top left, shows 'A1') and type 'SalesData'. Press Enter.", hint: "No spaces allowed in names — use underscores: Sales_Data" },
+          { text: "Now in any formula, type =SUM(SalesData) instead of =SUM(A1:A20). Much more readable!" },
+          { text: "Press Ctrl+F3 to open Name Manager. You'll see all named ranges in the workbook." },
+          { text: "In Name Manager, you can edit the name, change the range it refers to, or delete it." },
+          { text: "Use names for frequently referenced cells: name your tax rate cell 'TaxRate'. Then use it as =B2*TaxRate everywhere." },
+          { text: "Create a name that covers the entire workbook: in Name Manager, set the Scope to 'Workbook' so any sheet can use it." }
+        ],
         resources: [
           { title: "Named Ranges in Excel", url: "https://www.youtube.com/watch?v=uM3oKbf0_HI", duration: "14m" }
         ]
@@ -908,6 +1388,14 @@ const LEVELS = [
         title: "VLOOKUP — Exact & Approximate Match",
         desc: "Use VLOOKUP(value, table, col_index, FALSE/TRUE). Practice exact match lookups on employee/product data.",
         tag: "interview",
+        steps: [
+          { text: "Create a lookup table: Column A = Product IDs (P001, P002…), Column B = Product Names, Column C = Prices." },
+          { text: "In a separate area, hold a search ID (e.g. D1 = 'P002'). In E1 type: =VLOOKUP(D1,A:C,2,FALSE). This finds the Name.", hint: "The 4th argument FALSE means exact match — always use FALSE for regular lookups" },
+          { text: "Change E1 to return the price (column 3): =VLOOKUP(D1,A:C,3,FALSE)." },
+          { text: "Test what happens if you search for an ID that doesn't exist — Excel returns #N/A. Note this — it's handled in a later task." },
+          { text: "Understand limitation: VLOOKUP can only look right. If your lookup value is not in the leftmost column, VLOOKUP won't work." },
+          { text: "Try approximate match (TRUE): create a grade table (0=F, 60=D, 70=C, 80=B, 90=A), sort it ascending, then use =VLOOKUP(score,table,2,TRUE) to assign grades." }
+        ],
         resources: [
           { title: "VLOOKUP Tutorial — Beginner to Advanced", url: "https://www.youtube.com/watch?v=d3BYVQ6xIE4", duration: "25m" },
           { title: "VLOOKUP Explained in 5 Minutes", url: "https://www.youtube.com/watch?v=s_HTnQekxFE", duration: "6m" }
@@ -918,6 +1406,13 @@ const LEVELS = [
         title: "HLOOKUP for Horizontal Tables",
         desc: "Look up values in a horizontal layout. Same syntax as VLOOKUP but searches across rows.",
         tag: "essential",
+        steps: [
+          { text: "Create a horizontal table: Row 1 = month names (Jan, Feb, Mar…), Row 2 = sales figures." },
+          { text: "In a search cell below, type: =HLOOKUP(\"Feb\",1:2,2,FALSE). This finds 'Feb' in row 1 and returns the corresponding value from row 2.", hint: "HLOOKUP scans across columns (horizontally), while VLOOKUP scans down rows" },
+          { text: "The arguments mirror VLOOKUP: =HLOOKUP(lookup_value, table_array, row_index, [range_lookup])." },
+          { text: "Try with a reference instead of hardcoded text: =HLOOKUP(E1,1:3,3,FALSE) where E1 holds the search value." },
+          { text: "Note: HLOOKUP is less common than VLOOKUP. Modern Excel pros prefer INDEX/MATCH for both directions." }
+        ],
         resources: [
           { title: "HLOOKUP Tutorial", url: "https://www.youtube.com/watch?v=s_HTnQekxFE&t=200", duration: "8m" }
         ]
@@ -927,6 +1422,14 @@ const LEVELS = [
         title: "INDEX + MATCH (The Power Combo)",
         desc: "Replace VLOOKUP with INDEX/MATCH for left-lookups, flexibility, and performance. This is what experts use.",
         tag: "interview",
+        steps: [
+          { text: "First understand INDEX alone: =INDEX(A1:A10,3) returns the 3rd value in that range." },
+          { text: "Now understand MATCH alone: =MATCH(\"Apple\",A1:A10,0) returns the position (row number) of 'Apple' in the range.", hint: "0 in MATCH means exact match, just like FALSE in VLOOKUP" },
+          { text: "Combine them: =INDEX(B1:B10,MATCH(\"Apple\",A1:A10,0)). MATCH finds WHERE 'Apple' is; INDEX gets the value at that position from column B." },
+          { text: "See the power: with INDEX/MATCH, the lookup column doesn't need to be leftmost — you can look up and return ANY column." },
+          { text: "Try a left-lookup: find a name from a table where ID is in column C (right) and name is in column A (left). VLOOKUP fails here; INDEX/MATCH doesn't." },
+          { text: "Compare length: =IFERROR(INDEX($B$1:$B$100,MATCH($D2,$A$1:$A$100,0)),\"Not Found\"). Practice until this feels natural." }
+        ],
         resources: [
           { title: "INDEX MATCH — Better Than VLOOKUP", url: "https://www.youtube.com/watch?v=F264FpBDX28", duration: "20m" },
           { title: "INDEX MATCH Advanced Examples", url: "https://www.youtube.com/watch?v=ontXHp9LeFY", duration: "18m" }
@@ -937,6 +1440,14 @@ const LEVELS = [
         title: "XLOOKUP (Modern Replacement)",
         desc: "Use XLOOKUP for cleaner syntax, built-in error handling, and bidirectional search. Excel 365/2021+.",
         tag: "interview",
+        steps: [
+          { text: "XLOOKUP syntax: =XLOOKUP(search_value, lookup_array, return_array). Three simple arguments." },
+          { text: "Example: =XLOOKUP(\"P002\",A:A,C:C) finds 'P002' in column A and returns the matching value from column C.", hint: "Unlike VLOOKUP, you specify the exact return column — no column index numbers!" },
+          { text: "XLOOKUP handles errors natively: =XLOOKUP(\"P999\",A:A,C:C,\"Not Found\") — the 4th argument is the 'if not found' default." },
+          { text: "Search backwards: add 0,−1 as 5th and 6th arguments. =XLOOKUP(\"Apple\",A:A,B:B,\"Not found\",0,−1) finds the last match." },
+          { text: "XLOOKUP can return an entire row or column: =XLOOKUP(\"John\",A:A,B:D) returns all 3 columns for John's row." },
+          { text: "Compare all three: VLOOKUP (old), INDEX/MATCH (versatile), XLOOKUP (modern, cleanest). Know all three for interviews." }
+        ],
         resources: [
           { title: "XLOOKUP Complete Tutorial", url: "https://www.youtube.com/watch?v=DNjkc8nqOJg", duration: "22m" }
         ]
@@ -946,6 +1457,14 @@ const LEVELS = [
         title: "IFERROR & Error Handling in Formulas",
         desc: "Wrap lookups in IFERROR to display friendly messages instead of #N/A, #REF!, #VALUE! errors.",
         tag: "interview",
+        steps: [
+          { text: "Run a VLOOKUP on a value that doesn't exist — notice the ugly #N/A error." },
+          { text: "Wrap it: =IFERROR(VLOOKUP(D1,A:C,2,FALSE),\"Not Found\"). Now #N/A becomes 'Not Found'.", hint: "IFERROR catches ALL error types: #N/A, #REF!, #VALUE!, #DIV/0!, etc." },
+          { text: "Use empty string to show nothing: =IFERROR(VLOOKUP(...),'') — blank cell on error." },
+          { text: "For #N/A specifically, use IFNA() which is more precise: =IFNA(VLOOKUP(...),\"Not Found\"). Won't hide real errors." },
+          { text: "Handle division by zero: =IFERROR(A1/B1,0) returns 0 when B1 is blank or zero." },
+          { text: "Practice: build a lookup form where entering a non-existent ID shows a friendly 'Employee not found. Check the ID.' message." }
+        ],
         resources: [
           { title: "IFERROR and Error Handling", url: "https://www.youtube.com/watch?v=FkyrGntGw8o&t=400", duration: "10m" }
         ]
@@ -955,6 +1474,14 @@ const LEVELS = [
         title: "Two-Way Lookup (INDEX + MATCH + MATCH)",
         desc: "Look up a value at the intersection of a row and column header. Common in financial model tests.",
         tag: "interview",
+        steps: [
+          { text: "Build a 2D table: row headers = months (Jan–Dec) in column A, column headers = products (A, B, C) in row 1. Fill the inside with sales numbers." },
+          { text: "Goal: look up sales for a specific month AND product. Put month in H1, product in H2." },
+          { text: "Use double MATCH: =INDEX(B2:D13, MATCH(H1,A2:A13,0), MATCH(H2,B1:D1,0)). First MATCH finds the row; second finds the column." },
+          { text: "Test: change H1 to 'Mar' and H2 to 'B'. The formula updates to show March/Product B sales." },
+          { text: "This pattern appears in financial models, pricing tables, and HR matrices. Practice until you can write it from memory.", hint: "Think of it as: what ROW? what COLUMN? INDEX returns the cell at their intersection" },
+          { text: "Add IFERROR around the whole thing in case the user enters an invalid month or product." }
+        ],
         resources: [
           { title: "Two-Way Lookup with INDEX MATCH", url: "https://www.youtube.com/watch?v=ontXHp9LeFY&t=500", duration: "12m" }
         ]
@@ -972,6 +1499,14 @@ const LEVELS = [
         title: "Create Column, Bar, Line, and Pie Charts",
         desc: "Build the four core chart types. Choose the right chart for the right data. Customize titles, legends, axes.",
         tag: "interview",
+        steps: [
+          { text: "Select a data range (include headers), then Insert > Charts and pick Column chart. A chart appears on the sheet." },
+          { text: "When is each type best? Column: compare categories. Line: show trends over time. Bar: compare categories with long names. Pie: show proportions (use sparingly)." },
+          { text: "Double-click the chart title to edit it. Click the legend to select and move it." },
+          { text: "Right-click the chart > Select Data: change the data range, add/remove series, or edit labels." },
+          { text: "Move the chart to its own sheet: right-click chart border > Move Chart > New Sheet." },
+          { text: "Practice: create all four chart types from the same dataset. Which tells the story best?" }
+        ],
         resources: [
           { title: "Excel Charts & Graphs Tutorial", url: "https://www.youtube.com/watch?v=DAU0qqh5Q_M", duration: "30m" }
         ]
@@ -981,6 +1516,14 @@ const LEVELS = [
         title: "Format & Customize Charts",
         desc: "Change colors, fonts, add data labels, trendlines, secondary axes, and error bars. Make charts publication-ready.",
         tag: "essential",
+        steps: [
+          { text: "Right-click any bar/column in a chart > Format Data Series. Change fill color, add border, adjust gap width." },
+          { text: "Add data labels: right-click a series > Add Data Labels. Then format them: label position, font color, number format." },
+          { text: "Add a trendline: right-click a line/bar series > Add Trendline. Try Linear trendline. Check 'Display equation on chart'." },
+          { text: "Add a secondary axis: right-click a series > Format Data Series > Secondary Axis. Useful when two series have very different scales.", hint: "E.g., Revenue ($millions) and Count (units) on the same chart" },
+          { text: "Format axes: right-click an axis > Format Axis. Set min/max values, change number format, add grid lines." },
+          { text: "Apply a chart style: with chart selected, use the Chart Design tab > Chart Styles. Pick a professional-looking style." }
+        ],
         resources: [
           { title: "Chart Formatting Tips & Tricks", url: "https://www.youtube.com/watch?v=DAU0qqh5Q_M&t=800", duration: "15m" }
         ]
@@ -990,6 +1533,14 @@ const LEVELS = [
         title: "Conditional Formatting Rules",
         desc: "Highlight cells by value, use color scales, data bars, icon sets. Create custom rules with formulas.",
         tag: "interview",
+        steps: [
+          { text: "Select a range of numbers. Go to Home > Conditional Formatting > Highlight Cell Rules > Greater Than. Type 1000. Choose red fill." },
+          { text: "Remove it (Manage Rules > Delete) and try Color Scales: gradient from red (low) to green (high) across your range." },
+          { text: "Try Data Bars: each cell gets a bar proportional to its value — like a mini chart inside the cells." },
+          { text: "Try Icon Sets: cells get ↑↓→ arrows or traffic lights based on value thresholds." },
+          { text: "Create a custom formula rule: select column A, add CF rule with formula =A1>AVERAGE($A$1:$A$20). This highlights cells above average.", hint: "Note the mixed reference: row changes (A1, A2…) but the AVERAGE range stays fixed" },
+          { text: "Manage all rules: Home > Conditional Formatting > Manage Rules. Edit priorities and 'stop if true' settings." }
+        ],
         resources: [
           { title: "Conditional Formatting Complete Guide", url: "https://www.youtube.com/watch?v=K3BpkdsOmFI", duration: "22m" }
         ]
@@ -999,6 +1550,14 @@ const LEVELS = [
         title: "Sparklines (Tiny In-Cell Charts)",
         desc: "Add Line, Column, and Win/Loss sparklines to show trends inline within your data tables.",
         tag: "essential",
+        steps: [
+          { text: "Create a table with months in columns and multiple products in rows (e.g. 5 products × 6 months)." },
+          { text: "Select the cell where you want the sparkline (e.g. H2). Go to Insert > Sparklines > Line." },
+          { text: "For the data range, select the 6 monthly values (B2:G2). Click OK. A tiny chart appears in H2." },
+          { text: "Copy H2 down to H3:H6 — each row gets its own mini chart automatically." },
+          { text: "With sparklines selected, use the Sparkline tab to change type, color, add markers for high/low points." },
+          { text: "Try Column and Win/Loss sparkline types. Win/Loss is great for profit/loss data where direction matters more than magnitude." }
+        ],
         resources: [
           { title: "Sparklines in Excel", url: "https://www.youtube.com/watch?v=6GVvHR7wzbY", duration: "8m" }
         ]
@@ -1008,6 +1567,14 @@ const LEVELS = [
         title: "Combo Charts & Dynamic Chart Ranges",
         desc: "Combine chart types (e.g., bar + line). Create dynamic charts that auto-update when data grows.",
         tag: "advanced",
+        steps: [
+          { text: "Create data with two series: Revenue (large numbers) and Growth % (small decimals, 0.05–0.2)." },
+          { text: "Select both and insert a Column chart. The Growth % bars are invisible (too small relative to Revenue)." },
+          { text: "Right-click > Change Chart Type > Combo. Set Revenue to Column and Growth % to Line on Secondary Axis." },
+          { text: "Now both series are readable, the right axis shows percentages, and left axis shows dollars." },
+          { text: "For dynamic charts, convert your data to an Excel Table (Ctrl+T). Chart based on a Table auto-expands when you add rows.", hint: "Table-based charts are the easiest way to make dynamic charts without formulas" },
+          { text: "Advanced: use OFFSET and named ranges to create a dynamic chart range that shows only the last 6 months of data." }
+        ],
         resources: [
           { title: "Combo Charts & Dynamic Ranges", url: "https://www.youtube.com/watch?v=DAU0qqh5Q_M&t=1500", duration: "14m" }
         ]
@@ -1025,6 +1592,14 @@ const LEVELS = [
         title: "Create Your First Pivot Table",
         desc: "Select data, insert PivotTable, drag fields to Rows/Columns/Values/Filters. Understand the layout.",
         tag: "interview",
+        steps: [
+          { text: "Start with a clean data table (no blank rows/columns, one header per column). Click anywhere inside it." },
+          { text: "Go to Insert > PivotTable. Accept the defaults and click OK. A new sheet opens with the PivotTable panel." },
+          { text: "Drag 'Product' to the Rows area. Drag 'Revenue' to Values. You now see total revenue per product.", hint: "Pivot Tables are about summarizing — they collapse thousands of rows into a clean summary" },
+          { text: "Drag 'Region' to Columns. Now you see revenue broken down by both Product (rows) and Region (columns)." },
+          { text: "Drag 'Date' or 'Year' to Filters. Use the filter dropdown at the top to see only one year's data." },
+          { text: "Clean up: right-click a value > Number Format to add currency formatting. Rename the pivot with a descriptive name." }
+        ],
         resources: [
           { title: "Pivot Tables for Beginners — Full Tutorial", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4", duration: "30m" },
           { title: "Pivot Tables in 10 Minutes", url: "https://www.youtube.com/watch?v=nMa2bsBrEzE", duration: "11m" }
@@ -1035,6 +1610,14 @@ const LEVELS = [
         title: "Group, Sort, and Filter in Pivot Tables",
         desc: "Group dates by month/quarter/year, sort by values, apply report filters, and use Slicers.",
         tag: "interview",
+        steps: [
+          { text: "Add a date field to Rows. Right-click any date > Group. Select Months and Years. Now data shows by Month within Year." },
+          { text: "Sort a Pivot: click the dropdown on your row field > More Sort Options > Descending by Sum of Revenue." },
+          { text: "Use value filters: click the dropdown > Value Filters > Top 10. Show only the top 5 products by revenue." },
+          { text: "Insert a Slicer: PivotTable Analyze > Insert Slicer. Choose Region. Click buttons to filter the pivot visually." },
+          { text: "Insert a Timeline: PivotTable Analyze > Insert Timeline. Choose your date field. Drag the slider to filter by time period.", hint: "Slicers and Timelines are especially impressive in presentations and dashboards" },
+          { text: "Connect one Slicer to multiple Pivot Tables: right-click Slicer > Report Connections > check all related pivots." }
+        ],
         resources: [
           { title: "Pivot Table Grouping & Filtering", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=800", duration: "15m" }
         ]
@@ -1044,6 +1627,14 @@ const LEVELS = [
         title: "Calculated Fields in Pivot Tables",
         desc: "Add custom calculations inside Pivot Tables (e.g., Profit = Revenue - Cost) without modifying source data.",
         tag: "interview",
+        steps: [
+          { text: "Create a Pivot Table with Revenue and Cost in the Values area." },
+          { text: "Go to PivotTable Analyze > Fields, Items & Sets > Calculated Field." },
+          { text: "Name the field 'Profit'. In the Formula box, type =Revenue-Cost (clicking the field names from the list). Click OK.", hint: "Calculated fields appear as new columns in your pivot — no changes to source data!" },
+          { text: "Add another calculated field: 'Profit Margin' = Profit/Revenue. Format it as percentage." },
+          { text: "Caveat: Calculated fields can give inaccurate results for averages across groups. Know this limitation for interviews." },
+          { text: "Alternative: add the calculated column in your source data table instead, then pivot includes it naturally." }
+        ],
         resources: [
           { title: "Pivot Table Calculated Fields", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=1200", duration: "12m" }
         ]
@@ -1053,6 +1644,14 @@ const LEVELS = [
         title: "Pivot Charts",
         desc: "Create charts directly from Pivot Tables. Use Slicers and Timelines for interactive dashboards.",
         tag: "interview",
+        steps: [
+          { text: "Click anywhere in your Pivot Table. Go to PivotTable Analyze > PivotChart. Choose Column chart." },
+          { text: "The chart now has filter buttons (dropdowns) directly on it — you can filter the chart without using the pivot." },
+          { text: "The chart automatically updates when you rearrange the Pivot Table fields." },
+          { text: "Connect a Slicer to both the Pivot Table and Pivot Chart (Slicer > Report Connections)." },
+          { text: "Right-click the filter buttons on the chart > Hide All Field Buttons for a cleaner look when presenting." },
+          { text: "Move both the Pivot Table and Pivot Chart to a designated dashboard sheet. Arrange them neatly with Slicers." }
+        ],
         resources: [
           { title: "Pivot Charts Tutorial", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=1600", duration: "10m" }
         ]
@@ -1062,6 +1661,14 @@ const LEVELS = [
         title: "Refresh, Source Data, and Pivot Table Options",
         desc: "Change data source, refresh on open, adjust layout options, show/hide grand totals, and value field settings (% of total, running total).",
         tag: "advanced",
+        steps: [
+          { text: "Add new rows to your source data. Notice the Pivot Table doesn't update automatically — right-click > Refresh." },
+          { text: "Set auto-refresh: PivotTable Analyze > Options > Data > check 'Refresh data when opening the file'." },
+          { text: "Change the source range: PivotTable Analyze > Change Data Source. Update to include your new rows.", hint: "Pro tip: if your source is an Excel Table (Ctrl+T), the range auto-expands automatically" },
+          { text: "Right-click a value cell > Show Values As > % of Grand Total. Now see each item's share of total." },
+          { text: "Try Running Total: Show Values As > Running Total In. Select your date/row field. Values accumulate progressively." },
+          { text: "Adjust layout: PivotTable Design > Report Layout. Try Tabular Form for a more Excel-like layout vs. Compact form." }
+        ],
         resources: [
           { title: "Advanced Pivot Table Settings", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=2000", duration: "14m" }
         ]
@@ -1071,6 +1678,14 @@ const LEVELS = [
         title: "Build a Dashboard with Pivot Tables & Slicers",
         desc: "Combine multiple Pivot Tables, Pivot Charts, and Slicers on one sheet to build an interactive report.",
         tag: "practice",
+        steps: [
+          { text: "With one source data table, create 3 separate Pivot Tables: one for Revenue by Product, one by Region, one by Month." },
+          { text: "Create a Pivot Chart for each Pivot Table. Choose appropriate chart types (column, pie, line)." },
+          { text: "Create a new 'Dashboard' sheet. Move all charts and pivots there (or paste as pictures for a cleaner look)." },
+          { text: "Insert Slicers for Region and Product. Right-click each Slicer > Report Connections > connect to all 3 Pivot Tables." },
+          { text: "Now clicking a Slicer button updates all 3 charts simultaneously — true interactivity!" },
+          { text: "Final polish: hide gridlines (View > uncheck Gridlines), add a title text box, arrange charts neatly, and set a clean background." }
+        ],
         resources: [
           { title: "Excel Dashboard with Pivot Tables", url: "https://www.youtube.com/watch?v=K74_FNnlIF8", duration: "45m" }
         ]
@@ -1088,6 +1703,14 @@ const LEVELS = [
         title: "SUMPRODUCT for Multi-Criteria Calculations",
         desc: "Use SUMPRODUCT as a powerful alternative to SUMIFS for complex multi-criteria sums, weighted averages, and counts.",
         tag: "interview",
+        steps: [
+          { text: "Basic SUMPRODUCT: =SUMPRODUCT(A1:A5,B1:B5) multiplies each pair and sums the results. Great for weighted totals." },
+          { text: "Use it for multi-criteria counting: =SUMPRODUCT((A1:A100=\"Sales\")*(B1:B100=\"North\")) counts rows where both conditions are true.", hint: "The () around each condition creates an array of 1s and 0s; multiplying combines them with AND logic" },
+          { text: "Sum with multiple criteria: =SUMPRODUCT((A1:A100=\"Sales\")*(B1:B100=\"North\")*(C1:C100)) sums column C where both criteria match." },
+          { text: "Weighted average: =SUMPRODUCT(Scores*Weights)/SUM(Weights) — useful for GPA or weighted KPI calculations." },
+          { text: "Compare vs SUMIFS: SUMPRODUCT is older and works in all Excel versions. SUMIFS is usually faster for large datasets." },
+          { text: "Practice: calculate the weighted average score of students in a specific class using SUMPRODUCT." }
+        ],
         resources: [
           { title: "SUMPRODUCT Function Masterclass", url: "https://www.youtube.com/watch?v=vBPqhbFMiYg", duration: "20m" }
         ]
@@ -1097,6 +1720,14 @@ const LEVELS = [
         title: "Array Formulas & Dynamic Arrays (FILTER, SORT, UNIQUE, SEQUENCE)",
         desc: "Modern dynamic array functions that spill results across multiple cells. Game-changers in Excel 365.",
         tag: "interview",
+        steps: [
+          { text: "FILTER function: =FILTER(A1:C100,B1:B100=\"Sales\") returns all rows where column B = 'Sales'. Results spill into multiple rows automatically.", hint: "If the result overlaps another cell, you'll get a #SPILL! error — make sure the area below is empty" },
+          { text: "Add FILTER not-found message: =FILTER(A1:C100,B1:B100=\"Sales\",\"No results\")." },
+          { text: "UNIQUE: =UNIQUE(A1:A100) returns a list of unique values from column A — no duplicates." },
+          { text: "SORT: =SORT(A1:A20) returns the values sorted A-Z. =SORT(A1:B20,2,-1) sorts by column 2 descending." },
+          { text: "SEQUENCE: =SEQUENCE(10,1,1,1) generates 1 through 10. =SEQUENCE(5,3) makes a 5×3 number grid." },
+          { text: "Combine them: =SORT(UNIQUE(FILTER(A1:A100,B1:B100>1000))) — unique cities where sales > 1000, sorted alphabetically." }
+        ],
         resources: [
           { title: "Dynamic Arrays in Excel — Complete Guide", url: "https://www.youtube.com/watch?v=E3p1m0OqzGk", duration: "28m" },
           { title: "FILTER, SORT, UNIQUE Functions", url: "https://www.youtube.com/watch?v=Wl99KpTv6XE", duration: "15m" }
@@ -1107,6 +1738,14 @@ const LEVELS = [
         title: "CHOOSE, SWITCH, IFS for Complex Logic",
         desc: "Replace nested IFs with cleaner alternatives. Use CHOOSE for index-based selection.",
         tag: "advanced",
+        steps: [
+          { text: "CHOOSE: =CHOOSE(2,\"Mon\",\"Tue\",\"Wed\") returns 'Tue' (the 2nd item). Use a cell reference as the index." },
+          { text: "IFS replaces nested IFs: =IFS(A1>=90,\"A\",A1>=80,\"B\",A1>=70,\"C\",A1>=60,\"D\",TRUE,\"F\").", hint: "IFS stops at the first true condition — easier to read than nested IFs" },
+          { text: "SWITCH: =SWITCH(A1,1,\"Jan\",2,\"Feb\",3,\"Mar\",\"Unknown\"). Checks A1 against each value and returns the matching result." },
+          { text: "Compare: use SWITCH when the test value is fixed (like a code), use IFS when conditions are different comparisons." },
+          { text: "Practice: use CHOOSE with WEEKDAY to return the day name: =CHOOSE(WEEKDAY(TODAY()),\"Sun\",\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\",\"Sat\")." },
+          { text: "Rebuild your grade calculator from Level 2 using IFS instead of nested IF. Which is more readable?" }
+        ],
         resources: [
           { title: "CHOOSE, SWITCH, and IFS Functions", url: "https://www.youtube.com/watch?v=8Qg2_6w4VCE&t=400", duration: "14m" }
         ]
@@ -1116,6 +1755,14 @@ const LEVELS = [
         title: "INDIRECT, OFFSET, ADDRESS for Dynamic References",
         desc: "Build formulas that reference cells dynamically. Useful for dynamic named ranges and flexible dashboards.",
         tag: "advanced",
+        steps: [
+          { text: "INDIRECT: =INDIRECT(\"A1\") returns the value in A1. The key: the argument is text, so you can build it dynamically." },
+          { text: "Use INDIRECT with a sheet dropdown: if A1 holds a sheet name like 'Jan', then =INDIRECT(A1&\"!B5\") reads B5 from the Jan sheet.", hint: "INDIRECT is volatile — it recalculates on every change, which can slow down large workbooks" },
+          { text: "ADDRESS: =ADDRESS(2,3) returns the text '$C$2'. Combine with INDIRECT: =INDIRECT(ADDRESS(row,col)) to navigate dynamically." },
+          { text: "OFFSET: =OFFSET(A1,2,1) returns the value 2 rows down and 1 column right from A1, i.e., B3." },
+          { text: "Use OFFSET to create a dynamic range: =SUM(OFFSET(A1,0,0,10,1)) sums 10 rows. Change 10 to a cell reference for a dynamic length." },
+          { text: "Practice: make a dashboard where selecting a sheet name from a dropdown pulls a value from that sheet using INDIRECT." }
+        ],
         resources: [
           { title: "INDIRECT & OFFSET Functions", url: "https://www.youtube.com/watch?v=RAjq3fWhMKA", duration: "18m" }
         ]
@@ -1125,6 +1772,14 @@ const LEVELS = [
         title: "Text Manipulation: TEXTJOIN, SUBSTITUTE, FIND/SEARCH, VALUE",
         desc: "Advanced text operations: join with delimiter, nested substitutions, extract numbers from text.",
         tag: "interview",
+        steps: [
+          { text: "TEXTJOIN: =TEXTJOIN(\", \",TRUE,A1:A5) joins multiple cells with a comma separator. The TRUE skips blank cells.", hint: "TEXTJOIN is the improved CONCATENATE — use it whenever joining multiple cells" },
+          { text: "SUBSTITUTE: =SUBSTITUTE(A1,\"New York\",\"NY\") replaces text. Nest it: =SUBSTITUTE(SUBSTITUTE(A1,\"NYC\",\"New York\"),\"New York\",\"NY\")." },
+          { text: "FIND: =FIND(\"@\",A1) returns the position of @ in an email. SEARCH does the same but is case-insensitive." },
+          { text: "Extract username from email: =LEFT(A1,FIND(\"@\",A1)-1). Extracts everything before @." },
+          { text: "VALUE: converts text-as-numbers to real numbers: =VALUE(\"42\") returns 42 as a number. Fixes import problems." },
+          { text: "Challenge: given 'Order-2024-001', extract just the number '001' using MID, FIND, and convert it to a number with VALUE." }
+        ],
         resources: [
           { title: "Advanced Text Functions", url: "https://www.youtube.com/watch?v=pYs-VJoFnSo&t=900", duration: "18m" }
         ]
@@ -1134,6 +1789,14 @@ const LEVELS = [
         title: "LARGE, SMALL, RANK, PERCENTILE",
         desc: "Statistical ranking functions. Find the Nth largest/smallest values, rank items, and calculate percentiles.",
         tag: "interview",
+        steps: [
+          { text: "LARGE: =LARGE(A1:A20,1) returns the highest value. =LARGE(A1:A20,3) returns the 3rd highest." },
+          { text: "SMALL: mirrors LARGE. =SMALL(A1:A20,2) returns the 2nd smallest value." },
+          { text: "RANK: =RANK(A2,$A$2:$A$20,0) ranks A2 within the range. 0 = descending (largest = rank 1), 1 = ascending.", hint: "RANK gives tied values the same rank but skips the next rank — use RANK.EQ or RANK.AVG for alternatives" },
+          { text: "Use RANK to add a ranking column to a table. Sort the table by rank." },
+          { text: "PERCENTILE: =PERCENTILE(A1:A20,0.9) returns the 90th percentile — the value below which 90% of data falls." },
+          { text: "QUARTILE: =QUARTILE(A1:A20,1) = 25th percentile, 2 = median, 3 = 75th percentile. Build a 5-number summary." }
+        ],
         resources: [
           { title: "RANK, LARGE, SMALL Functions", url: "https://www.youtube.com/watch?v=Jl0Qk63z2ZY&t=1200", duration: "12m" }
         ]
@@ -1151,6 +1814,14 @@ const LEVELS = [
         title: "Goal Seek",
         desc: "Find the input value needed to achieve a desired result. Example: What price gives $100K revenue?",
         tag: "interview",
+        steps: [
+          { text: "Build a simple model: Price (B1) × Units (B2) = Revenue (B3, formula =B1*B2). Enter a current price and units." },
+          { text: "Go to Data > What-If Analysis > Goal Seek." },
+          { text: "Set cell: B3 (Revenue). To value: 100000. By changing cell: B1 (Price). Click OK." },
+          { text: "Excel calculates the price needed to hit $100K revenue given the current unit count.", hint: "Goal Seek works backwards from a target — it's algebra, but Excel does the math" },
+          { text: "Goal Seek only changes one input cell. For more inputs, use Solver (next task)." },
+          { text: "Practice: what interest rate on a $10,000 loan gives a $250/month payment? Use Goal Seek with a PMT formula." }
+        ],
         resources: [
           { title: "Goal Seek Tutorial", url: "https://www.youtube.com/watch?v=Ey79Zq0eSb0", duration: "10m" }
         ]
@@ -1160,6 +1831,14 @@ const LEVELS = [
         title: "Data Tables (One & Two Variable)",
         desc: "Create sensitivity analysis tables showing how results change with one or two changing inputs.",
         tag: "interview",
+        steps: [
+          { text: "Build a model: Loan Amount (B1), Interest Rate (B2), Years (B3), Monthly Payment (B4) = PMT formula." },
+          { text: "For a One-Variable table: list different interest rates in column D (e.g. 3%, 4%, 5%, 6%). In E1, put a reference to B4 (=B4)." },
+          { text: "Select D1:E6. Go to Data > What-If Analysis > Data Table. Column input cell: B2. Click OK.", hint: "The formula in the corner cell (E1) tells Excel what output to calculate across the table" },
+          { text: "Excel fills each row with the payment for that interest rate. Instant sensitivity table!" },
+          { text: "Two-Variable table: list rates in a column and loan amounts across a row. The corner cell holds =B4. Set both row and column input cells." },
+          { text: "Format the resulting tables with conditional formatting to highlight the best (lowest) payment options." }
+        ],
         resources: [
           { title: "Data Tables for Sensitivity Analysis", url: "https://www.youtube.com/watch?v=Ey79Zq0eSb0&t=400", duration: "15m" }
         ]
@@ -1169,6 +1848,14 @@ const LEVELS = [
         title: "Scenario Manager",
         desc: "Save multiple input scenarios (Best Case, Worst Case, Expected) and switch between them. Generate summary reports.",
         tag: "advanced",
+        steps: [
+          { text: "Build a P&L model with input cells: Revenue (B1), Costs (B2), resulting in Profit (B3 = B1-B2)." },
+          { text: "Go to Data > What-If Analysis > Scenario Manager. Click Add." },
+          { text: "Name it 'Best Case'. Set changing cells to B1:B2. Set values for optimistic scenario. Click OK." },
+          { text: "Add 'Worst Case' and 'Expected Case' scenarios with different values." },
+          { text: "Click Show to switch between scenarios — watch the model update live." },
+          { text: "Click Summary to generate a summary report showing all scenarios side by side on a new sheet.", hint: "Scenario Manager is how financial analysts present multiple projections in professional models" }
+        ],
         resources: [
           { title: "Scenario Manager in Excel", url: "https://www.youtube.com/watch?v=Ey79Zq0eSb0&t=800", duration: "12m" }
         ]
@@ -1178,6 +1865,14 @@ const LEVELS = [
         title: "Solver Add-In for Optimization",
         desc: "Set up Solver to optimize a target cell by changing variable cells subject to constraints. Linear & nonlinear.",
         tag: "advanced",
+        steps: [
+          { text: "Enable Solver: File > Options > Add-ins > Excel Add-ins > Go > check Solver Add-in. It now appears in the Data tab." },
+          { text: "Build an optimization problem: produce 3 products (A, B, C), each with different profit margins and resource requirements. Total resources are limited." },
+          { text: "Objective: maximize total profit. Go to Data > Solver. Set Objective: profit cell. Click 'Max'." },
+          { text: "Under 'By Changing Variable Cells', select the production quantities." },
+          { text: "Add Constraints: total resources used ≤ available; quantities ≥ 0; quantities must be integers (if whole units required).", hint: "Click Add, select the cell, choose <=, and enter the limit cell or value" },
+          { text: "Click Solve. Solver reports the optimal production quantities and maximum profit. Explore the Answer Report." }
+        ],
         resources: [
           { title: "Excel Solver Complete Guide", url: "https://www.youtube.com/watch?v=dRm5MEoA3OI", duration: "25m" }
         ]
@@ -1187,6 +1882,14 @@ const LEVELS = [
         title: "Consolidate Data from Multiple Sheets",
         desc: "Use Data > Consolidate and 3D references (=SUM(Sheet1:Sheet12!B2)) to aggregate across sheets.",
         tag: "interview",
+        steps: [
+          { text: "Create 3 identical-structure sheets: Jan, Feb, Mar — each with the same row/column layout of sales data." },
+          { text: "On a Summary sheet, enter in a cell: =SUM(Jan:Mar!B2). This sums B2 across all three sheets.", hint: "This is a 3D reference — it spans multiple sheets just like A1:A10 spans multiple rows" },
+          { text: "Copy the formula across all rows/columns to build a complete summary table." },
+          { text: "Try the Consolidate tool: Data > Consolidate. Choose SUM, add each sheet's data range as a reference. Check 'Top row' and 'Left column' to use labels." },
+          { text: "Consolidate can combine data from different-layout sheets or even different workbooks." },
+          { text: "Practice: create a 12-month workbook template with one sheet per month, then build a full-year summary using 3D references." }
+        ],
         resources: [
           { title: "Consolidating Data Across Sheets", url: "https://www.youtube.com/watch?v=yh-0ESOGM4A", duration: "14m" }
         ]
@@ -1204,6 +1907,14 @@ const LEVELS = [
         title: "Record a Macro",
         desc: "Use the Macro Recorder to automate a formatting task. Understand the .xlsm file format requirement.",
         tag: "essential",
+        steps: [
+          { text: "Go to View > Macros > Record Macro. Give it a name (no spaces), optional shortcut key, and description." },
+          { text: "Now perform actions: format a header row bold + green fill + white text. Apply borders. Freeze the top row." },
+          { text: "Stop recording: View > Macros > Stop Recording." },
+          { text: "Save the file. Excel will warn you to save as .xlsm (Macro-Enabled Workbook). Do so — macros cannot be saved in .xlsx.", hint: ".xlsm = .xlsx + Macros. Always use .xlsm if the workbook contains macros" },
+          { text: "Run the macro on a new unformatted sheet: View > Macros > View Macros > Run. Formatting applies instantly." },
+          { text: "Re-record the macro with your assigned shortcut key. Time yourself: formatting that took 2 minutes now takes 1 second." }
+        ],
         resources: [
           { title: "Record Your First Macro", url: "https://www.youtube.com/watch?v=5LcKnMfLTWg", duration: "12m" }
         ]
@@ -1213,6 +1924,14 @@ const LEVELS = [
         title: "Understand the VBA Editor (Alt+F11)",
         desc: "Open the VBA editor, explore Modules, the Immediate Window, and read recorded macro code.",
         tag: "essential",
+        steps: [
+          { text: "Press Alt+F11 to open the VBA Editor. You'll see the Project Explorer on the left and a code area." },
+          { text: "In the Project Explorer, expand your workbook > Modules > Module1. You'll see the code your macro recorded." },
+          { text: "Read through the code. Notice patterns: Range(\"A1\").Select, Selection.Font.Bold = True, etc." },
+          { text: "Open the Immediate Window: View > Immediate Window (or Ctrl+G). Type ?ActiveSheet.Name and press Enter — it prints the current sheet name.", hint: "The Immediate Window is like a calculator for VBA — great for testing small code snippets" },
+          { text: "Find a line in your macro that's unnecessary (e.g. .Select before formatting). Delete it and run the macro — still works?" },
+          { text: "Set a breakpoint: click the gray margin next to a code line (turns red dot). Run the macro — execution pauses there. Press F8 to step through line by line." }
+        ],
         resources: [
           { title: "VBA Editor Walkthrough", url: "https://www.youtube.com/watch?v=5LcKnMfLTWg&t=500", duration: "15m" }
         ]
@@ -1222,6 +1941,14 @@ const LEVELS = [
         title: "Write a Simple VBA Sub Procedure",
         desc: "Write Sub/End Sub, use MsgBox, InputBox, Range, Cells, loops (For/Next, Do/While), and If/Then.",
         tag: "advanced",
+        steps: [
+          { text: "In the VBA Editor, insert a new Module (right-click > Insert > Module). Type: Sub HelloWorld() then MsgBox \"Hello!\" then End Sub. Press F5 to run." },
+          { text: "Use InputBox: Dim name As String / name = InputBox(\"Enter your name:\") / MsgBox \"Hello, \" & name." },
+          { text: "Reference cells: Range(\"A1\").Value = 42 sets A1 to 42. Cells(1,1).Value = 42 does the same (row, col)." },
+          { text: "Write a For loop: For i = 1 To 10 / Cells(i,1).Value = i * 2 / Next i. This fills A1:A10 with multiples of 2.", hint: "Think of For/Next as 'repeat this block N times, counting with i'" },
+          { text: "Add an If statement: If Cells(i,1).Value > 10 Then Cells(i,2).Value = \"High\" Else Cells(i,2).Value = \"Low\" End If." },
+          { text: "Combine: write a macro that loops through column A, checks each value, and adds a label in column B — practice the full logic." }
+        ],
         resources: [
           { title: "VBA Programming for Beginners", url: "https://www.youtube.com/watch?v=KHO5NIjjAWk", duration: "40m" }
         ]
@@ -1231,6 +1958,14 @@ const LEVELS = [
         title: "Assign Macros to Buttons & Shapes",
         desc: "Create form controls or shapes and assign macros to them for one-click automation.",
         tag: "essential",
+        steps: [
+          { text: "Go to Developer tab > Insert > Form Controls > Button. Draw it on the sheet." },
+          { text: "The 'Assign Macro' dialog appears automatically. Select your macro and click OK.", hint: "Enable the Developer tab via: File > Options > Customize Ribbon > check Developer" },
+          { text: "Click the button — your macro runs without opening any menus." },
+          { text: "Rename the button: right-click > Edit Text. Type something descriptive like 'Format Report'." },
+          { text: "Alternative: draw any shape (Insert > Shapes), right-click > Assign Macro. Shapes can look much more polished than default buttons." },
+          { text: "Create a 'dashboard' with two buttons: one to format headers, one to clear all formatting. Assign different macros to each." }
+        ],
         resources: [
           { title: "Macro Buttons in Excel", url: "https://www.youtube.com/watch?v=5LcKnMfLTWg&t=900", duration: "8m" }
         ]
@@ -1240,6 +1975,14 @@ const LEVELS = [
         title: "UserForms for Data Entry",
         desc: "Build a basic UserForm with labels, textboxes, and command buttons for structured data input.",
         tag: "advanced",
+        steps: [
+          { text: "In VBA Editor: right-click project > Insert > UserForm. A blank form appears in the designer." },
+          { text: "From the Toolbox (View > Toolbox), drag: a Label ('Name:'), a TextBox next to it, another Label ('Department:'), another TextBox, and a CommandButton." },
+          { text: "Double-click the CommandButton to open its Click event handler. Write code to read the textboxes and write to the next empty row in Sheet1.", hint: "Use Me.TextBox1.Value to read the form's textbox from within the form's code" },
+          { text: "Add validation: If Me.TextBox1.Value = \"\" Then MsgBox \"Name required!\": Exit Sub." },
+          { text: "Call the UserForm from a button: in a regular module, write Sub ShowForm() / UserForm1.Show / End Sub. Assign this to a button." },
+          { text: "Test: open the form, fill in data, click the button — a new row should appear in your spreadsheet." }
+        ],
         resources: [
           { title: "VBA UserForms Tutorial", url: "https://www.youtube.com/watch?v=KHO5NIjjAWk&t=1500", duration: "20m" }
         ]
@@ -1257,6 +2000,14 @@ const LEVELS = [
         title: "Practice: Sales Report from Raw Data",
         desc: "Given a raw sales CSV: clean data, create a summary table with SUMIFS, add a Pivot Table, and build a chart. Time target: 20 min.",
         tag: "practice",
+        steps: [
+          { text: "Import a raw CSV file: Data > From Text/CSV. Review the data for issues (inconsistent formats, blanks, duplicates)." },
+          { text: "Clean the data: remove duplicates, fix date formats, standardize text casing with PROPER() or UPPER()." },
+          { text: "Convert to an Excel Table (Ctrl+T). Insert a new summary sheet." },
+          { text: "Build a summary table using SUMIFS: total revenue per product category, per region, or per month." },
+          { text: "Add a Pivot Table from the clean data. Group dates by Month and Year. Add a Slicer for Region." },
+          { text: "Insert a chart from the Pivot Table. Time yourself — if it takes more than 20 minutes, practice again until you can do it comfortably under time pressure." }
+        ],
         resources: [
           { title: "Build a Sales Report from Scratch", url: "https://www.youtube.com/watch?v=K74_FNnlIF8", duration: "35m" },
           { title: "Practice Datasets for Excel", url: "https://www.youtube.com/watch?v=opJXkbx3Pxo", duration: "10m" }
@@ -1267,6 +2018,14 @@ const LEVELS = [
         title: "Practice: Employee Data Lookup System",
         desc: "Build a lookup sheet: enter Employee ID → auto-populate Name, Department, Salary using INDEX/MATCH with error handling.",
         tag: "practice",
+        steps: [
+          { text: "Create an employee data table: ID, Name, Department, Salary, Start Date (20+ rows)." },
+          { text: "On a separate 'Lookup' sheet, create an input cell for Employee ID (yellow background to signal it's an input)." },
+          { text: "Use INDEX/MATCH to retrieve Name: =IFERROR(INDEX(Data!B:B,MATCH(A2,Data!A:A,0)),\"ID not found\")." },
+          { text: "Copy the formula pattern to retrieve Department, Salary, and Start Date — changing only the return column." },
+          { text: "Add conditional formatting: if any result shows 'ID not found', highlight the input cell in red." },
+          { text: "Add a second lookup: given a Name, find their Department. This requires MATCH on the Name column — slightly different approach. Handle duplicates gracefully." }
+        ],
         resources: [
           { title: "Employee Lookup System Tutorial", url: "https://www.youtube.com/watch?v=F264FpBDX28&t=600", duration: "15m" }
         ]
@@ -1276,6 +2035,14 @@ const LEVELS = [
         title: "Practice: Budget vs Actuals Dashboard",
         desc: "Create a budget tracker: Budget column, Actuals column, Variance with conditional formatting (green/red), and a chart.",
         tag: "practice",
+        steps: [
+          { text: "Create a table: Department, Budget, Actuals. Add columns: Variance (=Actuals-Budget) and Variance % (=Variance/Budget)." },
+          { text: "Apply conditional formatting to Variance: positive = green fill, negative = red fill." },
+          { text: "Add a data bar to the Variance % column so overbudget items visually stand out." },
+          { text: "Create a combo chart: Budget and Actuals as clustered columns, Variance % as a line on secondary axis." },
+          { text: "Add a summary section: total budget, total actuals, overall variance, % within budget using COUNTIF." },
+          { text: "Move everything to a clean dashboard layout: hide formulas by protecting the sheet (except input cells). Present-ready!" }
+        ],
         resources: [
           { title: "Budget vs Actuals Dashboard", url: "https://www.youtube.com/watch?v=K74_FNnlIF8&t=500", duration: "25m" }
         ]
@@ -1285,6 +2052,14 @@ const LEVELS = [
         title: "Practice: Data Cleaning Challenge",
         desc: "Given messy data: fix inconsistent formats, split names, remove duplicates, standardize dates, validate entries. Time target: 15 min.",
         tag: "practice",
+        steps: [
+          { text: "Start with intentionally messy data: mixed case names, inconsistent phone formats, some blank rows, duplicate entries, dates as text." },
+          { text: "Use PROPER() to fix text casing. Use TRIM() to remove extra spaces." },
+          { text: "Split 'Full Name' column into First Name and Last Name using Text to Columns or MID/LEFT/FIND formulas." },
+          { text: "Convert text-dates to real dates: use DATEVALUE() or Text to Columns with Date format selected." },
+          { text: "Remove duplicates: Data > Remove Duplicates. Check which column(s) define uniqueness." },
+          { text: "Standardize phone numbers: use SUBSTITUTE to remove dashes, dots, spaces. Then reformat with TEXT() into (###) ###-####. Time yourself." }
+        ],
         resources: [
           { title: "Data Cleaning in Excel Step by Step", url: "https://www.youtube.com/watch?v=bEfG_mgeX3w", duration: "20m" }
         ]
@@ -1294,6 +2069,14 @@ const LEVELS = [
         title: "Practice: Financial Model — Loan Calculator",
         desc: "Build a loan amortization schedule using PMT, IPMT, PPMT. Add a Data Table for rate sensitivity analysis.",
         tag: "practice",
+        steps: [
+          { text: "Set up inputs: Loan Amount (B1), Annual Rate (B2), Years (B3). Calculate Monthly Payment: =PMT(B2/12,B3*12,-B1)." },
+          { text: "Build the amortization table: columns = Period, Payment, Interest, Principal, Balance." },
+          { text: "Interest for period n: =IPMT($B$2/12,A5,$B$3*12,-$B$1). Principal: =PPMT(...) with same args.", hint: "PMT = IPMT + PPMT every period. Verify this holds by checking the sum" },
+          { text: "Opening Balance = previous Closing Balance. Closing = Opening - Principal paid." },
+          { text: "Verify: after all periods, Balance reaches zero (or very close due to rounding)." },
+          { text: "Add a Data Table: show how the monthly payment changes across different interest rates (3%–10%). This is a standard interview deliverable." }
+        ],
         resources: [
           { title: "Loan Amortization in Excel", url: "https://www.youtube.com/watch?v=6rAqJTjf1oo", duration: "22m" }
         ]
@@ -1303,6 +2086,14 @@ const LEVELS = [
         title: "Practice: Multi-Sheet Inventory Tracker",
         desc: "Track inventory across regions (separate sheets). Use 3D references, INDIRECT for dynamic sheet lookups, and a summary dashboard.",
         tag: "practice",
+        steps: [
+          { text: "Create 3 identical region sheets: North, South, East. Each has Products in column A and Stock quantities in column B." },
+          { text: "On a Summary sheet, use 3D reference: =SUM(North:East!B2) to sum B2 across all region sheets." },
+          { text: "Build a full summary table using 3D references for all products and all columns." },
+          { text: "Add a dropdown for Region selection (Data Validation). Use INDIRECT to dynamically pull data from the selected sheet: =INDIRECT(B1&\"!B2\")" },
+          { text: "Add conditional formatting to flag items where total stock < minimum threshold (e.g. < 10 units remaining)." },
+          { text: "Add a chart showing stock levels per product per region using a clustered bar chart on the summary sheet." }
+        ],
         resources: [
           { title: "Multi-Sheet Inventory System", url: "https://www.youtube.com/watch?v=yh-0ESOGM4A&t=400", duration: "18m" }
         ]
@@ -1312,6 +2103,14 @@ const LEVELS = [
         title: "Practice: Timed Mock Test (60 min)",
         desc: "Simulate a real interview test: 10 tasks covering formatting, formulas, lookups, pivot tables, and charts under timed conditions.",
         tag: "practice",
+        steps: [
+          { text: "Set a timer for 60 minutes. Open a blank workbook. Import or create sample dataset (at least 100 rows, 6+ columns)." },
+          { text: "Task list: 1) Format headers professionally 2) Create an Excel Table 3) Add SUMIFS summary 4) Build an INDEX/MATCH lookup." },
+          { text: "Continue: 5) Add IFERROR to the lookup 6) Apply Conditional Formatting 7) Create a Pivot Table by Category." },
+          { text: "Continue: 8) Add a Pivot Chart 9) Insert a Slicer 10) Build a mini dashboard on a separate sheet." },
+          { text: "When the timer ends, review what you completed and what you didn't. Note weak areas." },
+          { text: "Repeat the test weekly until you can complete all 10 tasks confidently within 60 minutes." }
+        ],
         resources: [
           { title: "Excel Interview Test — Full Practice", url: "https://www.youtube.com/watch?v=k1VUZEVuDJ8", duration: "60m" },
           { title: "Top Excel Interview Questions", url: "https://www.youtube.com/watch?v=UNISj0aKisE", duration: "25m" }
@@ -1322,6 +2121,14 @@ const LEVELS = [
         title: "Master Keyboard Shortcuts",
         desc: "Memorize essential shortcuts: Ctrl+Arrow (navigate), Ctrl+Shift+L (filter), Alt+= (AutoSum), F4 (toggle $), Ctrl+; (date), Ctrl+` (show formulas).",
         tag: "interview",
+        steps: [
+          { text: "Navigation shortcuts: Ctrl+Home (A1), Ctrl+End (last used cell), Ctrl+Arrow keys (jump to data edges)." },
+          { text: "Selection: Ctrl+Shift+Arrow (select to edge), Ctrl+Shift+End (select to last used cell), Ctrl+A (select all/table)." },
+          { text: "Formatting: Ctrl+1 (Format Cells), Ctrl+B/I/U (bold/italic/underline), Alt+H+H (fill color menu)." },
+          { text: "Formula shortcuts: Tab to autocomplete a function, F4 to lock references ($), Alt+= (AutoSum), Ctrl+` to toggle formula view.", hint: "Practice in a real sheet — muscle memory is the only way to truly learn shortcuts" },
+          { text: "Data shortcuts: Ctrl+T (Table), Ctrl+Shift+L (AutoFilter), Ctrl+; (today's date), Ctrl+D (fill down), Ctrl+R (fill right)." },
+          { text: "Make a personal cheat sheet: write out 20 shortcuts you'll use most. Practice each one 10 times until it becomes instinct." }
+        ],
         resources: [
           { title: "50 Excel Shortcuts You Need to Know", url: "https://www.youtube.com/watch?v=fvSCHKyMOoc", duration: "20m" },
           { title: "Keyboard Shortcuts Masterclass", url: "https://www.youtube.com/watch?v=GNUMrcaD_Gc", duration: "30m" }
@@ -1333,6 +2140,7 @@ const LEVELS = [
 
 // ===== STORAGE =====
 const STORAGE_KEY = "excel_hero_progress";
+const THEME_KEY = "excel_hero_theme";
 
 function loadProgress() {
   try {
@@ -1350,6 +2158,48 @@ function resetProgress() {
     location.reload();
   }
 }
+
+// ===== THEME =====
+function initTheme() {
+  const saved = localStorage.getItem(THEME_KEY) || "dark";
+  applyTheme(saved);
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const icon = document.getElementById("themeIcon");
+  const label = document.getElementById("themeLabel");
+  if (theme === "light") {
+    icon.textContent = "☀️";
+    label.textContent = "Light";
+  } else {
+    icon.textContent = "🌙";
+    label.textContent = "Dark";
+  }
+  localStorage.setItem(THEME_KEY, theme);
+}
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(current === "dark" ? "light" : "dark");
+});
+
+// ===== NAV COLLAPSIBLE =====
+const navWrapper = document.getElementById("levelNavWrapper");
+const navToggle = document.getElementById("levelNavToggle");
+const navPill = document.getElementById("navTogglePill");
+let navOpen = false;
+
+navToggle.addEventListener("click", () => {
+  navOpen = !navOpen;
+  if (navOpen) {
+    navWrapper.classList.add("open");
+    navPill.textContent = "Hide";
+  } else {
+    navWrapper.classList.remove("open");
+    navPill.textContent = "Show";
+  }
+});
 
 // ===== STATE =====
 let progress = loadProgress();
@@ -1387,7 +2237,7 @@ function renderAll() {
     const totalCount = tasks.length;
     const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
-    navHTML += `<button class="level-nav-btn" onclick="document.getElementById('${level.id}').scrollIntoView({behavior:'smooth',block:'start'})">
+    navHTML += `<button class="level-nav-btn" onclick="document.getElementById('${level.id}').scrollIntoView({behavior:'smooth',block:'start'});if(!navOpen){navToggle.click();}">
       ${level.number} <span style="color:var(--text-muted);margin-left:4px">${doneCount}/${totalCount}</span>
       <div class="nav-progress" style="width:${pct}%"></div>
     </button>`;
@@ -1413,6 +2263,28 @@ function renderAll() {
         `).join("");
       }
 
+      let stepsHTML = "";
+      if (task.steps && task.steps.length > 0) {
+        const stepsItems = task.steps.map((s, idx) => `
+          <div class="step-item">
+            <div class="step-num">${idx + 1}</div>
+            <div class="step-text">
+              ${s.text}
+              ${s.hint ? `<br><span class="step-hint">💡 ${s.hint}</span>` : ""}
+            </div>
+          </div>
+        `).join("");
+        stepsHTML = `
+          <div class="task-steps" id="steps-${task.id}">
+            <div class="task-steps-label">📋 Step-by-Step Guide</div>
+            ${stepsItems}
+          </div>
+        `;
+      }
+
+      const hasSteps = task.steps && task.steps.length > 0;
+      const hasResources = task.resources && task.resources.length > 0;
+
       tasksHTML += `
         <div class="task-card ${cardCls} ${filtered}" data-task="${task.id}" data-status="${status}">
           <div class="task-top">
@@ -1426,12 +2298,20 @@ function renderAll() {
                 <span class="task-tag tag-${task.tag}">${tagLabel}</span>
               </div>
               <p class="task-desc">${task.desc}</p>
-              ${task.resources && task.resources.length > 0 ? `
-                <button class="task-resources-toggle" onclick="toggleResources(this)">
-                  <span class="arrow">▸</span> ${task.resources.length} Resource${task.resources.length > 1 ? 's' : ''}
-                </button>
-                <div class="task-resources">${resourcesHTML}</div>
-              ` : ""}
+              <div class="task-toggles-row">
+                ${hasSteps ? `
+                  <button class="task-steps-toggle" onclick="toggleSteps(this,'${task.id}')">
+                    <span class="arrow">▸</span> ${task.steps.length} Steps
+                  </button>
+                ` : ""}
+                ${hasResources ? `
+                  <button class="task-resources-toggle" onclick="toggleResources(this)">
+                    <span class="arrow">▸</span> ${task.resources.length} Resource${task.resources.length > 1 ? 's' : ''}
+                  </button>
+                ` : ""}
+              </div>
+              ${stepsHTML}
+              ${hasResources ? `<div class="task-resources">${resourcesHTML}</div>` : ""}
             </div>
           </div>
         </div>
@@ -1488,8 +2368,21 @@ function toggleStatus(taskId) {
 
 function toggleResources(btn) {
   btn.classList.toggle("open");
-  const resources = btn.nextElementSibling;
-  resources.classList.toggle("open");
+  const resources = btn.parentElement.nextElementSibling;
+  if (resources && resources.classList.contains("task-resources")) {
+    resources.classList.toggle("open");
+  } else {
+    // fallback: find .task-resources after steps
+    const info = btn.closest(".task-info");
+    const resourcesEl = info.querySelector(".task-resources");
+    if (resourcesEl) resourcesEl.classList.toggle("open");
+  }
+}
+
+function toggleSteps(btn, taskId) {
+  btn.classList.toggle("open");
+  const stepsEl = document.getElementById("steps-" + taskId);
+  if (stepsEl) stepsEl.classList.toggle("open");
 }
 
 // ===== FILTERS =====
@@ -1503,6 +2396,7 @@ document.querySelectorAll(".filter-pill").forEach(pill => {
 });
 
 // ===== INIT =====
+initTheme();
 renderAll();
 </script>
 </body>
