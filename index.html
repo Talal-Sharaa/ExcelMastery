@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Zero → Hero | Interview Mastery Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0f0d;
+  --bg-secondary: #111a16;
+  --bg-card: #15201b;
+  --bg-card-hover: #1a2822;
+  --bg-elevated: #1e3029;
+  --border: #243d33;
+  --border-light: #2d4f41;
+  --text-primary: #e8f0ec;
+  --text-secondary: #8fa89b;
+  --text-muted: #5e7a6c;
+  --accent: #34d399;
+  --accent-dim: #1a7a52;
+  --accent-glow: rgba(52,211,153,0.15);
+  --accent-glow-strong: rgba(52,211,153,0.3);
+  --yellow: #fbbf24;
+  --yellow-dim: rgba(251,191,36,0.15);
+  --orange: #fb923c;
+  --red: #f87171;
+  --blue: #60a5fa;
+  --purple: #a78bfa;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  padding: 80px 24px 60px;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+  animation: heroPulse 6s ease-in-out infinite;
+}
+
+@keyframes heroPulse {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.8; transform: translateX(-50%) scale(1.1); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: var(--accent-glow);
+  border: 1px solid var(--accent-dim);
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  animation: fadeInDown 0.6s ease-out 0.1s both;
+}
+
+.hero h1 span { color: var(--accent); }
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 32px;
+  font-weight: 300;
+  animation: fadeInDown 0.6s ease-out 0.2s both;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  animation: fadeInDown 0.6s ease-out 0.3s both;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== PROGRESS OVERVIEW ===== */
+.progress-overview {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,15,13,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  transition: var(--transition);
+}
+
+.progress-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.progress-text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.progress-text strong {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.progress-bar-container {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  border-radius: 100px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+  border-radius: 100px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.filter-pill {
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.filter-pill:hover { border-color: var(--border-light); color: var(--text-secondary); }
+.filter-pill.active { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+
+/* ===== NAV ===== */
+.level-nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.level-nav-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.level-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.level-nav-btn .nav-progress {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ===== LEVEL SECTION ===== */
+.level-section {
+  margin-bottom: 48px;
+  animation: fadeIn 0.4s ease-out both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.level-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.level-number {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.level-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--text-primary);
+}
+
+.level-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.level-progress-mini {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.level-progress-mini strong { color: var(--accent); }
+
+/* ===== TASK CARD ===== */
+.task-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 10px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 3px; height: 100%;
+  background: var(--border);
+  transition: var(--transition);
+}
+
+.task-card:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card-hover);
+}
+
+.task-card.status-progress::before { background: var(--yellow); }
+.task-card.status-done::before { background: var(--accent); }
+.task-card.status-done { opacity: 0.7; }
+.task-card.status-done:hover { opacity: 1; }
+
+.task-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.status-toggle {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--border-light);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  margin-top: 2px;
+  position: relative;
+}
+
+.status-toggle:hover { border-color: var(--accent); background: var(--accent-glow); }
+
+.status-toggle .icon { display: none; font-size: 14px; line-height: 1; }
+
+.status-toggle.progress {
+  border-color: var(--yellow);
+  background: var(--yellow-dim);
+}
+.status-toggle.progress .icon-progress { display: block; color: var(--yellow); }
+
+.status-toggle.done {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.status-toggle.done .icon-done { display: block; color: var(--bg-primary); }
+
+.task-info { flex: 1; min-width: 0; }
+
+.task-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.task-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.task-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 2px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tag-essential { background: rgba(52,211,153,0.12); color: var(--accent); }
+.tag-interview { background: rgba(251,191,36,0.12); color: var(--yellow); }
+.tag-advanced { background: rgba(167,139,250,0.12); color: var(--purple); }
+.tag-practice { background: rgba(96,165,250,0.12); color: var(--blue); }
+
+.task-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  margin-bottom: 10px;
+}
+
+.task-resources-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-resources-toggle:hover { color: var(--accent); }
+.task-resources-toggle .arrow { transition: transform 0.2s ease; display: inline-block; }
+.task-resources-toggle.open .arrow { transform: rotate(90deg); }
+
+.task-resources {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.task-resources.open { display: block; }
+
+.resource-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 4px;
+  transition: var(--transition);
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+
+.resource-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+.resource-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #ff0000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.resource-icon svg { width: 14px; height: 14px; fill: white; }
+
+.resource-text {
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.resource-duration {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.site-footer a { color: var(--accent); text-decoration: none; }
+
+.reset-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.reset-btn:hover { background: rgba(248,113,113,0.1); border-color: var(--red); }
+
+/* ===== HIDDEN FILTER ===== */
+.task-card.filtered-out { display: none; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .progress-inner { flex-wrap: wrap; }
+  .filter-pills { margin-left: 0; width: 100%; overflow-x: auto; padding-bottom: 4px; }
+  .level-header { flex-wrap: wrap; }
+  .level-progress-mini { margin-left: 0; }
+  .stats-bar { gap: 20px; }
+  .level-nav { gap: 6px; }
+  .level-nav-btn { padding: 6px 10px; font-size: 0.65rem; }
+  .task-title-row { flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 60px 16px 40px; }
+  .main-content { padding: 20px 16px 60px; }
+  .task-card { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    COMPLETE LEARNING PATH
+  </div>
+  <h1>Excel: Zero → <span>Hero</span></h1>
+  <p>Master every Excel skill employers test for. Track your progress from absolute beginner to interview-ready expert.</p>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-value" id="totalTasks">0</span>
+      <span class="stat-label">Total Tasks</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value" id="doneTasks">0</span>
+      <span class="stat-label">Completed</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value" id="progressTasks">0</span>
+      <span class="stat-label">In Progress</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value" id="levelCount">10</span>
+      <span class="stat-label">Levels</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== STICKY PROGRESS ===== -->
+<div class="progress-overview">
+  <div class="progress-inner">
+    <span class="progress-text"><strong id="progressPercent">0%</strong> complete</span>
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
+    </div>
+    <div class="filter-pills">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="todo">To Do</button>
+      <button class="filter-pill" data-filter="progress">In Progress</button>
+      <button class="filter-pill" data-filter="done">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LEVEL NAV ===== -->
+<nav class="level-nav" id="levelNav"></nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content" id="mainContent"></main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <p>Built for mastering Excel from zero to interview hero.</p>
+  <p style="margin-top:4px;">Progress is saved automatically in your browser's local storage.</p>
+  <button class="reset-btn" onclick="resetProgress()">⟳ Reset All Progress</button>
+</footer>
+
+<script>
+// ===== DATA =====
+const LEVELS = [
+  {
+    id: "L0",
+    number: "Level 00",
+    title: "Getting Started",
+    desc: "Understand the Excel interface, navigate workbooks, and enter your first data.",
+    tasks: [
+      {
+        id: "L0T1",
+        title: "Navigate the Excel Interface",
+        desc: "Learn the Ribbon, tabs, formula bar, name box, status bar, sheet tabs, and Quick Access Toolbar.",
+        tag: "essential",
+        resources: [
+          { title: "Excel Tutorial for Beginners — Full Course", url: "https://www.youtube.com/watch?v=Vl0H-qTclOg", duration: "2h 30m" },
+          { title: "Excel Interface Explained in 10 Minutes", url: "https://www.youtube.com/watch?v=rwbho0CgEAE", duration: "12m" }
+        ]
+      },
+      {
+        id: "L0T2",
+        title: "Create, Save, and Open Workbooks",
+        desc: "Practice creating new workbooks, saving as .xlsx/.csv, using Save As, and opening files from different locations.",
+        tag: "essential",
+        resources: [
+          { title: "How to Create and Save Excel Files", url: "https://www.youtube.com/watch?v=Vl0H-qTclOg&t=300", duration: "8m" }
+        ]
+      },
+      {
+        id: "L0T3",
+        title: "Enter and Edit Data in Cells",
+        desc: "Type text, numbers, and dates. Edit cells with F2, use Undo/Redo, and navigate with keyboard shortcuts.",
+        tag: "essential",
+        resources: [
+          { title: "Data Entry Tips & Keyboard Shortcuts", url: "https://www.youtube.com/watch?v=k1VUZEVuDJ8", duration: "15m" }
+        ]
+      },
+      {
+        id: "L0T4",
+        title: "Understand Cell References (A1 style)",
+        desc: "Learn what A1, B2, ranges like A1:C10 mean, and how to select, copy, and move ranges.",
+        tag: "essential",
+        resources: [
+          { title: "Excel Cell References Explained", url: "https://www.youtube.com/watch?v=AQAFP2yb3kU", duration: "10m" }
+        ]
+      },
+      {
+        id: "L0T5",
+        title: "Use AutoFill & Flash Fill",
+        desc: "Drag the fill handle to create series (1,2,3… / Jan, Feb, Mar…). Use Flash Fill (Ctrl+E) for pattern-based entry.",
+        tag: "essential",
+        resources: [
+          { title: "AutoFill & Flash Fill in Excel", url: "https://www.youtube.com/watch?v=wV8P2R4N7GY", duration: "11m" }
+        ]
+      },
+      {
+        id: "L0T6",
+        title: "Manage Worksheets",
+        desc: "Add, rename, delete, copy, move, and color-code sheet tabs. Understand multi-sheet workbooks.",
+        tag: "essential",
+        resources: [
+          { title: "Managing Worksheets in Excel", url: "https://www.youtube.com/watch?v=aYZhwFJvsJE", duration: "8m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L1",
+    number: "Level 01",
+    title: "Formatting & Presentation",
+    desc: "Make your data look professional with formatting, alignment, and number display options.",
+    tasks: [
+      {
+        id: "L1T1",
+        title: "Format Cells: Font, Size, Color, Borders",
+        desc: "Apply bold, italic, underline, font color, fill color, and cell borders. Use the Format Painter.",
+        tag: "essential",
+        resources: [
+          { title: "Cell Formatting in Excel — Complete Guide", url: "https://www.youtube.com/watch?v=UZ5yGH__2Gg", duration: "20m" }
+        ]
+      },
+      {
+        id: "L1T2",
+        title: "Number Formatting (Currency, %, Dates, Custom)",
+        desc: "Apply number formats for currency ($), percentages (%), dates, and create custom formats like 0000 or #,##0.00.",
+        tag: "interview",
+        resources: [
+          { title: "Number Formats in Excel Deep Dive", url: "https://www.youtube.com/watch?v=1kfRycVPbao", duration: "18m" },
+          { title: "Custom Number Formats Explained", url: "https://www.youtube.com/watch?v=jRAAIsKxyIc", duration: "22m" }
+        ]
+      },
+      {
+        id: "L1T3",
+        title: "Alignment, Merge, Wrap Text, Indent",
+        desc: "Control horizontal/vertical alignment, merge & center cells, wrap text, and adjust indentation.",
+        tag: "essential",
+        resources: [
+          { title: "Excel Alignment and Text Control", url: "https://www.youtube.com/watch?v=UZ5yGH__2Gg&t=500", duration: "10m" }
+        ]
+      },
+      {
+        id: "L1T4",
+        title: "Adjust Row Heights and Column Widths",
+        desc: "Resize rows and columns manually, auto-fit to content, and set specific dimensions.",
+        tag: "essential",
+        resources: [
+          { title: "Row and Column Sizing in Excel", url: "https://www.youtube.com/watch?v=aYZhwFJvsJE", duration: "6m" }
+        ]
+      },
+      {
+        id: "L1T5",
+        title: "Freeze Panes & Split View",
+        desc: "Freeze the top row, first column, or a specific area. Use View > Split to compare distant ranges.",
+        tag: "interview",
+        resources: [
+          { title: "Freeze Panes & Split View", url: "https://www.youtube.com/watch?v=MOm-5NKFR2I", duration: "9m" }
+        ]
+      },
+      {
+        id: "L1T6",
+        title: "Print Setup: Page Layout, Headers, Margins",
+        desc: "Set print area, page orientation, margins, headers/footers, fit to page, and print preview.",
+        tag: "essential",
+        resources: [
+          { title: "Excel Print Settings Complete Guide", url: "https://www.youtube.com/watch?v=vVIlOEEzrZ0", duration: "14m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L2",
+    number: "Level 02",
+    title: "Essential Formulas",
+    desc: "Build your formula foundation — the backbone of every Excel interview test.",
+    tasks: [
+      {
+        id: "L2T1",
+        title: "Write Your First Formulas (+, -, *, /)",
+        desc: "Practice arithmetic operators in cells. Understand operator precedence (PEMDAS) and parentheses.",
+        tag: "essential",
+        resources: [
+          { title: "Excel Formulas for Beginners", url: "https://www.youtube.com/watch?v=QjpYMGRBuAQ", duration: "20m" }
+        ]
+      },
+      {
+        id: "L2T2",
+        title: "SUM, AVERAGE, MIN, MAX, COUNT",
+        desc: "Use the five most common aggregate functions. Practice on sample data sets.",
+        tag: "interview",
+        resources: [
+          { title: "SUM, AVERAGE, COUNT, MIN, MAX", url: "https://www.youtube.com/watch?v=QjpYMGRBuAQ&t=300", duration: "15m" },
+          { title: "Excel Functions for Beginners", url: "https://www.youtube.com/watch?v=Jl0Qk63z2ZY", duration: "30m" }
+        ]
+      },
+      {
+        id: "L2T3",
+        title: "Absolute vs Relative References ($)",
+        desc: "Understand A1 (relative), $A$1 (absolute), $A1 / A$1 (mixed). Practice with copy/paste formulas.",
+        tag: "interview",
+        resources: [
+          { title: "Absolute & Relative References Explained", url: "https://www.youtube.com/watch?v=AQAFP2yb3kU", duration: "12m" },
+          { title: "Dollar Sign in Excel — When & Why", url: "https://www.youtube.com/watch?v=RnpPJw7v5KE", duration: "10m" }
+        ]
+      },
+      {
+        id: "L2T4",
+        title: "IF Function & Nested IFs",
+        desc: "Write logical tests with IF(condition, true, false). Nest up to 3 levels. Use AND(), OR(), NOT() inside IF.",
+        tag: "interview",
+        resources: [
+          { title: "IF Function Complete Tutorial", url: "https://www.youtube.com/watch?v=FkyrGntGw8o", duration: "18m" },
+          { title: "Nested IF and IFS Function", url: "https://www.youtube.com/watch?v=8Qg2_6w4VCE", duration: "14m" }
+        ]
+      },
+      {
+        id: "L2T5",
+        title: "COUNTA, COUNTIF, COUNTIFS",
+        desc: "Count non-empty cells, cells matching a condition, and cells matching multiple criteria.",
+        tag: "interview",
+        resources: [
+          { title: "COUNTIF & COUNTIFS Mastery", url: "https://www.youtube.com/watch?v=UkecLzJxaxE", duration: "16m" }
+        ]
+      },
+      {
+        id: "L2T6",
+        title: "SUMIF, SUMIFS, AVERAGEIF",
+        desc: "Conditional aggregation: sum values where criteria match. Practice single and multi-criteria versions.",
+        tag: "interview",
+        resources: [
+          { title: "SUMIF & SUMIFS Tutorial", url: "https://www.youtube.com/watch?v=hYM_w9ax2R8", duration: "15m" },
+          { title: "Conditional Functions Masterclass", url: "https://www.youtube.com/watch?v=rSKDkq-lpjE", duration: "25m" }
+        ]
+      },
+      {
+        id: "L2T7",
+        title: "Text Functions: LEFT, RIGHT, MID, LEN, TRIM, CONCATENATE",
+        desc: "Extract and manipulate text strings. Clean data with TRIM, combine with CONCATENATE or & operator.",
+        tag: "interview",
+        resources: [
+          { title: "Text Functions in Excel", url: "https://www.youtube.com/watch?v=pYs-VJoFnSo", duration: "20m" }
+        ]
+      },
+      {
+        id: "L2T8",
+        title: "Date Functions: TODAY, NOW, DATE, DATEDIF, YEAR, MONTH",
+        desc: "Work with dates programmatically. Calculate age, duration between dates, extract components.",
+        tag: "interview",
+        resources: [
+          { title: "Excel Date Functions Tutorial", url: "https://www.youtube.com/watch?v=N73I_8BhrOI", duration: "22m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L3",
+    number: "Level 03",
+    title: "Data Management",
+    desc: "Sort, filter, and structure data like a pro — critical for real-world Excel work.",
+    tasks: [
+      {
+        id: "L3T1",
+        title: "Sort Data (Single & Multi-Level)",
+        desc: "Sort A→Z, Z→A, by number, by color. Use Custom Sort for multi-column sorting.",
+        tag: "essential",
+        resources: [
+          { title: "Sorting Data in Excel", url: "https://www.youtube.com/watch?v=BKXbnnRNTqk", duration: "10m" }
+        ]
+      },
+      {
+        id: "L3T2",
+        title: "AutoFilter & Advanced Filter",
+        desc: "Use dropdown filters, text/number/date filters, and Advanced Filter with criteria ranges.",
+        tag: "interview",
+        resources: [
+          { title: "Filtering in Excel Complete Guide", url: "https://www.youtube.com/watch?v=DYBD6rBQjxE", duration: "15m" }
+        ]
+      },
+      {
+        id: "L3T3",
+        title: "Excel Tables (Ctrl+T)",
+        desc: "Convert ranges to Tables. Understand structured references, auto-expand, total rows, and table styles.",
+        tag: "interview",
+        resources: [
+          { title: "Excel Tables — Why You Should Use Them", url: "https://www.youtube.com/watch?v=bHJMxbnUrGo", duration: "18m" }
+        ]
+      },
+      {
+        id: "L3T4",
+        title: "Remove Duplicates & Data Validation",
+        desc: "Find and remove duplicate rows. Set up dropdown lists, input messages, and error alerts with Data Validation.",
+        tag: "interview",
+        resources: [
+          { title: "Remove Duplicates & Data Validation", url: "https://www.youtube.com/watch?v=k1VUZEVuDJ8", duration: "16m" }
+        ]
+      },
+      {
+        id: "L3T5",
+        title: "Text to Columns & Data Cleanup",
+        desc: "Split delimited data (CSV-style) into columns. Use CLEAN, TRIM, SUBSTITUTE to sanitize text.",
+        tag: "interview",
+        resources: [
+          { title: "Text to Columns Tutorial", url: "https://www.youtube.com/watch?v=pYs-VJoFnSo&t=600", duration: "12m" }
+        ]
+      },
+      {
+        id: "L3T6",
+        title: "Find & Replace (Including Wildcards)",
+        desc: "Use Ctrl+H for Find & Replace. Master wildcards: * (any characters), ? (single character), ~ (escape).",
+        tag: "essential",
+        resources: [
+          { title: "Find & Replace Power Tips", url: "https://www.youtube.com/watch?v=oJCZPbeks48", duration: "10m" }
+        ]
+      },
+      {
+        id: "L3T7",
+        title: "Named Ranges & Name Manager",
+        desc: "Create named ranges for clearer formulas. Use Name Manager (Ctrl+F3) to organize and edit names.",
+        tag: "interview",
+        resources: [
+          { title: "Named Ranges in Excel", url: "https://www.youtube.com/watch?v=uM3oKbf0_HI", duration: "14m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L4",
+    number: "Level 04",
+    title: "Lookup & Reference Formulas",
+    desc: "The #1 skill tested in Excel interviews. Master these and you're halfway there.",
+    tasks: [
+      {
+        id: "L4T1",
+        title: "VLOOKUP — Exact & Approximate Match",
+        desc: "Use VLOOKUP(value, table, col_index, FALSE/TRUE). Practice exact match lookups on employee/product data.",
+        tag: "interview",
+        resources: [
+          { title: "VLOOKUP Tutorial — Beginner to Advanced", url: "https://www.youtube.com/watch?v=d3BYVQ6xIE4", duration: "25m" },
+          { title: "VLOOKUP Explained in 5 Minutes", url: "https://www.youtube.com/watch?v=s_HTnQekxFE", duration: "6m" }
+        ]
+      },
+      {
+        id: "L4T2",
+        title: "HLOOKUP for Horizontal Tables",
+        desc: "Look up values in a horizontal layout. Same syntax as VLOOKUP but searches across rows.",
+        tag: "essential",
+        resources: [
+          { title: "HLOOKUP Tutorial", url: "https://www.youtube.com/watch?v=s_HTnQekxFE&t=200", duration: "8m" }
+        ]
+      },
+      {
+        id: "L4T3",
+        title: "INDEX + MATCH (The Power Combo)",
+        desc: "Replace VLOOKUP with INDEX/MATCH for left-lookups, flexibility, and performance. This is what experts use.",
+        tag: "interview",
+        resources: [
+          { title: "INDEX MATCH — Better Than VLOOKUP", url: "https://www.youtube.com/watch?v=F264FpBDX28", duration: "20m" },
+          { title: "INDEX MATCH Advanced Examples", url: "https://www.youtube.com/watch?v=ontXHp9LeFY", duration: "18m" }
+        ]
+      },
+      {
+        id: "L4T4",
+        title: "XLOOKUP (Modern Replacement)",
+        desc: "Use XLOOKUP for cleaner syntax, built-in error handling, and bidirectional search. Excel 365/2021+.",
+        tag: "interview",
+        resources: [
+          { title: "XLOOKUP Complete Tutorial", url: "https://www.youtube.com/watch?v=DNjkc8nqOJg", duration: "22m" }
+        ]
+      },
+      {
+        id: "L4T5",
+        title: "IFERROR & Error Handling in Formulas",
+        desc: "Wrap lookups in IFERROR to display friendly messages instead of #N/A, #REF!, #VALUE! errors.",
+        tag: "interview",
+        resources: [
+          { title: "IFERROR and Error Handling", url: "https://www.youtube.com/watch?v=FkyrGntGw8o&t=400", duration: "10m" }
+        ]
+      },
+      {
+        id: "L4T6",
+        title: "Two-Way Lookup (INDEX + MATCH + MATCH)",
+        desc: "Look up a value at the intersection of a row and column header. Common in financial model tests.",
+        tag: "interview",
+        resources: [
+          { title: "Two-Way Lookup with INDEX MATCH", url: "https://www.youtube.com/watch?v=ontXHp9LeFY&t=500", duration: "12m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L5",
+    number: "Level 05",
+    title: "Data Visualization",
+    desc: "Transform raw numbers into compelling charts and visual indicators.",
+    tasks: [
+      {
+        id: "L5T1",
+        title: "Create Column, Bar, Line, and Pie Charts",
+        desc: "Build the four core chart types. Choose the right chart for the right data. Customize titles, legends, axes.",
+        tag: "interview",
+        resources: [
+          { title: "Excel Charts & Graphs Tutorial", url: "https://www.youtube.com/watch?v=DAU0qqh5Q_M", duration: "30m" }
+        ]
+      },
+      {
+        id: "L5T2",
+        title: "Format & Customize Charts",
+        desc: "Change colors, fonts, add data labels, trendlines, secondary axes, and error bars. Make charts publication-ready.",
+        tag: "essential",
+        resources: [
+          { title: "Chart Formatting Tips & Tricks", url: "https://www.youtube.com/watch?v=DAU0qqh5Q_M&t=800", duration: "15m" }
+        ]
+      },
+      {
+        id: "L5T3",
+        title: "Conditional Formatting Rules",
+        desc: "Highlight cells by value, use color scales, data bars, icon sets. Create custom rules with formulas.",
+        tag: "interview",
+        resources: [
+          { title: "Conditional Formatting Complete Guide", url: "https://www.youtube.com/watch?v=K3BpkdsOmFI", duration: "22m" }
+        ]
+      },
+      {
+        id: "L5T4",
+        title: "Sparklines (Tiny In-Cell Charts)",
+        desc: "Add Line, Column, and Win/Loss sparklines to show trends inline within your data tables.",
+        tag: "essential",
+        resources: [
+          { title: "Sparklines in Excel", url: "https://www.youtube.com/watch?v=6GVvHR7wzbY", duration: "8m" }
+        ]
+      },
+      {
+        id: "L5T5",
+        title: "Combo Charts & Dynamic Chart Ranges",
+        desc: "Combine chart types (e.g., bar + line). Create dynamic charts that auto-update when data grows.",
+        tag: "advanced",
+        resources: [
+          { title: "Combo Charts & Dynamic Ranges", url: "https://www.youtube.com/watch?v=DAU0qqh5Q_M&t=1500", duration: "14m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L6",
+    number: "Level 06",
+    title: "Pivot Tables & Pivot Charts",
+    desc: "The #1 interview skill after lookups. Employers test this constantly.",
+    tasks: [
+      {
+        id: "L6T1",
+        title: "Create Your First Pivot Table",
+        desc: "Select data, insert PivotTable, drag fields to Rows/Columns/Values/Filters. Understand the layout.",
+        tag: "interview",
+        resources: [
+          { title: "Pivot Tables for Beginners — Full Tutorial", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4", duration: "30m" },
+          { title: "Pivot Tables in 10 Minutes", url: "https://www.youtube.com/watch?v=nMa2bsBrEzE", duration: "11m" }
+        ]
+      },
+      {
+        id: "L6T2",
+        title: "Group, Sort, and Filter in Pivot Tables",
+        desc: "Group dates by month/quarter/year, sort by values, apply report filters, and use Slicers.",
+        tag: "interview",
+        resources: [
+          { title: "Pivot Table Grouping & Filtering", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=800", duration: "15m" }
+        ]
+      },
+      {
+        id: "L6T3",
+        title: "Calculated Fields in Pivot Tables",
+        desc: "Add custom calculations inside Pivot Tables (e.g., Profit = Revenue - Cost) without modifying source data.",
+        tag: "interview",
+        resources: [
+          { title: "Pivot Table Calculated Fields", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=1200", duration: "12m" }
+        ]
+      },
+      {
+        id: "L6T4",
+        title: "Pivot Charts",
+        desc: "Create charts directly from Pivot Tables. Use Slicers and Timelines for interactive dashboards.",
+        tag: "interview",
+        resources: [
+          { title: "Pivot Charts Tutorial", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=1600", duration: "10m" }
+        ]
+      },
+      {
+        id: "L6T5",
+        title: "Refresh, Source Data, and Pivot Table Options",
+        desc: "Change data source, refresh on open, adjust layout options, show/hide grand totals, and value field settings (% of total, running total).",
+        tag: "advanced",
+        resources: [
+          { title: "Advanced Pivot Table Settings", url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=2000", duration: "14m" }
+        ]
+      },
+      {
+        id: "L6T6",
+        title: "Build a Dashboard with Pivot Tables & Slicers",
+        desc: "Combine multiple Pivot Tables, Pivot Charts, and Slicers on one sheet to build an interactive report.",
+        tag: "practice",
+        resources: [
+          { title: "Excel Dashboard with Pivot Tables", url: "https://www.youtube.com/watch?v=K74_FNnlIF8", duration: "45m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L7",
+    number: "Level 07",
+    title: "Advanced Formulas",
+    desc: "Level up with array formulas, advanced text manipulation, and powerful logical constructs.",
+    tasks: [
+      {
+        id: "L7T1",
+        title: "SUMPRODUCT for Multi-Criteria Calculations",
+        desc: "Use SUMPRODUCT as a powerful alternative to SUMIFS for complex multi-criteria sums, weighted averages, and counts.",
+        tag: "interview",
+        resources: [
+          { title: "SUMPRODUCT Function Masterclass", url: "https://www.youtube.com/watch?v=vBPqhbFMiYg", duration: "20m" }
+        ]
+      },
+      {
+        id: "L7T2",
+        title: "Array Formulas & Dynamic Arrays (FILTER, SORT, UNIQUE, SEQUENCE)",
+        desc: "Modern dynamic array functions that spill results across multiple cells. Game-changers in Excel 365.",
+        tag: "interview",
+        resources: [
+          { title: "Dynamic Arrays in Excel — Complete Guide", url: "https://www.youtube.com/watch?v=E3p1m0OqzGk", duration: "28m" },
+          { title: "FILTER, SORT, UNIQUE Functions", url: "https://www.youtube.com/watch?v=Wl99KpTv6XE", duration: "15m" }
+        ]
+      },
+      {
+        id: "L7T3",
+        title: "CHOOSE, SWITCH, IFS for Complex Logic",
+        desc: "Replace nested IFs with cleaner alternatives. Use CHOOSE for index-based selection.",
+        tag: "advanced",
+        resources: [
+          { title: "CHOOSE, SWITCH, and IFS Functions", url: "https://www.youtube.com/watch?v=8Qg2_6w4VCE&t=400", duration: "14m" }
+        ]
+      },
+      {
+        id: "L7T4",
+        title: "INDIRECT, OFFSET, ADDRESS for Dynamic References",
+        desc: "Build formulas that reference cells dynamically. Useful for dynamic named ranges and flexible dashboards.",
+        tag: "advanced",
+        resources: [
+          { title: "INDIRECT & OFFSET Functions", url: "https://www.youtube.com/watch?v=RAjq3fWhMKA", duration: "18m" }
+        ]
+      },
+      {
+        id: "L7T5",
+        title: "Text Manipulation: TEXTJOIN, SUBSTITUTE, FIND/SEARCH, VALUE",
+        desc: "Advanced text operations: join with delimiter, nested substitutions, extract numbers from text.",
+        tag: "interview",
+        resources: [
+          { title: "Advanced Text Functions", url: "https://www.youtube.com/watch?v=pYs-VJoFnSo&t=900", duration: "18m" }
+        ]
+      },
+      {
+        id: "L7T6",
+        title: "LARGE, SMALL, RANK, PERCENTILE",
+        desc: "Statistical ranking functions. Find the Nth largest/smallest values, rank items, and calculate percentiles.",
+        tag: "interview",
+        resources: [
+          { title: "RANK, LARGE, SMALL Functions", url: "https://www.youtube.com/watch?v=Jl0Qk63z2ZY&t=1200", duration: "12m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L8",
+    number: "Level 08",
+    title: "What-If Analysis & Data Tools",
+    desc: "Scenario modeling, goal seeking, and solver — tools that separate intermediate from advanced users.",
+    tasks: [
+      {
+        id: "L8T1",
+        title: "Goal Seek",
+        desc: "Find the input value needed to achieve a desired result. Example: What price gives $100K revenue?",
+        tag: "interview",
+        resources: [
+          { title: "Goal Seek Tutorial", url: "https://www.youtube.com/watch?v=Ey79Zq0eSb0", duration: "10m" }
+        ]
+      },
+      {
+        id: "L8T2",
+        title: "Data Tables (One & Two Variable)",
+        desc: "Create sensitivity analysis tables showing how results change with one or two changing inputs.",
+        tag: "interview",
+        resources: [
+          { title: "Data Tables for Sensitivity Analysis", url: "https://www.youtube.com/watch?v=Ey79Zq0eSb0&t=400", duration: "15m" }
+        ]
+      },
+      {
+        id: "L8T3",
+        title: "Scenario Manager",
+        desc: "Save multiple input scenarios (Best Case, Worst Case, Expected) and switch between them. Generate summary reports.",
+        tag: "advanced",
+        resources: [
+          { title: "Scenario Manager in Excel", url: "https://www.youtube.com/watch?v=Ey79Zq0eSb0&t=800", duration: "12m" }
+        ]
+      },
+      {
+        id: "L8T4",
+        title: "Solver Add-In for Optimization",
+        desc: "Set up Solver to optimize a target cell by changing variable cells subject to constraints. Linear & nonlinear.",
+        tag: "advanced",
+        resources: [
+          { title: "Excel Solver Complete Guide", url: "https://www.youtube.com/watch?v=dRm5MEoA3OI", duration: "25m" }
+        ]
+      },
+      {
+        id: "L8T5",
+        title: "Consolidate Data from Multiple Sheets",
+        desc: "Use Data > Consolidate and 3D references (=SUM(Sheet1:Sheet12!B2)) to aggregate across sheets.",
+        tag: "interview",
+        resources: [
+          { title: "Consolidating Data Across Sheets", url: "https://www.youtube.com/watch?v=yh-0ESOGM4A", duration: "14m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L9",
+    number: "Level 09",
+    title: "Macros & VBA Basics",
+    desc: "Automate repetitive tasks. Even basic macro knowledge impresses in interviews.",
+    tasks: [
+      {
+        id: "L9T1",
+        title: "Record a Macro",
+        desc: "Use the Macro Recorder to automate a formatting task. Understand the .xlsm file format requirement.",
+        tag: "essential",
+        resources: [
+          { title: "Record Your First Macro", url: "https://www.youtube.com/watch?v=5LcKnMfLTWg", duration: "12m" }
+        ]
+      },
+      {
+        id: "L9T2",
+        title: "Understand the VBA Editor (Alt+F11)",
+        desc: "Open the VBA editor, explore Modules, the Immediate Window, and read recorded macro code.",
+        tag: "essential",
+        resources: [
+          { title: "VBA Editor Walkthrough", url: "https://www.youtube.com/watch?v=5LcKnMfLTWg&t=500", duration: "15m" }
+        ]
+      },
+      {
+        id: "L9T3",
+        title: "Write a Simple VBA Sub Procedure",
+        desc: "Write Sub/End Sub, use MsgBox, InputBox, Range, Cells, loops (For/Next, Do/While), and If/Then.",
+        tag: "advanced",
+        resources: [
+          { title: "VBA Programming for Beginners", url: "https://www.youtube.com/watch?v=KHO5NIjjAWk", duration: "40m" }
+        ]
+      },
+      {
+        id: "L9T4",
+        title: "Assign Macros to Buttons & Shapes",
+        desc: "Create form controls or shapes and assign macros to them for one-click automation.",
+        tag: "essential",
+        resources: [
+          { title: "Macro Buttons in Excel", url: "https://www.youtube.com/watch?v=5LcKnMfLTWg&t=900", duration: "8m" }
+        ]
+      },
+      {
+        id: "L9T5",
+        title: "UserForms for Data Entry",
+        desc: "Build a basic UserForm with labels, textboxes, and command buttons for structured data input.",
+        tag: "advanced",
+        resources: [
+          { title: "VBA UserForms Tutorial", url: "https://www.youtube.com/watch?v=KHO5NIjjAWk&t=1500", duration: "20m" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "L10",
+    number: "Level 10",
+    title: "Interview Test Scenarios",
+    desc: "Real-world scenarios modeled after actual Excel proficiency tests used by employers.",
+    tasks: [
+      {
+        id: "L10T1",
+        title: "Practice: Sales Report from Raw Data",
+        desc: "Given a raw sales CSV: clean data, create a summary table with SUMIFS, add a Pivot Table, and build a chart. Time target: 20 min.",
+        tag: "practice",
+        resources: [
+          { title: "Build a Sales Report from Scratch", url: "https://www.youtube.com/watch?v=K74_FNnlIF8", duration: "35m" },
+          { title: "Practice Datasets for Excel", url: "https://www.youtube.com/watch?v=opJXkbx3Pxo", duration: "10m" }
+        ]
+      },
+      {
+        id: "L10T2",
+        title: "Practice: Employee Data Lookup System",
+        desc: "Build a lookup sheet: enter Employee ID → auto-populate Name, Department, Salary using INDEX/MATCH with error handling.",
+        tag: "practice",
+        resources: [
+          { title: "Employee Lookup System Tutorial", url: "https://www.youtube.com/watch?v=F264FpBDX28&t=600", duration: "15m" }
+        ]
+      },
+      {
+        id: "L10T3",
+        title: "Practice: Budget vs Actuals Dashboard",
+        desc: "Create a budget tracker: Budget column, Actuals column, Variance with conditional formatting (green/red), and a chart.",
+        tag: "practice",
+        resources: [
+          { title: "Budget vs Actuals Dashboard", url: "https://www.youtube.com/watch?v=K74_FNnlIF8&t=500", duration: "25m" }
+        ]
+      },
+      {
+        id: "L10T4",
+        title: "Practice: Data Cleaning Challenge",
+        desc: "Given messy data: fix inconsistent formats, split names, remove duplicates, standardize dates, validate entries. Time target: 15 min.",
+        tag: "practice",
+        resources: [
+          { title: "Data Cleaning in Excel Step by Step", url: "https://www.youtube.com/watch?v=bEfG_mgeX3w", duration: "20m" }
+        ]
+      },
+      {
+        id: "L10T5",
+        title: "Practice: Financial Model — Loan Calculator",
+        desc: "Build a loan amortization schedule using PMT, IPMT, PPMT. Add a Data Table for rate sensitivity analysis.",
+        tag: "practice",
+        resources: [
+          { title: "Loan Amortization in Excel", url: "https://www.youtube.com/watch?v=6rAqJTjf1oo", duration: "22m" }
+        ]
+      },
+      {
+        id: "L10T6",
+        title: "Practice: Multi-Sheet Inventory Tracker",
+        desc: "Track inventory across regions (separate sheets). Use 3D references, INDIRECT for dynamic sheet lookups, and a summary dashboard.",
+        tag: "practice",
+        resources: [
+          { title: "Multi-Sheet Inventory System", url: "https://www.youtube.com/watch?v=yh-0ESOGM4A&t=400", duration: "18m" }
+        ]
+      },
+      {
+        id: "L10T7",
+        title: "Practice: Timed Mock Test (60 min)",
+        desc: "Simulate a real interview test: 10 tasks covering formatting, formulas, lookups, pivot tables, and charts under timed conditions.",
+        tag: "practice",
+        resources: [
+          { title: "Excel Interview Test — Full Practice", url: "https://www.youtube.com/watch?v=k1VUZEVuDJ8", duration: "60m" },
+          { title: "Top Excel Interview Questions", url: "https://www.youtube.com/watch?v=UNISj0aKisE", duration: "25m" }
+        ]
+      },
+      {
+        id: "L10T8",
+        title: "Master Keyboard Shortcuts",
+        desc: "Memorize essential shortcuts: Ctrl+Arrow (navigate), Ctrl+Shift+L (filter), Alt+= (AutoSum), F4 (toggle $), Ctrl+; (date), Ctrl+` (show formulas).",
+        tag: "interview",
+        resources: [
+          { title: "50 Excel Shortcuts You Need to Know", url: "https://www.youtube.com/watch?v=fvSCHKyMOoc", duration: "20m" },
+          { title: "Keyboard Shortcuts Masterclass", url: "https://www.youtube.com/watch?v=GNUMrcaD_Gc", duration: "30m" }
+        ]
+      }
+    ]
+  }
+];
+
+// ===== STORAGE =====
+const STORAGE_KEY = "excel_hero_progress";
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch { return {}; }
+}
+
+function saveProgress(progress) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+function resetProgress() {
+  if (confirm("Reset all progress? This cannot be undone.")) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+}
+
+// ===== STATE =====
+let progress = loadProgress();
+let activeFilter = "all";
+
+// ===== RENDER =====
+function getNextStatus(current) {
+  if (!current || current === "todo") return "progress";
+  if (current === "progress") return "done";
+  return "todo";
+}
+
+function getStatusClass(status) {
+  if (status === "progress") return "progress";
+  if (status === "done") return "done";
+  return "";
+}
+
+function getCardStatusClass(status) {
+  if (status === "progress") return "status-progress";
+  if (status === "done") return "status-done";
+  return "";
+}
+
+function renderAll() {
+  const main = document.getElementById("mainContent");
+  const nav = document.getElementById("levelNav");
+  
+  let mainHTML = "";
+  let navHTML = "";
+
+  LEVELS.forEach((level, li) => {
+    const tasks = level.tasks;
+    const doneCount = tasks.filter(t => progress[t.id] === "done").length;
+    const totalCount = tasks.length;
+    const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+    navHTML += `<button class="level-nav-btn" onclick="document.getElementById('${level.id}').scrollIntoView({behavior:'smooth',block:'start'})">
+      ${level.number} <span style="color:var(--text-muted);margin-left:4px">${doneCount}/${totalCount}</span>
+      <div class="nav-progress" style="width:${pct}%"></div>
+    </button>`;
+
+    let tasksHTML = "";
+    tasks.forEach(task => {
+      const status = progress[task.id] || "todo";
+      const statusCls = getStatusClass(status);
+      const cardCls = getCardStatusClass(status);
+      const tagLabel = task.tag.charAt(0).toUpperCase() + task.tag.slice(1);
+      const filtered = (activeFilter !== "all" && activeFilter !== status && !(activeFilter === "todo" && !progress[task.id])) ? "filtered-out" : "";
+
+      let resourcesHTML = "";
+      if (task.resources && task.resources.length > 0) {
+        resourcesHTML = task.resources.map(r => `
+          <a href="${r.url}" target="_blank" rel="noopener" class="resource-item">
+            <div class="resource-icon">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="resource-text">${r.title}</span>
+            <span class="resource-duration">${r.duration}</span>
+          </a>
+        `).join("");
+      }
+
+      tasksHTML += `
+        <div class="task-card ${cardCls} ${filtered}" data-task="${task.id}" data-status="${status}">
+          <div class="task-top">
+            <button class="status-toggle ${statusCls}" onclick="toggleStatus('${task.id}')" title="Click to change status">
+              <span class="icon icon-progress">◐</span>
+              <span class="icon icon-done">✓</span>
+            </button>
+            <div class="task-info">
+              <div class="task-title-row">
+                <span class="task-title">${task.title}</span>
+                <span class="task-tag tag-${task.tag}">${tagLabel}</span>
+              </div>
+              <p class="task-desc">${task.desc}</p>
+              ${task.resources && task.resources.length > 0 ? `
+                <button class="task-resources-toggle" onclick="toggleResources(this)">
+                  <span class="arrow">▸</span> ${task.resources.length} Resource${task.resources.length > 1 ? 's' : ''}
+                </button>
+                <div class="task-resources">${resourcesHTML}</div>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    mainHTML += `
+      <section class="level-section" id="${level.id}">
+        <div class="level-header">
+          <span class="level-number">${level.number}</span>
+          <h2 class="level-title">${level.title}</h2>
+          <span class="level-progress-mini"><strong>${doneCount}</strong>/${totalCount} done</span>
+        </div>
+        <p class="level-desc">${level.desc}</p>
+        ${tasksHTML}
+      </section>
+    `;
+  });
+
+  main.innerHTML = mainHTML;
+  nav.innerHTML = navHTML;
+  updateGlobalStats();
+}
+
+function updateGlobalStats() {
+  let total = 0, done = 0, prog = 0;
+  LEVELS.forEach(l => l.tasks.forEach(t => {
+    total++;
+    const s = progress[t.id];
+    if (s === "done") done++;
+    else if (s === "progress") prog++;
+  }));
+
+  document.getElementById("totalTasks").textContent = total;
+  document.getElementById("doneTasks").textContent = done;
+  document.getElementById("progressTasks").textContent = prog;
+
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progressPercent").textContent = pct + "%";
+  document.getElementById("progressBarFill").style.width = pct + "%";
+}
+
+function toggleStatus(taskId) {
+  const current = progress[taskId] || "todo";
+  const next = getNextStatus(current);
+  if (next === "todo") {
+    delete progress[taskId];
+  } else {
+    progress[taskId] = next;
+  }
+  saveProgress(progress);
+  renderAll();
+}
+
+function toggleResources(btn) {
+  btn.classList.toggle("open");
+  const resources = btn.nextElementSibling;
+  resources.classList.toggle("open");
+}
+
+// ===== FILTERS =====
+document.querySelectorAll(".filter-pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    activeFilter = pill.dataset.filter;
+    renderAll();
+  });
+});
+
+// ===== INIT =====
+renderAll();
+</script>
+</body>
+</html>
