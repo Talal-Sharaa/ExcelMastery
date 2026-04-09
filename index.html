@@ -6,7 +6,7 @@
 <title>Excel Zero → Hero | Interview Mastery Path</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ===== DARK THEME (default) ===== */
 :root, [data-theme="dark"] {
@@ -72,6 +72,41 @@
   --scrollbar-thumb-hover: #a8c9ba;
   --steps-bg: #eef5f1;
   --steps-border: #c8ddd2;
+}
+
+/* ===== RTL / ARABIC OVERRIDES ===== */
+[dir="rtl"] {
+  --font-display: 'Noto Kufi Arabic', 'DM Serif Display', Georgia, serif;
+  --font-body: 'Noto Sans Arabic', 'Outfit', system-ui, sans-serif;
+  --font-mono: 'Noto Sans Arabic', 'JetBrains Mono', monospace;
+}
+
+[dir="rtl"] .theme-toggle { right: auto; left: 20px; }
+[dir="rtl"] .theme-toggle-thumb { left: auto; right: 2px; }
+[dir="rtl"][data-theme="light"] .theme-toggle-thumb { transform: translateX(-16px); }
+
+[dir="rtl"] .lang-toggle { right: auto; left: 160px; }
+
+[dir="rtl"] .progress-bar-fill {
+  background: linear-gradient(270deg, var(--accent-dim), var(--accent));
+}
+[dir="rtl"] .progress-bar-fill::after {
+  background: linear-gradient(270deg, transparent, rgba(255,255,255,0.3));
+}
+
+[dir="rtl"] .level-nav-wrapper.open .level-nav-toggle-arrow { transform: rotate(-90deg); }
+
+[dir="rtl"] .task-resources-toggle.open .arrow,
+[dir="rtl"] .task-steps-toggle.open .arrow { transform: rotate(-90deg); }
+
+[dir="rtl"] .hero-badge,
+[dir="rtl"] .stat-label,
+[dir="rtl"] .level-nav-header-label,
+[dir="rtl"] .task-steps-label,
+[dir="rtl"] .level-number,
+[dir="rtl"] .task-tag {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -158,6 +193,33 @@ body {
 }
 
 .theme-icon { font-size: 14px; line-height: 1; }
+
+/* ===== LANG TOGGLE ===== */
+.lang-toggle {
+  position: fixed;
+  top: 16px;
+  right: 160px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.lang-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-card-hover);
+}
 
 /* ===== HERO ===== */
 .hero {
@@ -308,8 +370,8 @@ body {
 .progress-bar-fill::after {
   content: '';
   position: absolute;
-  right: 0;
   top: 0;
+  inset-inline-end: 0;
   width: 30px;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
@@ -319,7 +381,7 @@ body {
 .filter-pills {
   display: flex;
   gap: 6px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .filter-pill {
@@ -427,7 +489,8 @@ body {
 
 .level-nav-btn .nav-progress {
   position: absolute;
-  bottom: 0; left: 0;
+  bottom: 0;
+  inset-inline-start: 0;
   height: 2px;
   background: var(--accent);
   transition: width 0.4s ease;
@@ -483,7 +546,7 @@ body {
 }
 
 .level-progress-mini {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-muted);
@@ -507,7 +570,7 @@ body {
 .task-card::before {
   content: '';
   position: absolute;
-  left: 0; top: 0;
+  inset-inline-start: 0; top: 0;
   width: 3px; height: 100%;
   background: var(--border);
   transition: var(--transition);
@@ -655,7 +718,7 @@ body {
   background: var(--steps-bg);
   border: 1px solid var(--steps-border);
   border-radius: var(--radius-sm);
-  border-left: 3px solid var(--blue);
+  border-inline-start: 3px solid var(--blue);
 }
 
 .task-steps.open { display: block; }
@@ -780,7 +843,7 @@ body {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   color: var(--text-muted);
-  margin-left: auto;
+  margin-inline-start: auto;
   white-space: nowrap;
 }
 
@@ -817,14 +880,17 @@ body {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .progress-inner { flex-wrap: wrap; }
-  .filter-pills { margin-left: 0; width: 100%; overflow-x: auto; padding-bottom: 4px; }
+  .filter-pills { margin-inline-start: 0; width: 100%; overflow-x: auto; padding-bottom: 4px; }
   .level-header { flex-wrap: wrap; }
-  .level-progress-mini { margin-left: 0; }
+  .level-progress-mini { margin-inline-start: 0; }
   .stats-bar { gap: 20px; }
   .level-nav { gap: 6px; }
   .level-nav-btn { padding: 6px 10px; font-size: 0.65rem; }
   .task-title-row { flex-wrap: wrap; }
   .theme-toggle { top: 10px; right: 10px; padding: 5px 10px 5px 6px; }
+  .lang-toggle { top: 10px; right: 130px; padding: 5px 10px; font-size: 0.72rem; }
+  [dir="rtl"] .theme-toggle { right: auto; left: 10px; }
+  [dir="rtl"] .lang-toggle { right: auto; left: 130px; }
 }
 
 @media (max-width: 480px) {
@@ -835,6 +901,11 @@ body {
 </style>
 </head>
 <body>
+
+<!-- ===== LANG TOGGLE ===== -->
+<button class="lang-toggle" id="langToggle" title="Switch language" aria-label="Switch language">
+  <span id="langLabel">عربي</span>
+</button>
 
 <!-- ===== THEME TOGGLE ===== -->
 <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle theme">
@@ -847,28 +918,28 @@ body {
 
 <!-- ===== HERO ===== -->
 <header class="hero">
-  <div class="hero-badge">
+  <div class="hero-badge" id="heroBadge">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-    COMPLETE LEARNING PATH
+    <span id="heroBadgeText">COMPLETE LEARNING PATH</span>
   </div>
-  <h1>Excel: Zero → <span>Hero</span></h1>
-  <p>Master every Excel skill employers test for. Track your progress from absolute beginner to interview-ready expert.</p>
+  <h1 id="heroTitle">Excel: Zero → <span>Hero</span></h1>
+  <p id="heroDesc">Master every Excel skill employers test for. Track your progress from absolute beginner to interview-ready expert.</p>
   <div class="stats-bar">
     <div class="stat-item">
       <span class="stat-value" id="totalTasks">0</span>
-      <span class="stat-label">Total Tasks</span>
+      <span class="stat-label" id="labelTotalTasks">Total Tasks</span>
     </div>
     <div class="stat-item">
       <span class="stat-value" id="doneTasks">0</span>
-      <span class="stat-label">Completed</span>
+      <span class="stat-label" id="labelCompleted">Completed</span>
     </div>
     <div class="stat-item">
       <span class="stat-value" id="progressTasks">0</span>
-      <span class="stat-label">In Progress</span>
+      <span class="stat-label" id="labelInProgress">In Progress</span>
     </div>
     <div class="stat-item">
-      <span class="stat-value" id="levelCount">10</span>
-      <span class="stat-label">Levels</span>
+      <span class="stat-value" id="levelCount">11</span>
+      <span class="stat-label" id="labelLevels">Levels</span>
     </div>
   </div>
 </header>
@@ -876,15 +947,15 @@ body {
 <!-- ===== STICKY PROGRESS ===== -->
 <div class="progress-overview">
   <div class="progress-inner">
-    <span class="progress-text"><strong id="progressPercent">0%</strong> complete</span>
+    <span class="progress-text"><strong id="progressPercent">0%</strong> <span id="labelComplete">complete</span></span>
     <div class="progress-bar-container">
       <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
     </div>
     <div class="filter-pills">
-      <button class="filter-pill active" data-filter="all">All</button>
-      <button class="filter-pill" data-filter="todo">To Do</button>
-      <button class="filter-pill" data-filter="progress">In Progress</button>
-      <button class="filter-pill" data-filter="done">Done</button>
+      <button class="filter-pill active" data-filter="all" id="filterAll">All</button>
+      <button class="filter-pill" data-filter="todo" id="filterTodo">To Do</button>
+      <button class="filter-pill" data-filter="progress" id="filterProgress">In Progress</button>
+      <button class="filter-pill" data-filter="done" id="filterDone">Done</button>
     </div>
   </div>
 </div>
@@ -892,8 +963,8 @@ body {
 <!-- ===== LEVEL NAV (collapsible) ===== -->
 <div class="level-nav-wrapper" id="levelNavWrapper">
   <div class="level-nav-header" id="levelNavToggle" title="Show/hide level navigation">
-    <span class="level-nav-toggle-arrow">▸</span>
-    <span class="level-nav-header-label">Jump to Level</span>
+    <span class="level-nav-toggle-arrow" id="navArrow">▸</span>
+    <span class="level-nav-header-label" id="labelJumpToLevel">Jump to Level</span>
     <span class="level-nav-toggle-pill" id="navTogglePill">Show</span>
   </div>
   <div class="level-nav-content" id="levelNavContent">
@@ -906,14 +977,14 @@ body {
 
 <!-- ===== FOOTER ===== -->
 <footer class="site-footer">
-  <p>Built for mastering Excel from zero to interview hero.</p>
-  <p style="margin-top:4px;">Progress is saved automatically in your browser's local storage.</p>
-  <button class="reset-btn" onclick="resetProgress()">⟳ Reset All Progress</button>
+  <p id="footerLine1">Built for mastering Excel from zero to interview hero.</p>
+  <p id="footerLine2" style="margin-top:4px;">Progress is saved automatically in your browser's local storage.</p>
+  <button class="reset-btn" id="resetBtn" onclick="resetProgress()">⟳ Reset All Progress</button>
 </footer>
 
 <script>
 // ===== DATA =====
-const LEVELS = [
+const LEVELS_EN = [
   {
     id: "L0",
     number: "Level 00",
@@ -951,7 +1022,8 @@ const LEVELS = [
           { text: "Open a recently used file from File > Recent — notice how Excel tracks your history." }
         ],
         resources: [
-          { title: "How to Create and Save Excel Files", url: "https://www.youtube.com/watch?v=Vl0H-qTclOg&t=300", duration: "8m" }
+          { title: "Excel: Creating and Opening Workbooks", url: "https://youtu.be/EBGrJckHadw", duration: "3m" },
+          {title: "Excel for Beginners - Save, Save As & Saving Different File Types", url: "https://youtu.be/O1Z7WjdyHbY", duration: "4m"}
         ]
       },
       {
@@ -968,7 +1040,8 @@ const LEVELS = [
           { text: "Practice navigating: use Arrow keys, Ctrl+Arrow (jumps to last filled cell), and Ctrl+Home / Ctrl+End." }
         ],
         resources: [
-          { title: "Data Entry Tips & Keyboard Shortcuts", url: "https://www.youtube.com/watch?v=k1VUZEVuDJ8", duration: "15m" }
+          { title: "Navigating Within an Excel Spreadsheet", url: "https://youtu.be/qeMUjyOQ_-c", duration: "5m" },
+          {title: "Most Useful Excel Keyboard Shortcuts", url: "https://youtu.be/iotrTlRT3q0", duration: "10m"}
         ]
       },
       {
@@ -985,7 +1058,7 @@ const LEVELS = [
           { text: "Move data by selecting a range, hovering over the border until the cursor becomes a 4-way arrow, then dragging." }
         ],
         resources: [
-          { title: "Excel Cell References Explained", url: "https://www.youtube.com/watch?v=AQAFP2yb3kU", duration: "10m" }
+          { title: "Adding and Deleting Columns and Rows in Excel", url: "https://youtu.be/zt72M8ps0Rg", duration: "8m" }
         ]
       },
       {
@@ -1001,7 +1074,7 @@ const LEVELS = [
           { text: "Practice the reverse: combine first and last names from two columns using Flash Fill." }
         ],
         resources: [
-          { title: "AutoFill & Flash Fill in Excel", url: "https://www.youtube.com/watch?v=wV8P2R4N7GY", duration: "11m" }
+          { title: "How to use AutoFill & Flash Fill in Excel - Tips for Beginners", url: "https://youtu.be/jOeiKZz7Y5Q", duration: "10m" }
         ]
       },
       {
@@ -1018,7 +1091,7 @@ const LEVELS = [
           { text: "Try clicking on a cell in Sheet1, then holding Ctrl and clicking Sheet2 — you've selected a 'Group' of sheets. Any data you type now appears on both sheets simultaneously." }
         ],
         resources: [
-          { title: "Managing Worksheets in Excel", url: "https://www.youtube.com/watch?v=aYZhwFJvsJE", duration: "8m" }
+          { title: "MS Excel - Working with Worksheets", url: "https://youtu.be/u2yFuy1A_9w", duration: "9m" }
         ]
       }
     ]
@@ -1043,7 +1116,7 @@ const LEVELS = [
           { text: "Open the full Format Cells dialog with Ctrl+1 — explore all tabs: Number, Alignment, Font, Border, Fill." }
         ],
         resources: [
-          { title: "Cell Formatting in Excel — Complete Guide", url: "https://www.youtube.com/watch?v=UZ5yGH__2Gg", duration: "20m" }
+          { title: "MS Excel - Formatting", url: "https://youtu.be/TKY_AuLMQIc", duration: "12m" }
         ]
       },
       {
@@ -1060,8 +1133,7 @@ const LEVELS = [
           { text: "Format a column of negative numbers to show in red: use the format #,##0.00;[Red]-#,##0.00" }
         ],
         resources: [
-          { title: "Number Formats in Excel Deep Dive", url: "https://www.youtube.com/watch?v=1kfRycVPbao", duration: "18m" },
-          { title: "Custom Number Formats Explained", url: "https://www.youtube.com/watch?v=jRAAIsKxyIc", duration: "22m" }
+          { title: "Master number formatting", url: "https://youtu.be/rVXcW4HIplc", duration: "14m" },
         ]
       },
       {
@@ -1077,7 +1149,7 @@ const LEVELS = [
           { text: "Use the Indent buttons to indent data in cells — helpful for creating visual hierarchy in reports." }
         ],
         resources: [
-          { title: "Excel Alignment and Text Control", url: "https://www.youtube.com/watch?v=UZ5yGH__2Gg&t=500", duration: "10m" }
+          { title: "Excel Alignment Options Tutorial", url: "https://youtu.be/5IgOP7Lpk5g", duration: "6m" }
         ]
       },
       {
@@ -2166,9 +2238,1545 @@ const LEVELS = [
   }
 ];
 
+const AR_LEVELS = {
+  L0: { number: "المستوى 00", title: "البداية", desc: "افهم واجهة Excel، وتنقّل بين المصنفات، وأدخل أول بياناتك بثقة." },
+  L1: { number: "المستوى 01", title: "التنسيق والعرض", desc: "تعلم تنسيق الجداول وجعل أوراقك واضحة وجاهزة للطباعة والمشاركة." },
+  L2: { number: "المستوى 02", title: "الصيغ الأساسية", desc: "أتقن العمليات الحسابية والدوال الأساسية التي تظهر في معظم الاختبارات العملية." },
+  L3: { number: "المستوى 03", title: "إدارة البيانات", desc: "نظّف البيانات، ورشّحها، ورتّبها، وحوّلها إلى جداول عملية قابلة للتحليل." },
+  L4: { number: "المستوى 04", title: "صيغ البحث والمراجع", desc: "ابنِ مهارة البحث والاسترجاع باستخدام VLOOKUP و INDEX/MATCH و XLOOKUP." },
+  L5: { number: "المستوى 05", title: "تصور البيانات", desc: "حوّل الأرقام إلى مخططات واضحة ومقنعة وسهلة القراءة." },
+  L6: { number: "المستوى 06", title: "الجداول المحورية والمخططات المحورية", desc: "لخّص البيانات الكبيرة بسرعة وابنِ تقارير ولوحات معلومات تفاعلية." },
+  L7: { number: "المستوى 07", title: "الصيغ المتقدمة", desc: "انتقل إلى مستوى أعلى مع الدوال الديناميكية والمنطق المعقّد والمراجع المرنة." },
+  L8: { number: "المستوى 08", title: "تحليل ماذا لو وأدوات البيانات", desc: "اختبر السيناريوهات وحساسية النتائج واستخدم أدوات القرار والتحسين." },
+  L9: { number: "المستوى 09", title: "الماكرو وأساسيات VBA", desc: "ابدأ أتمتة مهام Excel وتعرّف إلى أساسيات التسجيل والبرمجة داخل VBA." },
+  L10: { number: "المستوى 10", title: "سيناريوهات اختبار المقابلة", desc: "تدرّب على مهام واقعية تشبه اختبارات Excel في المقابلات والتقييمات العملية." }
+};
+
+const AR_TASKS = {
+  L0T1: {
+    title: "التعرّف إلى واجهة Excel",
+    desc: "تعلّم Ribbon والتبويبات وشريط الصيغة ومربع الاسم وشريط الحالة وتبويبات الأوراق و Quick Access Toolbar.",
+    steps: [
+      "افتح Excel وخذ بضع دقائق لتفهم شكل الواجهة بالكامل قبل البدء.",
+      "انتقل بين تبويبات Ribbon مثل Home و Insert ولاحظ اختلاف الأوامر.",
+      "حدّد شريط الصيغة ومربع الاسم الموجودين أعلى الشبكة.",
+      "انقر أي خلية ولاحظ كيف يظهر عنوانها مثل A1 في مربع الاسم.",
+      "تعرّف إلى تبويبات الأوراق وشريط الحالة وأزرار العرض الموجودة أسفل النافذة.",
+      "جرّب إضافة أمر إلى Quick Access Toolbar باستخدام النقر بزر الفأرة الأيمن."
+    ],
+    resources: [
+      {
+        title: "دورة Excel للمبتدئين - دورة كاملة",
+        url: "https://youtu.be/uRs8_EJqTFo?si=bW_g3UWIPMxhNg-z",
+        duration: "15د"
+      }
+    ]
+  },
+  L0T2: {
+    title: "إنشاء المصنفات وحفظها وفتحها",
+    desc: "تدرّب على إنشاء مصنفات جديدة وحفظها بصيغ .xlsx و .csv واستخدام Save As وفتح الملفات من مواقع مختلفة.",
+    steps: [
+      "استخدم Ctrl+N لإنشاء مصنف جديد ولاحظ اسم الملف الافتراضي.",
+      "أدخل بيانات تجريبية في بعض الخلايا ثم احفظ الملف باستخدام Ctrl+S.",
+      "استخدم File > Save As واحفظ الملف بصيغة .xlsx ثم بصيغة .csv.",
+      "أغلق الملف ثم أعد فتحه باستخدام Ctrl+O من المجلد الذي حفظته فيه.",
+      "افتح ملفًا حديثًا من File > Recent ولاحظ كيف يتتبع Excel آخر الملفات.",
+      "قارن بين صيغة .xlsx وصيغة .csv من حيث دعم التنسيق وعدد الأوراق."
+    ],
+    resources: [
+      {
+        title: "Excel: إنشاء المصنفات وفتحها",
+        url: "https://youtu.be/EBGrJckHadw",
+        duration: "3m"
+      },
+      {
+        title: "Excel للمبتدئين - Save و Save As وأنواع الملفات المختلفة",
+        url: "https://youtu.be/O1Z7WjdyHbY",
+        duration: "4m"
+      }
+    ]
+  },
+  L0T3: {
+    title: "إدخال البيانات وتحريرها داخل الخلايا",
+    desc: "اكتب نصوصًا وأرقامًا وتواريخ، وحرّر الخلايا باستخدام F2، واستخدم Undo و Redo والتنقل عبر الاختصارات.",
+    steps: [
+      "اكتب اسمك في الخلية A1 ثم استخدم Enter و Tab للتنقل.",
+      "اكتب رقمًا في خلية أخرى ولاحظ اختلاف المحاذاة بين النص والرقم.",
+      "أدخل تاريخًا مثل 1/1/2024 وشاهد كيف يتعرف Excel عليه كقيمة تاريخ.",
+      "حرّر محتوى خلية باستخدام F2 أو بالنقر المزدوج بدل إعادة كتابة كل النص.",
+      "تراجع عن أي خطأ باستخدام Ctrl+Z ثم أعده باستخدام Ctrl+Y.",
+      "تدرّب على التنقل باستخدام الأسهم و Ctrl+Arrow و Ctrl+Home و Ctrl+End."
+    ],
+    resources: [
+      {
+        title: "التنقل داخل ورقة Excel",
+        url: "https://youtu.be/qeMUjyOQ_-c",
+        duration: "5m"
+      },
+      {
+        title: "أهم اختصارات Excel العملية",
+        url: "https://youtu.be/iotrTlRT3q0",
+        duration: "10m"
+      }
+    ]
+  },
+  L0T4: {
+    title: "فهم مراجع الخلايا بنمط A1",
+    desc: "تعلّم معنى A1 و B2 والنطاقات مثل A1:C10 وكيفية تحديد النطاقات ونسخها ونقلها.",
+    steps: [
+      "انقر أي خلية ولاحظ أن مربع الاسم يعرض عنوانها مثل A1 أو B5.",
+      "حدّد نطاقًا من A1 إلى C5 ولاحظ صيغة النطاق في مربع الاسم.",
+      "جرّب تحديد صف كامل بالنقر على رقم الصف وعمود كامل بالنقر على حرف العمود.",
+      "استخدم Ctrl مع التحديد لاختيار خلايا أو نطاقات غير متجاورة.",
+      "انسخ نطاقًا باستخدام Ctrl+C ثم الصقه في موقع آخر باستخدام Ctrl+V.",
+      "حرّك نطاقًا كاملًا عن طريق سحب حد التحديد بعد ظهور سهم النقل."
+    ],
+    resources: [
+      {
+        title: "إضافة الأعمدة والصفوف وحذفها في Excel",
+        url: "https://youtu.be/zt72M8ps0Rg",
+        duration: "8m"
+      }
+    ]
+  },
+  L0T5: {
+    title: "استخدام AutoFill و Flash Fill",
+    desc: "اسحب مقبض التعبئة لإنشاء سلاسل مثل 1 و2 و3 أو Jan و Feb، واستخدم Flash Fill لإكمال الأنماط تلقائيًا.",
+    steps: [
+      "اكتب 1 و 2 في خليتين ثم اسحب مقبض التعبئة لإكمال السلسلة.",
+      "جرّب تعبئة أشهر السنة أو أيام الأسبوع باستخدام السحب فقط.",
+      "اكتب اسمًا كاملًا في عمود ثم استخرج الاسم الأول يدويًا في عمود آخر.",
+      "استخدم Ctrl+E لتشغيل Flash Fill وإكمال النمط تلقائيًا.",
+      "جرّب Flash Fill على أرقام الهواتف أو البريد الإلكتروني أو الأكواد النصية.",
+      "قارن بين AutoFill الذي يعتمد على السلاسل و Flash Fill الذي يعتمد على النمط."
+    ],
+    resources: [
+      {
+        title: "استخدام AutoFill و Flash Fill في Excel للمبتدئين",
+        url: "https://youtu.be/jOeiKZz7Y5Q",
+        duration: "10m"
+      }
+    ]
+  },
+  L0T6: {
+    title: "إدارة أوراق العمل",
+    desc: "أضف أوراقًا جديدة وغيّر أسماءها واحذفها وانسخها وانقلها ولون تبويباتها داخل المصنف.",
+    steps: [
+      "أضف ورقة جديدة باستخدام زر + الموجود أسفل المصنف.",
+      "أعد تسمية الورقة باسم واضح مثل Sales أو Summary.",
+      "انسخ ورقة موجودة باستخدام Move or Copy لإنشاء نسخة مطابقة.",
+      "انقل ترتيب الأوراق بالسحب والإفلات داخل الشريط السفلي.",
+      "لوّن تبويب الورقة للتمييز بين أنواع البيانات المختلفة.",
+      "جرّب إخفاء ورقة ثم إظهارها مرة أخرى من قائمة النقر بزر الفأرة الأيمن."
+    ],
+    resources: [
+      {
+        title: "Excel - العمل مع أوراق العمل",
+        url: "https://youtu.be/u2yFuy1A_9w",
+        duration: "9m"
+      }
+    ]
+  },
+  L1T1: {
+    title: "تنسيق الخلايا: الخط والحجم واللون والحدود",
+    desc: "طبّق Bold و Italic و Underline وألوان الخط والتعبئة والحدود، واستخدم Format Painter.",
+    steps: [
+      "حدّد مجموعة خلايا وجرّب تغيير نوع الخط وحجمه.",
+      "طبّق Bold و Italic و Underline على عناوين الجدول.",
+      "غيّر لون الخط ولون تعبئة الخلفية لتمييز الصفوف المهمة.",
+      "أضف حدودًا خارجية وداخلية لمعرفة الفرق بينهما.",
+      "استخدم Format Painter لنسخ نفس التنسيق إلى خلايا أخرى.",
+      "قارن بين تنسيق جيد يسهل قراءته وتنسيق مبالغ فيه يصعب متابعته."
+    ],
+    resources: [
+      {
+        title: "Excel - أساسيات التنسيق",
+        url: "https://youtu.be/TKY_AuLMQIc",
+        duration: "12m"
+      }
+    ]
+  },
+  L1T2: {
+    title: "تنسيق الأرقام: عملة ونسبة مئوية وتواريخ وتنسيق مخصص",
+    desc: "طبّق تنسيقات العملة والنسبة المئوية والتاريخ، وأنشئ تنسيقات مخصصة مثل 0000 أو #,##0.00.",
+    steps: [
+      "أدخل مجموعة أرقام وطبّق عليها تنسيق Currency و Accounting.",
+      "حوّل قيمة عشرية إلى نسبة مئوية باستخدام Percentage.",
+      "جرّب عدة تنسيقات للتاريخ لمعرفة تأثير كل صيغة عرض.",
+      "أنشئ تنسيقًا مخصصًا مثل 0000 لعرض الأصفار البادئة.",
+      "استخدم #,##0.00 لإظهار الفواصل العشرية وآلاف الأرقام بوضوح.",
+      "تذكّر أن التنسيق يغيّر طريقة العرض ولا يغيّر القيمة الفعلية."
+    ],
+    resources: [
+      {
+        title: "إتقان تنسيق الأرقام في Excel",
+        url: "https://youtu.be/rVXcW4HIplc",
+        duration: "14m"
+      }
+    ]
+  },
+  L1T3: {
+    title: "المحاذاة و Merge و Wrap Text و Indent",
+    desc: "تحكم في المحاذاة الأفقية والرأسية وادمج الخلايا واستخدم Wrap Text وعدّل المسافة البادئة.",
+    steps: [
+      "جرّب المحاذاة لليمين واليسار والوسط أفقيًا وعموديًا.",
+      "استخدم Merge & Center على عنوان رئيسي ثم لاحظ متى يكون مفيدًا ومتى يسبب مشاكل.",
+      "فعّل Wrap Text على خلايا تحتوي نصوصًا طويلة.",
+      "زد قيمة Indent أو قللها لتحسين ترتيب القوائم داخل الخلايا.",
+      "استخدم Orientation لتدوير النص عند الحاجة في عناوين الأعمدة الضيقة.",
+      "راجع النتيجة النهائية وتأكّد أن التنسيق يخدم القراءة ولا يربكها."
+    ],
+    resources: [
+      {
+        title: "شرح خيارات المحاذاة في Excel",
+        url: "https://youtu.be/5IgOP7Lpk5g",
+        duration: "6m"
+      }
+    ]
+  },
+  L1T4: {
+    title: "تعديل ارتفاع الصفوف وعرض الأعمدة",
+    desc: "غيّر أبعاد الصفوف والأعمدة يدويًا أو تلقائيًا، واضبط مقاسات محددة عند الحاجة.",
+    steps: [
+      "اسحب حد العمود لتغيير عرضه يدويًا.",
+      "اسحب حد الصف لتغيير ارتفاعه يدويًا.",
+      "انقر نقرًا مزدوجًا على الحد لاستخدام AutoFit حسب المحتوى.",
+      "استخدم Home > Format لتعيين عرض أو ارتفاع بقيمة رقمية محددة.",
+      "اخفِ عمودًا أو صفًا ثم أعد إظهاره لمعرفة أثر ذلك في التنظيم.",
+      "تأكد أن جميع العناوين والبيانات تظهر من دون قص غير مقصود."
+    ],
+    resources: [
+      {
+        title: "تغيير حجم الصفوف والأعمدة في Excel",
+        url: "https://www.youtube.com/watch?v=aYZhwFJvsJE",
+        duration: "6m"
+      }
+    ]
+  },
+  L1T5: {
+    title: "تجميد الأجزاء و Split View",
+    desc: "جمّد الصف العلوي أو العمود الأول أو جزءًا محددًا، واستخدم Split لمقارنة مناطق متباعدة.",
+    steps: [
+      "فعّل Freeze Top Row للحفاظ على العناوين أثناء التمرير.",
+      "جرّب Freeze First Column عند العمل مع جداول عريضة.",
+      "حدّد خلية داخل الجدول ثم استخدم Freeze Panes لتجميد منطقة مخصصة.",
+      "ألغِ التجميد ثم أعده أكثر من مرة لتفهم منطق عمل الأداة.",
+      "استخدم View > Split لمشاهدة منطقتين من الورقة في الوقت نفسه.",
+      "طبّق هذه الأدوات على جدول كبير لتلاحظ الفرق في سهولة التنقل."
+    ],
+    resources: [
+      {
+        title: "Freeze Panes و Split View",
+        url: "https://www.youtube.com/watch?v=MOm-5NKFR2I",
+        duration: "9m"
+      }
+    ]
+  },
+  L1T6: {
+    title: "إعداد الطباعة: Page Layout و Headers و Margins",
+    desc: "اضبط منطقة الطباعة واتجاه الصفحة والهوامش والرؤوس والتذييلات وملاءمة الصفحة ومعاينة الطباعة.",
+    steps: [
+      "حدّد البيانات التي تريد طباعتها ثم استخدم Set Print Area.",
+      "بدّل بين Portrait و Landscape حسب شكل الجدول.",
+      "عدّل الهوامش من Margins وجرب الوضع الضيق والافتراضي.",
+      "أضف Header أو Footer يتضمن اسم الملف أو التاريخ أو رقم الصفحة.",
+      "استخدم Fit to Page لتقليل عدد الصفحات المطبوعة عند الحاجة.",
+      "افتح Print Preview وراجع النتيجة قبل الطباعة الفعلية."
+    ],
+    resources: [
+      {
+        title: "الدليل الكامل لإعدادات الطباعة في Excel",
+        url: "https://www.youtube.com/watch?v=vVIlOEEzrZ0",
+        duration: "14m"
+      }
+    ]
+  },
+  L2T1: {
+    title: "كتابة أولى الصيغ الحسابية (+ و - و * و /)",
+    desc: "تدرّب على استخدام العمليات الحسابية داخل الخلايا وفهم أولوية التنفيذ والأقواس.",
+    steps: [
+      "اكتب قيمتين عدديتين ثم أنشئ صيغة جمع بسيطة باستخدام =A1+B1.",
+      "جرّب الطرح والضرب والقسمة في خلايا منفصلة.",
+      "أنشئ صيغة مركبة تحتوي أكثر من عملية حسابية في خلية واحدة.",
+      "استخدم الأقواس لتغيير ترتيب التنفيذ ولاحظ اختلاف النتيجة.",
+      "انسخ الصيغة إلى أسفل وشاهد كيف تتغير المراجع تلقائيًا.",
+      "راجع النتائج يدويًا مرة واحدة على الأقل لتتأكد من صحة المنطق."
+    ],
+    resources: [
+      {
+        title: "صيغ Excel للمبتدئين",
+        url: "https://www.youtube.com/watch?v=QjpYMGRBuAQ",
+        duration: "20m"
+      }
+    ]
+  },
+  L2T2: {
+    title: "SUM و AVERAGE و MIN و MAX و COUNT",
+    desc: "استخدم أشهر خمس دوال تجميعية وطبّقها على بيانات بسيطة ومتوسطة الحجم.",
+    steps: [
+      "أنشئ عمودًا من الأرقام واستخدم SUM لحساب الإجمالي.",
+      "طبّق AVERAGE للحصول على المتوسط.",
+      "استخدم MIN و MAX لاستخراج أصغر وأكبر قيمة.",
+      "استخدم COUNT لمعرفة عدد الخلايا التي تحتوي أرقامًا فقط.",
+      "جرّب AutoSum ولاحظ كيف يقترح Excel نطاق البيانات تلقائيًا.",
+      "قارن بين نتائج الدوال الخمس لتفهم وظيفة كل واحدة بدقة."
+    ],
+    resources: [
+      {
+        title: "SUM و AVERAGE و COUNT و MIN و MAX",
+        url: "https://www.youtube.com/watch?v=QjpYMGRBuAQ&t=300",
+        duration: "15m"
+      },
+      {
+        title: "دوال Excel للمبتدئين",
+        url: "https://www.youtube.com/watch?v=Jl0Qk63z2ZY",
+        duration: "30m"
+      }
+    ]
+  },
+  L2T3: {
+    title: "المراجع المطلقة والنسبية والمختلطة ($)",
+    desc: "افهم الفرق بين A1 و $A$1 و $A1 و A$1، وتدرّب على نسخ الصيغ بشكل صحيح.",
+    steps: [
+      "اكتب صيغة بسيطة ثم انسخها أفقيًا وعموديًا ولاحظ تغير المراجع النسبية.",
+      "ثبت الخلية المرجعية باستخدام $A$1 ثم انسخ الصيغة من جديد.",
+      "جرّب المرجع المختلط مثل $A1 و A$1 لفهم كل حالة.",
+      "استخدم المفتاح F4 أثناء تحرير الصيغة للتنقل بين الأنواع المختلفة.",
+      "طبّق المفهوم على جدول أسعار أو نسب خصم لمعرفة فائدته العملية.",
+      "راجع الصيغ بعد النسخ وتأكد أن كل خلية تشير إلى المرجع الصحيح."
+    ],
+    resources: [
+      {
+        title: "شرح المراجع المطلقة والنسبية",
+        url: "https://www.youtube.com/watch?v=AQAFP2yb3kU",
+        duration: "12m"
+      },
+      {
+        title: "علامة الدولار في Excel - متى ولماذا",
+        url: "https://www.youtube.com/watch?v=RnpPJw7v5KE",
+        duration: "10m"
+      }
+    ]
+  },
+  L2T4: {
+    title: "دالة IF و Nested IFs",
+    desc: "اكتب اختبارات منطقية باستخدام IF(condition, true, false) وجرّب التداخل مع AND و OR و NOT.",
+    steps: [
+      "ابدأ بصيغة IF بسيطة تعيد نتيجة مختلفة عند تحقق شرط معين.",
+      "استخدم مقارنة مثل > أو < أو = داخل الشرط.",
+      "أنشئ IF متداخلة لتصنيف القيم إلى أكثر من مستوى.",
+      "أدخل AND أو OR داخل IF للجمع بين أكثر من شرط.",
+      "جرّب NOT لعكس نتيجة شرط منطقي.",
+      "اختبر الصيغة على قيم متعددة للتأكد من أن كل حالة تعطي النتيجة المتوقعة."
+    ],
+    resources: [
+      {
+        title: "شرح دالة IF بالكامل",
+        url: "https://www.youtube.com/watch?v=FkyrGntGw8o",
+        duration: "18m"
+      },
+      {
+        title: "Nested IF و IFS",
+        url: "https://www.youtube.com/watch?v=8Qg2_6w4VCE",
+        duration: "14m"
+      }
+    ]
+  },
+  L2T5: {
+    title: "COUNTA و COUNTIF و COUNTIFS",
+    desc: "عدّ الخلايا غير الفارغة، والخلايا المطابقة لشرط واحد، والخلايا المطابقة لعدة شروط.",
+    steps: [
+      "استخدم COUNTA لعد جميع الخلايا غير الفارغة في نطاق محدد.",
+      "طبّق COUNTIF بشرط نصي أو عددي مثل >100 أو East.",
+      "جرّب COUNTIF مع تواريخ أو كلمات مكررة.",
+      "استخدم COUNTIFS لإضافة أكثر من معيار في الصيغة نفسها.",
+      "اختبر ترتيب النطاقات والمعايير وتأكد من تطابق أحجامها.",
+      "قارن بين COUNT و COUNTA و COUNTIF لتفهم الفرق بينها."
+    ],
+    resources: [
+      {
+        title: "إتقان COUNTIF و COUNTIFS",
+        url: "https://www.youtube.com/watch?v=UkecLzJxaxE",
+        duration: "16m"
+      }
+    ]
+  },
+  L2T6: {
+    title: "SUMIF و SUMIFS و AVERAGEIF",
+    desc: "نفّذ تجميعًا شرطيًا للقيم عندما تتحقق معايير محددة، سواء بمعيار واحد أو عدة معايير.",
+    steps: [
+      "استخدم SUMIF لجمع قيم مرتبطة بفئة واحدة مثل Region أو Product.",
+      "طبّق SUMIFS لجمع القيم عند تحقق شرطين أو أكثر معًا.",
+      "جرّب AVERAGEIF لحساب المتوسط المشروط بدل الإجمالي.",
+      "تأكد من تطابق نطاقات الشروط مع نطاق الجمع أو المتوسط.",
+      "اختبر الصيغ على بيانات حقيقية مثل المبيعات أو الرواتب.",
+      "راجع الصيغة إذا أعادت صفرًا غير متوقع فقد يكون الشرط أو النطاق غير صحيح."
+    ],
+    resources: [
+      {
+        title: "شرح SUMIF و SUMIFS",
+        url: "https://www.youtube.com/watch?v=hYM_w9ax2R8",
+        duration: "15m"
+      },
+      {
+        title: "ماستر كلاس الدوال الشرطية",
+        url: "https://www.youtube.com/watch?v=rSKDkq-lpjE",
+        duration: "25m"
+      }
+    ]
+  },
+  L2T7: {
+    title: "دوال النص: LEFT و RIGHT و MID و LEN و TRIM و CONCATENATE",
+    desc: "استخرج أجزاء من النصوص ونظّف البيانات وادمج السلاسل النصية باستخدام الدوال الأساسية.",
+    steps: [
+      "استخدم LEFT و RIGHT لاستخراج أحرف من بداية النص أو نهايته.",
+      "استخدم MID لاستخراج جزء من منتصف النص بعدد أحرف محدد.",
+      "طبّق LEN لمعرفة طول النص داخل الخلية.",
+      "استخدم TRIM لإزالة المسافات الزائدة من البيانات المستوردة.",
+      "ادمج نصوصًا متعددة باستخدام CONCATENATE أو العامل &.",
+      "جرّب أكثر من دالة معًا لبناء اسم كامل أو كود منسق."
+    ],
+    resources: [
+      {
+        title: "دوال النص في Excel",
+        url: "https://www.youtube.com/watch?v=pYs-VJoFnSo",
+        duration: "20m"
+      }
+    ]
+  },
+  L2T8: {
+    title: "دوال التاريخ: TODAY و NOW و DATE و DATEDIF و YEAR و MONTH",
+    desc: "تعامل مع التواريخ برمجيًا واحسب الفترات الزمنية واستخرج مكونات التاريخ الأساسية.",
+    steps: [
+      "استخدم TODAY لإرجاع تاريخ اليوم و NOW لإرجاع التاريخ والوقت الحاليين.",
+      "أنشئ تاريخًا باستخدام DATE من خلال السنة والشهر واليوم.",
+      "استخرج السنة أو الشهر من تاريخ موجود باستخدام YEAR و MONTH.",
+      "استخدم DATEDIF لحساب الفرق بين تاريخين بالسنوات أو الأشهر أو الأيام.",
+      "جرّب حساب العمر أو مدة خدمة الموظف كنموذج عملي.",
+      "تأكد أن الخلايا منسقة كتاريخ حتى تظهر النتائج بطريقة مفهومة."
+    ],
+    resources: [
+      {
+        title: "شرح دوال التاريخ في Excel",
+        url: "https://www.youtube.com/watch?v=N73I_8BhrOI",
+        duration: "22m"
+      }
+    ]
+  },
+  L3T1: {
+    title: "فرز البيانات: مستوى واحد ومتعدد المستويات",
+    desc: "افرز البيانات تصاعديًا وتنازليًا وبالألوان، واستخدم Custom Sort للفرز عبر عدة أعمدة.",
+    steps: [
+      "أنشئ جدول بيانات بسيط يحتوي نصوصًا وأرقامًا وتواريخ.",
+      "جرّب الفرز من A إلى Z ثم من Z إلى A على عمود نصي.",
+      "افرز عمودًا رقميًا من الأصغر إلى الأكبر ثم العكس.",
+      "استخدم Custom Sort لإضافة أكثر من مستوى فرز.",
+      "جرّب الفرز حسب لون الخلية أو لون الخط إذا كانت البيانات منسقة.",
+      "تأكد قبل الفرز من تحديد الجدول كاملًا حتى لا يختل ارتباط الصفوف."
+    ],
+    resources: [
+      {
+        title: "فرز البيانات في Excel",
+        url: "https://www.youtube.com/watch?v=BKXbnnRNTqk",
+        duration: "10m"
+      }
+    ]
+  },
+  L3T2: {
+    title: "AutoFilter و Advanced Filter",
+    desc: "استخدم مرشحات القوائم المنسدلة ومرشحات النصوص والأرقام والتواريخ، ثم جرّب Advanced Filter.",
+    steps: [
+      "حوّل صف العناوين إلى منطقة قابلة للتصفية باستخدام Filter.",
+      "جرّب فلترة عمود نصي بقيمة معينة أو أكثر من قيمة.",
+      "استخدم Number Filters أو Date Filters حسب نوع البيانات.",
+      "افرز وفلتر أكثر من عمود في الوقت نفسه.",
+      "أنشئ نطاق معايير منفصلًا ثم استخدم Advanced Filter عليه.",
+      "جرّب نسخ النتائج المفلترة إلى مكان آخر باستخدام Advanced Filter."
+    ],
+    resources: [
+      {
+        title: "دليل كامل للتصفية في Excel",
+        url: "https://www.youtube.com/watch?v=DYBD6rBQjxE",
+        duration: "15m"
+      }
+    ]
+  },
+  L3T3: {
+    title: "جداول Excel (Ctrl+T)",
+    desc: "حوّل النطاقات إلى Tables وتعرّف إلى Structured References والتمدد التلقائي وصف الإجماليات وأنماط الجداول.",
+    steps: [
+      "حدّد نطاق البيانات ثم حوّله إلى Table باستخدام Ctrl+T.",
+      "فعّل خيار My table has headers إذا كان الصف الأول يحتوي عناوين.",
+      "جرّب إضافة صف جديد ولاحظ كيف يتمدد الجدول تلقائيًا.",
+      "استخدم Structured References داخل الصيغ بدل مراجع الخلايا التقليدية.",
+      "فعّل Total Row لاستعراض إجمالي أو متوسط سريع أسفل الجدول.",
+      "جرّب أكثر من Table Style واختر نمطًا واضحًا وسهل القراءة."
+    ],
+    resources: [
+      {
+        title: "جداول Excel - لماذا يجب أن تستخدمها",
+        url: "https://www.youtube.com/watch?v=bHJMxbnUrGo",
+        duration: "18m"
+      }
+    ]
+  },
+  L3T4: {
+    title: "إزالة التكرارات و Data Validation",
+    desc: "احذف الصفوف المكررة وأنشئ قوائم منسدلة ورسائل إدخال وتنبيهات أخطاء باستخدام Data Validation.",
+    steps: [
+      "حدّد جدول البيانات ثم افتح Remove Duplicates لمعرفة الأعمدة المستخدمة للمقارنة.",
+      "نفّذ الإزالة على نسخة من البيانات حتى لا تفقد السجل الأصلي.",
+      "أنشئ قائمة منسدلة بسيطة باستخدام Data Validation > List.",
+      "أضف Input Message لشرح ما يجب إدخاله للمستخدم.",
+      "أنشئ Error Alert يمنع القيم غير المسموح بها.",
+      "اختبر القاعدة بإدخال قيمة صحيحة ثم قيمة غير صالحة."
+    ],
+    resources: [
+      {
+        title: "إزالة التكرارات و Data Validation",
+        url: "https://www.youtube.com/watch?v=k1VUZEVuDJ8",
+        duration: "16m"
+      }
+    ]
+  },
+  L3T5: {
+    title: "Text to Columns وتنظيف البيانات",
+    desc: "قسّم البيانات المفصولة إلى أعمدة واستخدم CLEAN و TRIM و SUBSTITUTE لتنظيف النصوص.",
+    steps: [
+      "أدخل بيانات تحتوي فاصلات أو مسافات أو فواصل ثابتة داخل عمود واحد.",
+      "شغّل Text to Columns واختر Delimited أو Fixed Width حسب الحالة.",
+      "حدّد الفاصل المناسب مثل comma أو space أو tab.",
+      "راجع النتيجة قبل الإنهاء للتأكد من عدم قطع البيانات بشكل خاطئ.",
+      "استخدم TRIM و CLEAN لإزالة المسافات والمحارف غير المرئية.",
+      "استخدم SUBSTITUTE لاستبدال رموز أو نصوص غير مرغوبة داخل القيم."
+    ],
+    resources: [
+      {
+        title: "شرح Text to Columns",
+        url: "https://www.youtube.com/watch?v=pYs-VJoFnSo&t=600",
+        duration: "12m"
+      }
+    ]
+  },
+  L3T6: {
+    title: "Find & Replace بما في ذلك Wildcards",
+    desc: "استخدم Ctrl+H للبحث والاستبدال وأتقن رموز * و ? و ~ للوصول إلى نتائج متقدمة.",
+    steps: [
+      "افتح نافذة Find & Replace باستخدام Ctrl+H.",
+      "ابحث عن قيمة بسيطة ثم استبدلها داخل النطاق الحالي أو الورقة كاملة.",
+      "جرّب استخدام * لتمثيل أي عدد من الأحرف داخل النمط.",
+      "استخدم ? لتمثيل حرف واحد فقط داخل البحث.",
+      "استخدم ~ إذا أردت البحث عن الرمزين * أو ? نفسيهما.",
+      "راجع المعاينة أو نطاق التحديد قبل تنفيذ Replace All على بيانات مهمة."
+    ],
+    resources: [
+      {
+        title: "نصائح قوية لـ Find & Replace",
+        url: "https://www.youtube.com/watch?v=oJCZPbeks48",
+        duration: "10m"
+      }
+    ]
+  },
+  L3T7: {
+    title: "Named Ranges و Name Manager",
+    desc: "أنشئ نطاقات مسماة لصيغ أوضح، واستخدم Name Manager لتنظيم الأسماء وتعديلها.",
+    steps: [
+      "حدّد نطاقًا مهمًا ثم امنحه اسمًا واضحًا من Name Box أو Define Name.",
+      "استخدم الاسم الجديد داخل صيغة بدل المرجع التقليدي مثل A1:B20.",
+      "افتح Name Manager لمراجعة جميع الأسماء في المصنف.",
+      "عدّل اسم نطاق أو مرجعه إذا تغيرت البيانات.",
+      "أنشئ اسمًا يمثل ثابتًا مثل TaxRate لاستخدامه في أكثر من صيغة.",
+      "التزم بأسماء واضحة من دون مسافات لتبقى الصيغ سهلة القراءة."
+    ],
+    resources: [
+      {
+        title: "النطاقات المسماة في Excel",
+        url: "https://www.youtube.com/watch?v=uM3oKbf0_HI",
+        duration: "14m"
+      }
+    ]
+  },
+  L4T1: {
+    title: "VLOOKUP - التطابق التام والتقريبي",
+    desc: "استخدم VLOOKUP(value, table, col_index, FALSE/TRUE) للبحث عن بيانات الموظفين أو المنتجات بدقة أو تقريبيًا.",
+    steps: [
+      "أنشئ جدول بحث يحتوي عمود مفتاح وأعمدة بيانات مرتبطة به.",
+      "اكتب صيغة VLOOKUP مع FALSE للحصول على تطابق تام.",
+      "جرّب تغيير col_index لإرجاع قيم من أعمدة مختلفة.",
+      "اختبر الصيغة بمفتاح موجود وآخر غير موجود.",
+      "جرّب TRUE مع جدول مرتب لفهم التطابق التقريبي.",
+      "لاحظ أن VLOOKUP يبحث يمين عمود المفتاح فقط."
+    ],
+    resources: [
+      {
+        title: "شرح VLOOKUP من المبتدئ إلى المتقدم",
+        url: "https://www.youtube.com/watch?v=d3BYVQ6xIE4",
+        duration: "25m"
+      },
+      {
+        title: "VLOOKUP في 5 دقائق",
+        url: "https://www.youtube.com/watch?v=s_HTnQekxFE",
+        duration: "6m"
+      }
+    ]
+  },
+  L4T2: {
+    title: "HLOOKUP للجداول الأفقية",
+    desc: "ابحث عن القيم داخل تخطيط أفقي؛ نفس فكرة VLOOKUP لكن البحث يتم عبر الصفوف.",
+    steps: [
+      "أنشئ جدولًا أفقيًا تكون فيه المفاتيح داخل الصف الأول.",
+      "اكتب HLOOKUP لإرجاع قيمة من صف معين داخل الجدول.",
+      "جرّب أكثر من row_index لمعرفة كيفية تغيير النتيجة.",
+      "استخدم FALSE للتطابق التام وجرّب TRUE عند ترتيب الصف الأول.",
+      "قارن بين HLOOKUP و VLOOKUP لمعرفة متى تستخدم كل واحدة.",
+      "إذا كان الجدول رأسيًا بطبيعته ففكّر بتحويله أو استخدام دالة أخرى أنسب."
+    ],
+    resources: [
+      {
+        title: "شرح HLOOKUP",
+        url: "https://www.youtube.com/watch?v=s_HTnQekxFE&t=200",
+        duration: "8m"
+      }
+    ]
+  },
+  L4T3: {
+    title: "INDEX + MATCH - التركيبة الأقوى",
+    desc: "استبدل VLOOKUP باستخدام INDEX و MATCH لمرونة أكبر وقدرة على البحث لليسار وتحكم أفضل.",
+    steps: [
+      "أنشئ عمود مفتاح وعمود نتائج في جدول بسيط.",
+      "استخدم MATCH لإيجاد رقم الصف المطابق للمفتاح المطلوب.",
+      "لف نتيجة MATCH داخل INDEX لإرجاع القيمة النهائية.",
+      "جرّب البحث في عمود يقع يسار عمود المفتاح لتلاحظ فائدة هذه الطريقة.",
+      "اختبر الصيغة على أكثر من مفتاح وتأكد من صحة النتائج.",
+      "احفظ هذا النمط لأنه شائع جدًا في اختبارات Excel العملية."
+    ],
+    resources: [
+      {
+        title: "INDEX MATCH - أفضل من VLOOKUP",
+        url: "https://www.youtube.com/watch?v=F264FpBDX28",
+        duration: "20m"
+      },
+      {
+        title: "أمثلة متقدمة على INDEX MATCH",
+        url: "https://www.youtube.com/watch?v=ontXHp9LeFY",
+        duration: "18m"
+      }
+    ]
+  },
+  L4T4: {
+    title: "XLOOKUP - البديل الحديث",
+    desc: "استخدم XLOOKUP لصياغة أوضح، ومعالجة أخطاء مدمجة، والبحث في الاتجاهين داخل Excel 365 و 2021+.",
+    steps: [
+      "أنشئ نطاق بحث ونطاق إرجاع منفصلين.",
+      "اكتب XLOOKUP باستخدام قيمة البحث ونطاق البحث ونطاق الإرجاع.",
+      "جرّب الوسيط الخاص برسالة عدم العثور بدل الاعتماد على IFERROR.",
+      "اختبر البحث من اليسار إلى اليمين ومن اليمين إلى اليسار.",
+      "جرّب وضعيات المطابقة والبحث المختلفة إذا كانت بياناتك مرتبة.",
+      "قارن وضوح الصيغة مع VLOOKUP و INDEX/MATCH."
+    ],
+    resources: [
+      {
+        title: "الدليل الكامل لـ XLOOKUP",
+        url: "https://www.youtube.com/watch?v=DNjkc8nqOJg",
+        duration: "22m"
+      }
+    ]
+  },
+  L4T5: {
+    title: "IFERROR ومعالجة أخطاء الصيغ",
+    desc: "غلّف صيغ البحث أو العمليات الحسابية داخل IFERROR لعرض رسائل مفهومة بدل #N/A و #REF! و #VALUE!.",
+    steps: [
+      "اكتب صيغة يمكن أن تنتج خطأ مثل VLOOKUP على قيمة غير موجودة.",
+      "راقب رمز الخطأ الذي يعرضه Excel قبل إضافة المعالجة.",
+      "غلّف الصيغة داخل IFERROR مع رسالة واضحة للمستخدم.",
+      "جرّب الرسالة على أكثر من نوع خطأ شائع.",
+      "تأكد أن IFERROR لا يخفي أخطاء منطقية كنت تحتاج اكتشافها.",
+      "استخدم رسائل بسيطة مثل Not found أو No match حسب السياق."
+    ],
+    resources: [
+      {
+        title: "IFERROR ومعالجة الأخطاء",
+        url: "https://www.youtube.com/watch?v=FkyrGntGw8o&t=400",
+        duration: "10m"
+      }
+    ]
+  },
+  L4T6: {
+    title: "البحث ثنائي الاتجاه باستخدام INDEX + MATCH + MATCH",
+    desc: "استرجع قيمة تقع عند تقاطع عنوان صف مع عنوان عمود، وهو نمط شائع في الاختبارات المالية.",
+    steps: [
+      "أنشئ جدولًا يحتوي عناوين صفوف وعناوين أعمدة واضحة.",
+      "استخدم MATCH الأولى لإيجاد رقم الصف المطلوب.",
+      "استخدم MATCH الثانية لإيجاد رقم العمود المطلوب.",
+      "مرر نتيجتي MATCH إلى INDEX لإرجاع القيمة عند نقطة التقاطع.",
+      "اختبر الصيغة على أكثر من صف وعمود للتأكد من عموميتها.",
+      "استخدم مراجع ثابتة للنطاقات حتى تبقى الصيغة مستقرة عند النسخ."
+    ],
+    resources: [
+      {
+        title: "بحث ثنائي الاتجاه باستخدام INDEX MATCH",
+        url: "https://www.youtube.com/watch?v=ontXHp9LeFY&t=500",
+        duration: "12m"
+      }
+    ]
+  },
+  L5T1: {
+    title: "إنشاء مخططات عمودية وأفقية وخطية ودائرية",
+    desc: "ابنِ الأنواع الأساسية الأربعة من المخططات، واختر النوع المناسب لكل نوع من البيانات.",
+    steps: [
+      "حدّد نطاق بيانات صغير يحتوي تسميات وقيمًا رقمية.",
+      "أنشئ Column Chart ثم Bar Chart وقارن طريقة القراءة.",
+      "أنشئ Line Chart لعرض التغير عبر الزمن.",
+      "أنشئ Pie Chart عندما تمثل البيانات أجزاء من إجمالي واحد.",
+      "أضف عنوانًا للمخطط وراجع الأسطورة والمحاور.",
+      "اسأل نفسك دائمًا هل المخطط يوضح الفكرة أم يربكها."
+    ],
+    resources: [
+      {
+        title: "شرح مخططات Excel والرسوم البيانية",
+        url: "https://www.youtube.com/watch?v=DAU0qqh5Q_M",
+        duration: "30m"
+      }
+    ]
+  },
+  L5T2: {
+    title: "تنسيق المخططات وتخصيصها",
+    desc: "غيّر الألوان والخطوط وأضف Data Labels و Trendlines ومحاور ثانوية لتصبح المخططات جاهزة للعرض.",
+    steps: [
+      "اختر مخططًا موجودًا ثم غيّر الألوان لتتوافق مع المعنى أو الهوية البصرية.",
+      "عدّل عنوان المخطط وحجم الخط ونمطه.",
+      "أضف Data Labels لإظهار القيم مباشرة على العناصر.",
+      "جرّب Trendline إذا كانت البيانات زمنية أو اتجاهية.",
+      "استخدم Secondary Axis عند عرض سلسلتين بمقاييس مختلفة.",
+      "احذف العناصر غير الضرورية حتى يبقى المخطط واضحًا ومركزًا."
+    ],
+    resources: [
+      {
+        title: "حيل ونصائح تنسيق المخططات",
+        url: "https://www.youtube.com/watch?v=DAU0qqh5Q_M&t=800",
+        duration: "15m"
+      }
+    ]
+  },
+  L5T3: {
+    title: "قواعد Conditional Formatting",
+    desc: "ميّز الخلايا حسب القيمة أو النطاق اللوني أو أشرطة البيانات أو الأيقونات، وأنشئ قواعد مخصصة باستخدام الصيغ.",
+    steps: [
+      "حدّد نطاقًا رقميًا ثم طبّق Highlight Cells Rules.",
+      "جرّب Color Scales لمعرفة تأثير التدرج على قراءة الأرقام.",
+      "استخدم Data Bars لمقارنة القيم بصريًا داخل الخلايا.",
+      "جرّب Icon Sets لإظهار اتجاه أو تصنيف سريع.",
+      "أنشئ قاعدة بصيغة مخصصة مثل تمييز القيم فوق المتوسط.",
+      "افتح Manage Rules لمراجعة الأولويات والنطاقات وتعديلها."
+    ],
+    resources: [
+      {
+        title: "الدليل الكامل لـ Conditional Formatting",
+        url: "https://www.youtube.com/watch?v=K3BpkdsOmFI",
+        duration: "22m"
+      }
+    ]
+  },
+  L5T4: {
+    title: "Sparklines داخل الخلايا",
+    desc: "أضف مخططات صغيرة داخل الخلايا لعرض الاتجاهات بسرعة داخل الجداول نفسها.",
+    steps: [
+      "جهّز صفوفًا أو أعمدة من القيم الزمنية لكل عنصر.",
+      "استخدم Insert > Sparklines واختر Line أو Column أو Win/Loss.",
+      "حدد نطاق البيانات ثم نطاق المكان الذي ستظهر فيه الشرارات.",
+      "غيّر اللون وأظهر أعلى نقطة أو أدنى نقطة إذا لزم الأمر.",
+      "انسخ Sparklines إلى بقية الصفوف للمقارنة بين العناصر.",
+      "استخدمها عندما تريد ملخصًا بصريًا سريعًا من دون إنشاء مخطط كامل."
+    ],
+    resources: [
+      {
+        title: "Sparklines في Excel",
+        url: "https://www.youtube.com/watch?v=6GVvHR7wzbY",
+        duration: "8m"
+      }
+    ]
+  },
+  L5T5: {
+    title: "المخططات المركبة ونطاقات المخططات الديناميكية",
+    desc: "ادمج أكثر من نوع مخطط وأنشئ مخططات تتحدث تلقائيًا مع نمو البيانات.",
+    steps: [
+      "أنشئ جدولًا يحتوي سلسلتين من البيانات تختلفان في طبيعة العرض.",
+      "ابنِ Combo Chart يجمع مثلًا بين Column و Line.",
+      "استخدم محورًا ثانويًا عند الحاجة حتى لا تضيع إحدى السلسلتين.",
+      "حوّل المصدر إلى Table ليكبر نطاق المخطط تلقائيًا مع البيانات الجديدة.",
+      "اختبر إضافة صف جديد وتأكد أن المخطط تحدّث تلقائيًا.",
+      "راجع وضوح المخطط بعد الدمج وتأكد أن كل سلسلة ما زالت مقروءة."
+    ],
+    resources: [
+      {
+        title: "المخططات المركبة والنطاقات الديناميكية",
+        url: "https://www.youtube.com/watch?v=DAU0qqh5Q_M&t=1500",
+        duration: "14m"
+      }
+    ]
+  },
+  L6T1: {
+    title: "إنشاء أول Pivot Table",
+    desc: "حدّد البيانات وأدرج PivotTable واسحب الحقول إلى Rows و Columns و Values و Filters لفهم التخطيط الأساسي.",
+    steps: [
+      "حدّد جدول بيانات منظمًا يحتوي عناوين واضحة في الصف الأول.",
+      "اختر Insert > PivotTable ثم قرر هل ستنشئها في ورقة جديدة أم حالية.",
+      "اسحب حقلًا إلى Rows وآخر إلى Values لتكوين أول ملخص.",
+      "أضف حقلًا إلى Columns أو Filters لتغيير طريقة العرض.",
+      "جرّب تغيير نوع التلخيص من Sum إلى Count أو Average.",
+      "اقرأ النتيجة وتأكد أنك تفهم كيف تحولت البيانات التفصيلية إلى ملخص سريع."
+    ],
+    resources: [
+      {
+        title: "الجداول المحورية للمبتدئين - شرح كامل",
+        url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4",
+        duration: "30m"
+      },
+      {
+        title: "Pivot Tables في 10 دقائق",
+        url: "https://www.youtube.com/watch?v=nMa2bsBrEzE",
+        duration: "11m"
+      }
+    ]
+  },
+  L6T2: {
+    title: "التجميع والفرز والتصفية داخل Pivot Tables",
+    desc: "جمّع التواريخ بالشهر أو الربع أو السنة، وفرز القيم، واستخدم Report Filters و Slicers.",
+    steps: [
+      "ابدأ من Pivot Table تحتوي حقول تاريخ أو فئات أو أرقام.",
+      "جمّع حقل التاريخ حسب الشهر أو الربع أو السنة.",
+      "افرز القيم تنازليًا أو تصاعديًا حسب الإجمالي أو العدد.",
+      "أضف Filter أو Report Filter لتقييد العرض بقسم أو منطقة.",
+      "أدرج Slicer للتحكم التفاعلي السريع في الفئات.",
+      "اختبر أكثر من تركيبة حتى تتقن كيف تتغير قراءة التقرير."
+    ],
+    resources: [
+      {
+        title: "تجميع الجداول المحورية وتصفيتها",
+        url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=800",
+        duration: "15m"
+      }
+    ]
+  },
+  L6T3: {
+    title: "Calculated Fields داخل Pivot Tables",
+    desc: "أضف حسابات مخصصة مثل Profit = Revenue - Cost داخل Pivot Table من دون تعديل البيانات الأصلية.",
+    steps: [
+      "أنشئ Pivot Table تحتوي الحقول اللازمة مثل Revenue و Cost.",
+      "افتح PivotTable Analyze > Fields, Items & Sets > Calculated Field.",
+      "أعط الحقل اسمًا واضحًا مثل Profit أو Margin.",
+      "اكتب المعادلة باستخدام أسماء الحقول المتاحة داخل المصدر.",
+      "أضف الحقل إلى Values ونسّق النتيجة بالشكل المناسب.",
+      "قارن الناتج مع حساب يدوي للتأكد من صحة الصيغة."
+    ],
+    resources: [
+      {
+        title: "Calculated Fields في الجداول المحورية",
+        url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=1200",
+        duration: "12m"
+      }
+    ]
+  },
+  L6T4: {
+    title: "Pivot Charts",
+    desc: "أنشئ مخططات مباشرة من الجداول المحورية واستخدم Slicers و Timelines لبناء تقارير تفاعلية.",
+    steps: [
+      "أنشئ Pivot Table أولًا ثم حدّدها.",
+      "استخدم PivotChart لاختيار نوع المخطط المناسب.",
+      "جرّب Column أو Bar أو Line حسب نوع الملخص المعروض.",
+      "أضف Slicer أو Timeline للتحكم في المخطط من الواجهة.",
+      "جرّب تغيير التصفية ولاحظ كيف يتحدث المخطط مباشرة.",
+      "هيئ العنوان والألوان حتى يصبح مناسبًا للعرض على المدير أو الفريق."
+    ],
+    resources: [
+      {
+        title: "شرح Pivot Charts",
+        url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=1600",
+        duration: "10m"
+      }
+    ]
+  },
+  L6T5: {
+    title: "التحديث ومصدر البيانات وخيارات Pivot Table",
+    desc: "غيّر مصدر البيانات وفعّل التحديث وافهم الإعدادات مثل الإجماليات العامة ونِسَب الإجمالي والقيم التراكمية.",
+    steps: [
+      "جرّب تعديل بيانات المصدر ثم نفّذ Refresh على Pivot Table.",
+      "بدّل نطاق المصدر إذا أضفت صفوفًا أو أعمدة جديدة خارج الجدول الأصلي.",
+      "استكشف Layout & Format لمعرفة خيارات العرض المختلفة.",
+      "أظهر أو أخفِ Grand Totals و Subtotals حسب حاجة التقرير.",
+      "غيّر Value Field Settings إلى % of Total أو Running Total.",
+      "احفظ التقرير ثم أعد فتحه وتأكد أنك تعرف متى تحتاج إلى Refresh."
+    ],
+    resources: [
+      {
+        title: "إعدادات الجداول المحورية المتقدمة",
+        url: "https://www.youtube.com/watch?v=qu-AK0Hv0b4&t=2000",
+        duration: "14m"
+      }
+    ]
+  },
+  L6T6: {
+    title: "بناء Dashboard باستخدام Pivot Tables و Slicers",
+    desc: "ادمج عدة جداول ومخططات محورية و Slicers في ورقة واحدة لبناء لوحة معلومات تفاعلية.",
+    steps: [
+      "أنشئ أكثر من Pivot Table تلخص جوانب مختلفة من البيانات.",
+      "أضف Pivot Charts مرتبطة بكل ملخص رئيسي.",
+      "رتّب العناصر في ورقة واحدة بطريقة واضحة ومنظمة.",
+      "أدرج Slicers موحدة وربطها بأكثر من Pivot Table عند الحاجة.",
+      "نسّق العناوين والألوان والمسافات لتصبح اللوحة سهلة القراءة.",
+      "اختبر التفاعل الكامل وتأكد أن جميع العناصر تتحدث معًا بشكل صحيح."
+    ],
+    resources: [
+      {
+        title: "لوحة معلومات Excel باستخدام Pivot Tables",
+        url: "https://www.youtube.com/watch?v=K74_FNnlIF8",
+        duration: "45m"
+      }
+    ]
+  },
+  L7T1: {
+    title: "SUMPRODUCT للحسابات متعددة المعايير",
+    desc: "استخدم SUMPRODUCT كبديل قوي لـ SUMIFS عند الحاجة إلى منطق أكثر مرونة أو متوسطات موزونة وعدّ متقدم.",
+    steps: [
+      "ابدأ بجدول يحتوي أكثر من عمود يمكن استخدامه كمعايير.",
+      "اكتب SUMPRODUCT لحساب مجموع مشروط باستخدام أكثر من شرط.",
+      "جرّب استخدامها للعد بدل الجمع من خلال تحويل النتائج إلى 1 و0.",
+      "طبّقها على Weighted Average باستخدام القيم والأوزان المناسبة.",
+      "قارن النتيجة مع SUMIFS إذا كانت الحالة تسمح بالمقارنة.",
+      "انتبه لأحجام النطاقات لأن عدم تطابقها يسبب نتائج غير صحيحة."
+    ],
+    resources: [
+      {
+        title: "ماستر كلاس دالة SUMPRODUCT",
+        url: "https://www.youtube.com/watch?v=vBPqhbFMiYg",
+        duration: "20m"
+      }
+    ]
+  },
+  L7T2: {
+    title: "Array Formulas و Dynamic Arrays مثل FILTER و SORT و UNIQUE و SEQUENCE",
+    desc: "استخدم الدوال الديناميكية الحديثة التي تنشر النتائج تلقائيًا عبر خلايا متعددة داخل Excel 365.",
+    steps: [
+      "جرّب FILTER لاستخراج صفوف مطابقة لشرط محدد.",
+      "استخدم SORT لترتيب نتيجة نطاق أو دالة أخرى مباشرة.",
+      "طبّق UNIQUE للحصول على القيم الفريدة من قائمة مكررة.",
+      "استخدم SEQUENCE لتوليد أرقام متسلسلة بسرعة.",
+      "اجمع بين أكثر من دالة ديناميكية داخل صيغة واحدة.",
+      "لاحظ منطقة spill وتأكد من عدم وجود خلايا تعيق تمدد النتائج."
+    ],
+    resources: [
+      {
+        title: "الدليل الكامل لـ Dynamic Arrays في Excel",
+        url: "https://www.youtube.com/watch?v=E3p1m0OqzGk",
+        duration: "28m"
+      },
+      {
+        title: "دوال FILTER و SORT و UNIQUE",
+        url: "https://www.youtube.com/watch?v=Wl99KpTv6XE",
+        duration: "15m"
+      }
+    ]
+  },
+  L7T3: {
+    title: "CHOOSE و SWITCH و IFS للمنطق المعقّد",
+    desc: "استبدل Nested IF بصيغ أوضح باستخدام IFS و SWITCH، واستخدم CHOOSE للاختيار القائم على الفهرس.",
+    steps: [
+      "أنشئ حالة تحتاج أكثر من شرط أو أكثر من نتيجة ممكنة.",
+      "استخدم IFS لترتيب الحالات بالتتابع من الأعلى أولوية إلى الأقل.",
+      "جرّب SWITCH عندما تكون المقارنة مع قيمة واحدة ثابتة.",
+      "استخدم CHOOSE لاختيار عنصر من قائمة بناءً على رقم ترتيب.",
+      "قارن قابلية القراءة بين هذه الدوال وبين Nested IF الطويلة.",
+      "اختبر الحالات الطرفية للتأكد من عدم وجود نتيجة غير معالجة."
+    ],
+    resources: [
+      {
+        title: "دوال CHOOSE و SWITCH و IFS",
+        url: "https://www.youtube.com/watch?v=8Qg2_6w4VCE&t=400",
+        duration: "14m"
+      }
+    ]
+  },
+  L7T4: {
+    title: "INDIRECT و OFFSET و ADDRESS للمراجع الديناميكية",
+    desc: "ابنِ صيغًا تشير إلى خلايا ونطاقات بشكل ديناميكي، وهو مفيد في النطاقات الذكية ولوحات المعلومات.",
+    steps: [
+      "استخدم INDIRECT لبناء مرجع يعتمد على نص داخل خلية أخرى.",
+      "جرّب OFFSET للتحرك بعدد صفوف أو أعمدة من نقطة بداية محددة.",
+      "استخدم ADDRESS لإرجاع عنوان خلية كنص.",
+      "اجمع بين ADDRESS و INDIRECT إذا احتجت إنشاء مرجع ديناميكي كامل.",
+      "اختبر هذه الدوال مع قوائم منسدلة أو لوحات اختيار.",
+      "استخدمها بحذر لأن بعضها قد يزيد تعقيد الصيغ أو يؤثر في الأداء."
+    ],
+    resources: [
+      {
+        title: "دوال INDIRECT و OFFSET",
+        url: "https://www.youtube.com/watch?v=RAjq3fWhMKA",
+        duration: "18m"
+      }
+    ]
+  },
+  L7T5: {
+    title: "معالجة النصوص المتقدمة: TEXTJOIN و SUBSTITUTE و FIND/SEARCH و VALUE",
+    desc: "نفّذ عمليات نصية متقدمة مثل الدمج بفاصل، والاستبدال المتداخل، واستخراج الأرقام من النصوص.",
+    steps: [
+      "استخدم TEXTJOIN لدمج عدة خلايا مع فاصل مثل comma أو dash.",
+      "طبّق SUBSTITUTE لاستبدال جزء من النص أو حذف رمز محدد.",
+      "استخدم FIND أو SEARCH لتحديد موقع كلمة أو رمز داخل النص.",
+      "استخرج جزءًا من النص اعتمادًا على موقعه باستخدام MID مع FIND.",
+      "حوّل رقمًا مخزنًا كنص إلى قيمة حقيقية باستخدام VALUE.",
+      "جرّب دمج هذه الدوال لتنظيف البيانات النصية المستوردة."
+    ],
+    resources: [
+      {
+        title: "دوال النص المتقدمة",
+        url: "https://www.youtube.com/watch?v=pYs-VJoFnSo&t=900",
+        duration: "18m"
+      }
+    ]
+  },
+  L7T6: {
+    title: "LARGE و SMALL و RANK و PERCENTILE",
+    desc: "طبّق دوال الترتيب والإحصاء لاستخراج أعلى القيم وأقلها وترتيب العناصر وحساب النسب المئوية.",
+    steps: [
+      "استخدم LARGE لإرجاع القيمة الأعلى رقم N داخل مجموعة.",
+      "استخدم SMALL لإرجاع القيمة الأصغر رقم N.",
+      "طبّق RANK أو RANK.EQ لترتيب العناصر داخل القائمة.",
+      "استخدم PERCENTILE لمعرفة القيمة الواقعة عند نسبة مئوية معينة.",
+      "اختبر الفروق بين وجود قيم مكررة وعدم وجودها في الترتيب.",
+      "استخدم هذه الدوال في لوحات الأداء أو التقارير التحليلية."
+    ],
+    resources: [
+      {
+        title: "دوال RANK و LARGE و SMALL",
+        url: "https://www.youtube.com/watch?v=Jl0Qk63z2ZY&t=1200",
+        duration: "12m"
+      }
+    ]
+  },
+  L8T1: {
+    title: "Goal Seek",
+    desc: "اعثر على قيمة الإدخال اللازمة للوصول إلى نتيجة مطلوبة، مثل السعر الذي يحقق إيرادًا معينًا.",
+    steps: [
+      "أنشئ نموذجًا بسيطًا يحتوي مدخلات ونتيجة تعتمد عليها بصيغة.",
+      "تأكد أن الخلية الهدف تعتمد فعليًا على خلية الإدخال التي ستغيّرها.",
+      "افتح What-If Analysis > Goal Seek.",
+      "حدّد Set cell و To value و By changing cell بالقيم المناسبة.",
+      "نفّذ العملية وراجع القيمة الجديدة التي اقترحها Excel.",
+      "اختبر أكثر من هدف لترى كيف تتغير قيمة الإدخال المطلوبة."
+    ],
+    resources: [
+      {
+        title: "شرح Goal Seek",
+        url: "https://www.youtube.com/watch?v=Ey79Zq0eSb0",
+        duration: "10m"
+      }
+    ]
+  },
+  L8T2: {
+    title: "Data Tables بمتغير واحد أو متغيرين",
+    desc: "أنشئ جداول حساسية تعرض كيف تتغير النتائج عند تغير مدخل واحد أو مدخلين.",
+    steps: [
+      "أنشئ نموذجًا يحتوي مدخلات واضحة وصيغة ناتج نهائي.",
+      "حضّر قائمة قيم محتملة لأحد المدخلات في عمود أو صف.",
+      "أنشئ One-Variable Data Table لاختبار أثر تغير مدخل واحد.",
+      "أنشئ Two-Variable Data Table إذا أردت اختبار مدخلين معًا.",
+      "نسّق النتائج لتسهيل قراءة الحساسية واتجاه التغير.",
+      "استخدم الأداة في حالات مثل السعر والفائدة والكمية ونسبة النمو."
+    ],
+    resources: [
+      {
+        title: "Data Tables لتحليل الحساسية",
+        url: "https://www.youtube.com/watch?v=Ey79Zq0eSb0&t=400",
+        duration: "15m"
+      }
+    ]
+  },
+  L8T3: {
+    title: "Scenario Manager",
+    desc: "احفظ سيناريوهات متعددة مثل Best Case و Worst Case و Expected وبدّل بينها وأنشئ تقارير ملخصة.",
+    steps: [
+      "ابنِ نموذجًا يحتوي مدخلات رئيسية قابلة للتغيير.",
+      "افتح Scenario Manager من What-If Analysis.",
+      "أنشئ سيناريو أولًا مثل Best Case مع قيمه الخاصة.",
+      "أضف سيناريوهات أخرى مثل Worst Case و Expected.",
+      "استخدم Show للتنقل بين السيناريوهات ومراجعة تأثيرها.",
+      "أنشئ Scenario Summary لمقارنة النتائج في تقرير واحد."
+    ],
+    resources: [
+      {
+        title: "Scenario Manager في Excel",
+        url: "https://www.youtube.com/watch?v=Ey79Zq0eSb0&t=800",
+        duration: "12m"
+      }
+    ]
+  },
+  L8T4: {
+    title: "إضافة Solver للتحسين Optimization",
+    desc: "اضبط Solver لتحسين خلية هدف عبر تغيير خلايا متغيرة مع قيود محددة في مسائل خطية وغير خطية.",
+    steps: [
+      "فعّل Solver Add-in إذا لم تكن مفعلة في Excel.",
+      "أنشئ نموذجًا يحتوي خلية هدف وخلايا قرار وقيودًا واضحة.",
+      "افتح Solver وحدد Set Objective و By Changing Variable Cells.",
+      "أضف القيود مثل الحدود العليا أو الدنيا أو شروط التساوي.",
+      "اختر طريقة الحل المناسبة ثم شغّل Solver.",
+      "راجع الحل المقترح وتأكد أنه منطقي وقابل للتطبيق عمليًا."
+    ],
+    resources: [
+      {
+        title: "الدليل الكامل لـ Excel Solver",
+        url: "https://www.youtube.com/watch?v=dRm5MEoA3OI",
+        duration: "25m"
+      }
+    ]
+  },
+  L8T5: {
+    title: "دمج البيانات من أوراق متعددة",
+    desc: "استخدم Data > Consolidate و 3D references مثل =SUM(Sheet1:Sheet12!B2) لتجميع البيانات عبر عدة أوراق.",
+    steps: [
+      "أنشئ عدة أوراق تحتوي بنية متشابهة للبيانات أو الملخصات.",
+      "جرّب Data > Consolidate باستخدام دالة مثل Sum أو Average.",
+      "اختر النطاقات من الأوراق المختلفة وأضفها إلى قائمة الدمج.",
+      "اختبر إنشاء 3D reference مباشر عندما تكون الخلايا في الموضع نفسه عبر الأوراق.",
+      "أنشئ ورقة Summary تعرض الإجماليات الموحدة.",
+      "راجع الاتساق بين الأوراق لأن اختلاف البنية يسبب دمجًا غير دقيق."
+    ],
+    resources: [
+      {
+        title: "دمج البيانات عبر الأوراق",
+        url: "https://www.youtube.com/watch?v=yh-0ESOGM4A",
+        duration: "14m"
+      }
+    ]
+  },
+  L9T1: {
+    title: "تسجيل Macro",
+    desc: "استخدم Macro Recorder لأتمتة مهمة تنسيق بسيطة وافهم متطلبات حفظ الملف بصيغة .xlsm.",
+    steps: [
+      "احفظ نسخة من الملف بصيغة .xlsm قبل البدء بالعمل على الماكرو.",
+      "ابدأ Record Macro وامنحه اسمًا واضحًا.",
+      "نفّذ مهمة بسيطة مثل تنسيق جدول أو تلوين عناوين.",
+      "أوقف التسجيل ثم افتح قائمة الماكرو لتشغيله مرة أخرى.",
+      "طبّق الماكرو على نطاق آخر ولاحظ ما إذا كان يسجل الإجراءات كما توقعت.",
+      "افهم أن التسجيل مفيد كبداية لكنه لا ينتج دائمًا كودًا مثاليًا."
+    ],
+    resources: [
+      {
+        title: "تسجيل أول Macro لك",
+        url: "https://www.youtube.com/watch?v=5LcKnMfLTWg",
+        duration: "12m"
+      }
+    ]
+  },
+  L9T2: {
+    title: "فهم محرر VBA باستخدام Alt+F11",
+    desc: "افتح محرر VBA واستكشف Modules و Immediate Window واقرأ الكود الناتج عن الماكرو المسجل.",
+    steps: [
+      "اضغط Alt+F11 لفتح محرر VBA.",
+      "تعرّف إلى Project Explorer ومكان ظهور المصنفات والوحدات.",
+      "افتح Module يحتوي Macro مسجلًا واقرأ التعليمات سطرًا سطرًا.",
+      "جرّب Immediate Window لتنفيذ أوامر بسيطة أو طباعة قيم.",
+      "أضف Module جديدًا لمعرفة الفرق بينه وبين أوراق العمل والكائنات الأخرى.",
+      "تنقل بين المحرر وExcel حتى تصبح البيئة مألوفة لك."
+    ],
+    resources: [
+      {
+        title: "جولة داخل محرر VBA",
+        url: "https://www.youtube.com/watch?v=5LcKnMfLTWg&t=500",
+        duration: "15m"
+      }
+    ]
+  },
+  L9T3: {
+    title: "كتابة VBA Sub بسيطة",
+    desc: "اكتب Sub/End Sub واستخدم MsgBox و InputBox و Range و Cells والحلقات والشروط الأساسية.",
+    steps: [
+      "أنشئ Module جديدًا ثم اكتب هيكل Sub و End Sub.",
+      "أضف MsgBox بسيطًا للتأكد أن الإجراء يعمل.",
+      "جرّب InputBox للحصول على قيمة من المستخدم.",
+      "استخدم Range أو Cells لكتابة قيمة داخل ورقة العمل.",
+      "أضف حلقة For أو شرط If لتنفيذ منطق أكثر فائدة.",
+      "شغّل الإجراء أكثر من مرة وعدّل الكود تدريجيًا حتى تفهم أثر كل سطر."
+    ],
+    resources: [
+      {
+        title: "برمجة VBA للمبتدئين",
+        url: "https://www.youtube.com/watch?v=KHO5NIjjAWk",
+        duration: "40m"
+      }
+    ]
+  },
+  L9T4: {
+    title: "ربط الماكرو بالأزرار والأشكال",
+    desc: "أنشئ أزرارًا أو Shapes داخل الورقة واربطها بماكرو لتشغيل الأتمتة بنقرة واحدة.",
+    steps: [
+      "أدرج Button أو Shape داخل ورقة العمل.",
+      "اكتب أو اختر Macro تريد تشغيله عند النقر.",
+      "اربط العنصر بالماكرو من خلال Assign Macro.",
+      "غيّر نص الزر ليكون واضحًا للمستخدم.",
+      "اختبر النقر عدة مرات وتأكد أن التنفيذ ثابت وآمن.",
+      "استخدم هذه الطريقة لتبسيط المهام المتكررة لغير المستخدمين التقنيين."
+    ],
+    resources: [
+      {
+        title: "أزرار الماكرو في Excel",
+        url: "https://www.youtube.com/watch?v=5LcKnMfLTWg&t=900",
+        duration: "8m"
+      }
+    ]
+  },
+  L9T5: {
+    title: "UserForms لإدخال البيانات",
+    desc: "ابنِ UserForm بسيطًا يحتوي Labels و TextBoxes و Buttons لجمع البيانات بطريقة منظمة.",
+    steps: [
+      "أنشئ UserForm جديدًا داخل محرر VBA.",
+      "أضف Labels و TextBoxes للحقول التي تريد جمعها.",
+      "أضف Command Buttons مثل Save و Cancel.",
+      "اكتب كودًا بسيطًا ينقل القيم من النموذج إلى ورقة العمل.",
+      "اختبر التحقق من الإدخال قبل الحفظ إن أمكن.",
+      "جرّب فتح النموذج من Macro أو من زر داخل الورقة."
+    ],
+    resources: [
+      {
+        title: "شرح VBA UserForms",
+        url: "https://www.youtube.com/watch?v=KHO5NIjjAWk&t=1500",
+        duration: "20m"
+      }
+    ]
+  },
+  L10T1: {
+    title: "تطبيق عملي: تقرير مبيعات من بيانات خام",
+    desc: "ابدأ من ملف CSV خام ثم نظّف البيانات وأنشئ ملخصًا باستخدام SUMIFS وجدولًا محوريًا ومخططًا. الزمن المستهدف 20 دقيقة.",
+    steps: [
+      "استورد بيانات مبيعات خام أو افتح ملف CSV مشابه.",
+      "نظّف الأعمدة الأساسية وتحقق من تنسيقات الأرقام والتواريخ.",
+      "أنشئ جدول Excel من البيانات الخام.",
+      "ابنِ ملخصًا باستخدام SUMIFS حسب المنطقة أو الفئة أو الشهر.",
+      "أنشئ Pivot Table ومخططًا سريعًا من نفس البيانات.",
+      "أنه العمل خلال 20 دقيقة ثم قيّم أين استهلكت وقتك."
+    ],
+    resources: [
+      {
+        title: "بناء تقرير مبيعات من الصفر",
+        url: "https://www.youtube.com/watch?v=K74_FNnlIF8",
+        duration: "35m"
+      },
+      {
+        title: "مجموعات بيانات تدريبية لـ Excel",
+        url: "https://www.youtube.com/watch?v=opJXkbx3Pxo",
+        duration: "10m"
+      }
+    ]
+  },
+  L10T2: {
+    title: "تطبيق عملي: نظام بحث عن بيانات الموظفين",
+    desc: "ابنِ ورقة بحث تُدخل فيها Employee ID فتُملأ الحقول مثل الاسم والقسم والراتب باستخدام INDEX/MATCH مع معالجة الأخطاء.",
+    steps: [
+      "أنشئ جدول موظفين يحتوي معرف الموظف والاسم والقسم والراتب.",
+      "خصّص خلية إدخال لرقم Employee ID المطلوب البحث عنه.",
+      "استخدم INDEX/MATCH لإرجاع اسم الموظف من الجدول.",
+      "كرّر الصيغة لإرجاع القسم والراتب وحقولًا إضافية إذا لزم الأمر.",
+      "أضف IFERROR لعرض رسالة واضحة عندما لا يوجد تطابق.",
+      "اختبر النظام على معرف صحيح وآخر غير موجود."
+    ],
+    resources: [
+      {
+        title: "شرح نظام البحث عن الموظفين",
+        url: "https://www.youtube.com/watch?v=F264FpBDX28&t=600",
+        duration: "15m"
+      }
+    ]
+  },
+  L10T3: {
+    title: "تطبيق عملي: لوحة Budget vs Actuals",
+    desc: "أنشئ متتبعًا للميزانية يحتوي Budget و Actuals و Variance مع Conditional Formatting ومخطط بصري واضح.",
+    steps: [
+      "أنشئ جدولًا بالأقسام أو البنود مع عمود Budget وعمود Actuals.",
+      "أضف عمود Variance يحسب الفرق بين الفعلي والميزانية.",
+      "نسّق الفروقات بإشارات ألوان خضراء وحمراء عبر Conditional Formatting.",
+      "أضف نسب انحراف إذا احتجت قراءة أعمق للأداء.",
+      "أنشئ مخططًا يلخص الفروقات أو يوضح المقارنة بين Budget و Actuals.",
+      "رتّب الجدول والمخطط داخل صفحة واحدة تشبه لوحة عرض تنفيذية."
+    ],
+    resources: [
+      {
+        title: "لوحة Budget vs Actuals",
+        url: "https://www.youtube.com/watch?v=K74_FNnlIF8&t=500",
+        duration: "25m"
+      }
+    ]
+  },
+  L10T4: {
+    title: "تطبيق عملي: تحدي تنظيف البيانات",
+    desc: "استلم بيانات غير مرتبة ثم أصلح التنسيقات وفصل الأسماء وأزل التكرارات ووحّد التواريخ وتحقق من الإدخالات. الزمن المستهدف 15 دقيقة.",
+    steps: [
+      "ابدأ بفحص البيانات لتحديد المشكلات قبل التعديل.",
+      "وحّد تنسيقات التواريخ والأرقام والنصوص غير المتسقة.",
+      "افصل الأسماء أو الحقول المركبة باستخدام Text to Columns أو الدوال النصية.",
+      "أزل الصفوف المكررة وتحقق من بقاء السجلات الصحيحة.",
+      "أضف Data Validation أو فحوصًا سريعة لاكتشاف الإدخالات الخاطئة.",
+      "حاول إنهاء المهمة خلال 15 دقيقة ثم راجع ما يمكن تسريعه."
+    ],
+    resources: [
+      {
+        title: "تنظيف البيانات في Excel خطوة بخطوة",
+        url: "https://www.youtube.com/watch?v=bEfG_mgeX3w",
+        duration: "20m"
+      }
+    ]
+  },
+  L10T5: {
+    title: "تطبيق عملي: نموذج مالي - حاسبة قرض",
+    desc: "ابنِ جدول استهلاك قرض باستخدام PMT و IPMT و PPMT، ثم أضف Data Table لتحليل حساسية معدل الفائدة.",
+    steps: [
+      "أنشئ خلايا إدخال لمبلغ القرض ونسبة الفائدة وعدد السنوات.",
+      "احسب القسط الشهري باستخدام PMT.",
+      "ابنِ جدولًا يحتوي الفترة والدفعة والفائدة والأصل والرصيد.",
+      "استخدم IPMT و PPMT لتقسيم كل دفعة إلى فائدة وأصل.",
+      "تأكد أن الرصيد النهائي يقترب من الصفر بعد آخر فترة.",
+      "أضف Data Table لتوضيح أثر تغير معدل الفائدة على القسط الشهري."
+    ],
+    resources: [
+      {
+        title: "استهلاك القرض في Excel",
+        url: "https://www.youtube.com/watch?v=6rAqJTjf1oo",
+        duration: "22m"
+      }
+    ]
+  },
+  L10T6: {
+    title: "تطبيق عملي: متتبع مخزون متعدد الأوراق",
+    desc: "تتبّع المخزون عبر مناطق مختلفة باستخدام أوراق متعددة و 3D references و INDIRECT ولوحة ملخص.",
+    steps: [
+      "أنشئ أوراقًا منفصلة لمناطق مثل North و South و East بالهيكل نفسه.",
+      "أدخل المنتجات والكميات في كل ورقة بشكل موحد.",
+      "أنشئ ورقة Summary تستخدم 3D references لجمع المخزون عبر المناطق.",
+      "أضف اختيار منطقة واستخدم INDIRECT لجلب بيانات ديناميكية من الورقة المحددة.",
+      "استخدم Conditional Formatting لتحديد العناصر منخفضة المخزون.",
+      "أضف مخططًا أو ملخصًا بصريًا للمقارنة بين المناطق."
+    ],
+    resources: [
+      {
+        title: "نظام مخزون متعدد الأوراق",
+        url: "https://www.youtube.com/watch?v=yh-0ESOGM4A&t=400",
+        duration: "18m"
+      }
+    ]
+  },
+  L10T7: {
+    title: "تطبيق عملي: اختبار محاكاة زمني لمدة 60 دقيقة",
+    desc: "حاكِ اختبار مقابلة حقيقي يتضمن 10 مهام تغطي التنسيق والصيغ والبحث والجداول المحورية والمخططات تحت ضغط الوقت.",
+    steps: [
+      "اضبط مؤقتًا لمدة 60 دقيقة وافتح ملفًا فارغًا أو مجموعة بيانات تدريبية.",
+      "ابدأ بالمهام السريعة مثل التنسيق وإنشاء Table لتأمين نقاط سهلة.",
+      "انتقل إلى SUMIFS وعمليات البحث مثل INDEX/MATCH أو XLOOKUP.",
+      "أضف Pivot Table ثم Pivot Chart أو مخططًا مناسبًا.",
+      "خصص آخر دقائق للمراجعة والتأكد من صحة الصيغ والنتائج.",
+      "كرر التمرين أسبوعيًا حتى تصبح السرعة والدقة مستقرتين."
+    ],
+    resources: [
+      {
+        title: "اختبار مقابلة Excel - تدريب كامل",
+        url: "https://www.youtube.com/watch?v=k1VUZEVuDJ8",
+        duration: "60m"
+      },
+      {
+        title: "أهم أسئلة مقابلات Excel",
+        url: "https://www.youtube.com/watch?v=UNISj0aKisE",
+        duration: "25m"
+      }
+    ]
+  },
+  L10T8: {
+    title: "إتقان اختصارات لوحة المفاتيح",
+    desc: "احفظ أهم الاختصارات مثل Ctrl+Arrow و Ctrl+Shift+L و Alt+= و F4 و Ctrl+; و Ctrl+` لزيادة السرعة.",
+    steps: [
+      "تدرّب على اختصارات التنقل مثل Ctrl+Home و Ctrl+End و Ctrl+Arrow.",
+      "تدرّب على اختصارات التحديد مثل Ctrl+Shift+Arrow و Ctrl+A.",
+      "احفظ اختصارات التنسيق الأساسية مثل Ctrl+1 و Ctrl+B و Alt+H+H.",
+      "طبّق اختصارات الصيغ مثل F4 و Alt+= و Ctrl+` أثناء العمل الفعلي.",
+      "استخدم اختصارات البيانات مثل Ctrl+T و Ctrl+Shift+L و Ctrl+; بانتظام.",
+      "أنشئ قائمة شخصية بأكثر 20 اختصارًا تستخدمها وكررها حتى تصبح تلقائية."
+    ],
+    resources: [
+      {
+        title: "50 اختصار Excel يجب أن تعرفها",
+        url: "https://www.youtube.com/watch?v=fvSCHKyMOoc",
+        duration: "20m"
+      },
+      {
+        title: "ماستر كلاس اختصارات لوحة المفاتيح",
+        url: "https://www.youtube.com/watch?v=GNUMrcaD_Gc",
+        duration: "30m"
+      }
+    ]
+  }
+};
+
+function buildTranslatedLevels(baseLevels, levelTranslations, taskTranslations) {
+  return baseLevels.map(level => {
+    const translatedLevel = levelTranslations[level.id] || {};
+    return {
+      ...level,
+      number: translatedLevel.number || level.number,
+      title: translatedLevel.title || level.title,
+      desc: translatedLevel.desc || level.desc,
+      tasks: level.tasks.map(task => {
+        const translatedTask = taskTranslations[task.id] || {};
+        return {
+          ...task,
+          title: translatedTask.title || task.title,
+          desc: translatedTask.desc || task.desc,
+          steps: (task.steps || []).map((step, idx) => {
+            const translatedStep = translatedTask.steps && translatedTask.steps[idx];
+            if (!translatedStep) return step;
+            if (typeof translatedStep === "string") {
+              return { text: translatedStep };
+            }
+            if (Array.isArray(translatedStep)) {
+              return {
+                text: translatedStep[0],
+                ...(translatedStep[1] ? { hint: translatedStep[1] } : {})
+              };
+            }
+            return {
+              text: translatedStep.text || step.text,
+              ...(translatedStep.hint ? { hint: translatedStep.hint } : {})
+            };
+          }),
+          resources: (() => {
+            const translatedResources = translatedTask.resources;
+            if (!translatedResources) return task.resources || [];
+            return translatedResources.map((translatedResource, idx) => {
+              const baseResource = (task.resources || [])[idx] || {};
+              if (typeof translatedResource === "string") {
+                return {
+                  ...baseResource,
+                  title: translatedResource
+                };
+              }
+              return {
+                ...baseResource,
+                ...translatedResource,
+                title: translatedResource.title || baseResource.title
+              };
+            });
+          })()
+        };
+      })
+    };
+  });
+}
+
+const LEVELS_AR = buildTranslatedLevels(LEVELS_EN, AR_LEVELS, AR_TASKS);
+let LEVELS = LEVELS_EN;
+
+const UI_STRINGS = {
+  en: {
+    pageTitle: "Excel Zero → Hero | Interview Mastery Path",
+    heroBadgeText: "COMPLETE LEARNING PATH",
+    heroTitleHTML: "Excel: Zero → <span>Hero</span>",
+    heroDesc: "Master every Excel skill employers test for. Track your progress from absolute beginner to interview-ready expert.",
+    labelTotalTasks: "Total Tasks",
+    labelCompleted: "Completed",
+    labelInProgress: "In Progress",
+    labelLevels: "Levels",
+    labelComplete: "complete",
+    filterAll: "All",
+    filterTodo: "To Do",
+    filterProgress: "In Progress",
+    filterDone: "Done",
+    labelJumpToLevel: "Jump to Level",
+    footerLine1: "Built for mastering Excel from zero to interview hero.",
+    footerLine2: "Progress is saved automatically in your browser's local storage.",
+    resetButton: "⟳ Reset All Progress",
+    resetConfirm: "Reset all progress? This cannot be undone.",
+    themeDark: "Dark",
+    themeLight: "Light",
+    themeToggleTitle: "Toggle dark/light mode",
+    navToggleTitle: "Show or hide level navigation",
+    show: "Show",
+    hide: "Hide",
+    showArrow: "▸",
+    stepGuide: "📋 Step-by-Step Guide",
+    doneLabel: "done",
+    statusToggleTitle: "Click to change status",
+    stepToggleTitle: "Toggle status - Step",
+    tagLabels: {
+      essential: "Essential",
+      interview: "Interview",
+      advanced: "Advanced",
+      practice: "Practice"
+    },
+    langButtonLabel: "عربي",
+    langToggleTitle: "Switch to Arabic",
+    formatSteps(count) {
+      return `${count} Step${count === 1 ? "" : "s"}`;
+    },
+    formatResources(count) {
+      return `${count} Resource${count === 1 ? "" : "s"}`;
+    }
+  },
+  ar: {
+    pageTitle: "Excel من الصفر إلى الاحتراف | مسار إتقان المقابلات",
+    heroBadgeText: "مسار تعلم كامل",
+    heroTitleHTML: "Excel: من الصفر إلى <span>الاحتراف</span>",
+    heroDesc: "أتقن المهارات التي يختبرها أصحاب العمل في Excel وتتبع تقدمك من البداية حتى الجاهزية للمقابلة.",
+    labelTotalTasks: "إجمالي المهام",
+    labelCompleted: "المكتمل",
+    labelInProgress: "قيد التنفيذ",
+    labelLevels: "المستويات",
+    labelComplete: "مكتمل",
+    filterAll: "الكل",
+    filterTodo: "لم يبدأ",
+    filterProgress: "قيد التنفيذ",
+    filterDone: "مكتمل",
+    labelJumpToLevel: "الانتقال إلى مستوى",
+    footerLine1: "مبني لمساعدتك على إتقان Excel من الصفر حتى الجاهزية للمقابلات.",
+    footerLine2: "يتم حفظ التقدم تلقائيًا داخل التخزين المحلي للمتصفح.",
+    resetButton: "⟳ إعادة تعيين كل التقدم",
+    resetConfirm: "هل تريد إعادة تعيين كل التقدم؟ لا يمكن التراجع عن ذلك.",
+    themeDark: "داكن",
+    themeLight: "فاتح",
+    themeToggleTitle: "التبديل بين الوضع الداكن والفاتح",
+    navToggleTitle: "إظهار أو إخفاء تنقل المستويات",
+    show: "إظهار",
+    hide: "إخفاء",
+    showArrow: "◂",
+    stepGuide: "📋 دليل التنفيذ خطوة بخطوة",
+    doneLabel: "مكتمل",
+    statusToggleTitle: "انقر لتغيير الحالة",
+    stepToggleTitle: "تبديل الحالة - الخطوة",
+    tagLabels: {
+      essential: "أساسي",
+      interview: "مقابلات",
+      advanced: "متقدم",
+      practice: "تطبيق"
+    },
+    langButtonLabel: "English",
+    langToggleTitle: "التبديل إلى الإنجليزية",
+    formatSteps(count) {
+      return `${count} ${count === 1 ? "خطوة" : "خطوات"}`;
+    },
+    formatResources(count) {
+      return `${count} ${count === 1 ? "مورد" : "موارد"}`;
+    }
+  }
+};
+
 // ===== STORAGE =====
 const STORAGE_KEY = "excel_hero_progress";
 const THEME_KEY = "excel_hero_theme";
+const LANG_KEY = "excel_hero_lang";
+let currentLang = "en";
+
+function getStrings() {
+  return UI_STRINGS[currentLang] || UI_STRINGS.en;
+}
+
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
 
 function loadProgress() {
   try {
@@ -2181,10 +3789,51 @@ function saveProgress(progress) {
 }
 
 function resetProgress() {
-  if (confirm("Reset all progress? This cannot be undone.")) {
+  if (confirm(getStrings().resetConfirm)) {
     localStorage.removeItem(STORAGE_KEY);
     location.reload();
   }
+}
+
+function updateNavToggleUI() {
+  const strings = getStrings();
+  navPill.textContent = navOpen ? strings.hide : strings.show;
+  setText("navArrow", strings.showArrow);
+  navToggle.title = strings.navToggleTitle;
+}
+
+function updateStaticUI() {
+  const strings = getStrings();
+  document.title = strings.pageTitle;
+
+  setText("heroBadgeText", strings.heroBadgeText);
+  document.getElementById("heroTitle").innerHTML = strings.heroTitleHTML;
+  setText("heroDesc", strings.heroDesc);
+  setText("labelTotalTasks", strings.labelTotalTasks);
+  setText("labelCompleted", strings.labelCompleted);
+  setText("labelInProgress", strings.labelInProgress);
+  setText("labelLevels", strings.labelLevels);
+  setText("labelComplete", strings.labelComplete);
+  setText("filterAll", strings.filterAll);
+  setText("filterTodo", strings.filterTodo);
+  setText("filterProgress", strings.filterProgress);
+  setText("filterDone", strings.filterDone);
+  setText("labelJumpToLevel", strings.labelJumpToLevel);
+  setText("footerLine1", strings.footerLine1);
+  setText("footerLine2", strings.footerLine2);
+  setText("resetBtn", strings.resetButton);
+  setText("langLabel", strings.langButtonLabel);
+
+  const langToggle = document.getElementById("langToggle");
+  langToggle.title = strings.langToggleTitle;
+  langToggle.setAttribute("aria-label", strings.langToggleTitle);
+
+  const themeToggle = document.getElementById("themeToggle");
+  themeToggle.title = strings.themeToggleTitle;
+  themeToggle.setAttribute("aria-label", strings.themeToggleTitle);
+
+  updateNavToggleUI();
+  setText("levelCount", String(LEVELS.length));
 }
 
 // ===== THEME =====
@@ -2197,12 +3846,13 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const icon = document.getElementById("themeIcon");
   const label = document.getElementById("themeLabel");
+  const strings = getStrings();
   if (theme === "light") {
     icon.textContent = "☀️";
-    label.textContent = "Light";
+    label.textContent = strings.themeLight;
   } else {
     icon.textContent = "🌙";
-    label.textContent = "Dark";
+    label.textContent = strings.themeDark;
   }
   localStorage.setItem(THEME_KEY, theme);
 }
@@ -2210,6 +3860,21 @@ function applyTheme(theme) {
 document.getElementById("themeToggle").addEventListener("click", () => {
   const current = document.documentElement.getAttribute("data-theme") || "dark";
   applyTheme(current === "dark" ? "light" : "dark");
+});
+
+function applyLanguage(lang) {
+  currentLang = UI_STRINGS[lang] ? lang : "en";
+  LEVELS = currentLang === "ar" ? LEVELS_AR : LEVELS_EN;
+  document.documentElement.setAttribute("lang", currentLang);
+  document.documentElement.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+  updateStaticUI();
+  applyTheme(document.documentElement.getAttribute("data-theme") || localStorage.getItem(THEME_KEY) || "dark");
+  localStorage.setItem(LANG_KEY, currentLang);
+  renderAll();
+}
+
+document.getElementById("langToggle").addEventListener("click", () => {
+  applyLanguage(currentLang === "en" ? "ar" : "en");
 });
 
 // ===== NAV COLLAPSIBLE =====
@@ -2222,11 +3887,10 @@ navToggle.addEventListener("click", () => {
   navOpen = !navOpen;
   if (navOpen) {
     navWrapper.classList.add("open");
-    navPill.textContent = "Hide";
   } else {
     navWrapper.classList.remove("open");
-    navPill.textContent = "Show";
   }
+  updateNavToggleUI();
 });
 
 // ===== STATE =====
@@ -2255,18 +3919,20 @@ function getCardStatusClass(status) {
 function renderAll() {
   const main = document.getElementById("mainContent");
   const nav = document.getElementById("levelNav");
-  
+  const strings = getStrings();
+  const toggleArrow = strings.showArrow;
+
   let mainHTML = "";
   let navHTML = "";
 
-  LEVELS.forEach((level, li) => {
+  LEVELS.forEach(level => {
     const tasks = level.tasks;
     const doneCount = tasks.filter(t => progress[t.id] === "done").length;
     const totalCount = tasks.length;
     const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
     navHTML += `<button class="level-nav-btn" onclick="document.getElementById('${level.id}').scrollIntoView({behavior:'smooth',block:'start'});if(!navOpen){navToggle.click();}">
-      ${level.number} <span style="color:var(--text-muted);margin-left:4px">${doneCount}/${totalCount}</span>
+      ${level.number} <span style="color:var(--text-muted);margin-inline-start:4px">${doneCount}/${totalCount}</span>
       <div class="nav-progress" style="width:${pct}%"></div>
     </button>`;
 
@@ -2275,7 +3941,7 @@ function renderAll() {
       const status = progress[task.id] || "todo";
       const statusCls = getStatusClass(status);
       const cardCls = getCardStatusClass(status);
-      const tagLabel = task.tag.charAt(0).toUpperCase() + task.tag.slice(1);
+      const tagLabel = strings.tagLabels[task.tag] || task.tag;
       const filtered = (activeFilter !== "all" && activeFilter !== status && !(activeFilter === "todo" && !progress[task.id])) ? "filtered-out" : "";
 
       let resourcesHTML = "";
@@ -2299,7 +3965,7 @@ function renderAll() {
           const stepCls = stepStatus === "progress" ? "status-progress" : (stepStatus === "done" ? "status-done" : "");
           return `
           <div class="step-item ${stepCls}">
-            <button class="step-toggle ${stepCls}" onclick="toggleStepStatus('${task.id}', ${idx})" title="Toggle status - Step ${idx + 1}"></button>
+            <button class="step-toggle ${stepCls}" onclick="toggleStepStatus('${task.id}', ${idx})" title="${strings.stepToggleTitle} ${idx + 1}"></button>
             <div class="step-text">
               ${s.text}
               ${s.hint ? `<br><span class="step-hint">💡 ${s.hint}</span>` : ""}
@@ -2309,7 +3975,7 @@ function renderAll() {
         }).join("");
         stepsHTML = `
           <div class="task-steps" id="steps-${task.id}">
-            <div class="task-steps-label">📋 Step-by-Step Guide</div>
+            <div class="task-steps-label">${strings.stepGuide}</div>
             ${stepsItems}
           </div>
         `;
@@ -2321,7 +3987,7 @@ function renderAll() {
       tasksHTML += `
         <div class="task-card ${cardCls} ${filtered}" data-task="${task.id}" data-status="${status}">
           <div class="task-top">
-            <button class="status-toggle ${statusCls}" onclick="toggleStatus('${task.id}')" title="Click to change status">
+            <button class="status-toggle ${statusCls}" onclick="toggleStatus('${task.id}')" title="${strings.statusToggleTitle}">
               <span class="icon icon-progress">◐</span>
               <span class="icon icon-done">✓</span>
             </button>
@@ -2334,12 +4000,12 @@ function renderAll() {
               <div class="task-toggles-row">
                 ${hasSteps ? `
                   <button class="task-steps-toggle" onclick="toggleSteps(this,'${task.id}')">
-                    <span class="arrow">▸</span> ${task.steps.length} Steps
+                    <span class="arrow">${toggleArrow}</span> ${strings.formatSteps(task.steps.length)}
                   </button>
                 ` : ""}
                 ${hasResources ? `
                   <button class="task-resources-toggle" onclick="toggleResources(this)">
-                    <span class="arrow">▸</span> ${task.resources.length} Resource${task.resources.length > 1 ? 's' : ''}
+                    <span class="arrow">${toggleArrow}</span> ${strings.formatResources(task.resources.length)}
                   </button>
                 ` : ""}
               </div>
@@ -2356,7 +4022,7 @@ function renderAll() {
         <div class="level-header">
           <span class="level-number">${level.number}</span>
           <h2 class="level-title">${level.title}</h2>
-          <span class="level-progress-mini"><strong>${doneCount}</strong>/${totalCount} done</span>
+          <span class="level-progress-mini"><strong>${doneCount}</strong>/${totalCount} ${strings.doneLabel}</span>
         </div>
         <p class="level-desc">${level.desc}</p>
         ${tasksHTML}
@@ -2381,6 +4047,7 @@ function updateGlobalStats() {
   document.getElementById("totalTasks").textContent = total;
   document.getElementById("doneTasks").textContent = done;
   document.getElementById("progressTasks").textContent = prog;
+  document.getElementById("levelCount").textContent = LEVELS.length;
 
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   document.getElementById("progressPercent").textContent = pct + "%";
@@ -2474,7 +4141,7 @@ document.querySelectorAll(".filter-pill").forEach(pill => {
 
 // ===== INIT =====
 initTheme();
-renderAll();
+applyLanguage(localStorage.getItem(LANG_KEY) || "en");
 </script>
 </body>
 </html>
